@@ -2,6 +2,7 @@
 // datos.js
 
 export const tipo = [
+  {id: 0, nombre: "Tipo inexistente"},
   { id: 1, nombre: "Montañoso" },
   { id: 2, nombre: "Pradera" },
   { id: 3, nombre: "Ciudad" },
@@ -105,5 +106,21 @@ export const rutas = [
     tiempo: 4,
     dificultad: 1,
     tipoId: 5
+  },
+  {
+    id: 13,
+    nombre: "Montes blanquecinos",
+    distancia: 42,
+    tiempo: 6,
+    dificultad: 3,
+    tipoId: 1
+  },
+  {
+    id: 14,
+    nombre: "Bombos de gongos",
+    distancia: 22,
+    tiempo: 3,
+    dificultad: 2,
+    tipoId: 3
   }
 ];

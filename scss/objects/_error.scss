@@ -1,0 +1,13 @@
+.error {
+    color: var(--color-on-error);
+    font-size: 0.9rem;
+    margin: 0.25rem 0 0;
+}
+
+.error:empty {
+    display: none;
+}
+
+[aria-invalid="true"] {
+    border: 2px solid var(--color-on-error);
+}

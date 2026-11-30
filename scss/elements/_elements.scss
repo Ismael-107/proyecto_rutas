@@ -11,27 +11,29 @@ body {
 h1 {
   font-family: var(--titulo-font-family);
   font-size: var(--titulo-font-size);
+  color: var(--color-on-text);
 }
 
 h2 {
   font-family: var(--titulo-de-la-ruta-font-family);
   font-size: var(--titulo-de-la-ruta-font-size);
+  color: var(--color-on-text);
 }
 
 p {
   font-family: var(--descripcion-ruta-font-family);
   font-size: var(--descripcion-ruta-font-size);
+  color: var(--color-on-text);
 }
 
 button {
   font-family: var(--boton-font-family);
   font-size: var(--boton-font-size);
-  background-color: var(--primitive-color-on-button-light);
+  background-color: var(--color-on-button);
   cursor: pointer;
-  border: 0.5rem solid var(--primitive-color-on-button-dark);
+  border: 0.5rem solid var(--color-on-surface-button);
   border-radius: 48px;
   padding: 0.5rem;
-
 }
 
 img {

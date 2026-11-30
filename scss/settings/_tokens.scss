@@ -127,9 +127,16 @@
 
   /*tokes de radio para cada uso*/
 
-  --radius-button: 100%;
-  --radius-image: 50%;
-  --radius-card: 25%;
+  --radius-button: 48px;
+  --radius-image: 24px;
+  --radius-card: 12px;
 
   /*no uso elevacion*/
+}
+html[data-theme="light"] {
+  color-scheme: light !important;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark !important;
 }
