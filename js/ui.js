@@ -1,0 +1,130 @@
+// ui.js
+// Todo lo que crea o modifica elementos del DOM de forma reutilizable.
+import { leer, guardar } from "./almacen.js";
+import { obtenerTipo } from "./rutas.js";
+
+/* ---------- Tema claro / oscuro ---------- */
+
+export function iniciarTema() {
+  const toggleBtn = document.getElementById("theme-toggle");
+  const html = document.documentElement;
+
+  const temaGuardado = leer("theme");
+  if (temaGuardado) html.setAttribute("data-theme", temaGuardado);
+
+  if (!toggleBtn) {
+    console.warn('No se encontró el botón con id="theme-toggle"');
+    return;
+  }
+
+  toggleBtn.addEventListener("click", () => {
+    const sistemaOscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const actual = html.getAttribute("data-theme") || (sistemaOscuro ? "dark" : "light");
+    const nuevo = actual === "light" ? "dark" : "light";
+
+    html.setAttribute("data-theme", nuevo);
+    guardar("theme", nuevo);
+  });
+}
+
+/* ---------- Helpers genéricos ---------- */
+
+export function crearElemento(etiqueta, texto = "") {
+  const nodo = document.createElement(etiqueta);
+  nodo.textContent = texto;
+  return nodo;
+}
+
+export function crearBoton(texto, accion, id) {
+  const boton = crearElemento("button", texto);
+  boton.type = "button";
+  if (accion) boton.dataset.accion = accion;
+  if (id) boton.dataset.id = id;
+  return boton;
+}
+
+// Muestra (o limpia) el error de un campo de formulario.
+export function mostrarError(campo, texto) {
+  campo.setAttribute("aria-invalid", texto ? "true" : "false");
+  const caja = document.querySelector(`#${campo.id}-error`);
+  if (caja) caja.textContent = texto || "";
+}
+
+/* ---------- Rutas ---------- */
+
+export function pintarRutas(contenedor, listaRutas) {
+  if (!contenedor) return;
+  contenedor.innerHTML = "";
+
+  if (listaRutas.length === 0) {
+    contenedor.append(crearElemento("p", "Ninguna ruta tiene esa categoría."));
+    return;
+  }
+
+  listaRutas.forEach((ruta) => {
+    const categoria = obtenerTipo(ruta.tipoId);
+    const tarjeta = document.createElement("article");
+    tarjeta.classList.add("tarjeta");
+    tarjeta.innerHTML = `
+      <h2>${ruta.nombre}</h2>
+      <p><strong>Tipo:</strong> ${categoria.nombre}</p>
+      <p><strong>Distancia:</strong> ${ruta.distancia} km</p>
+      <p><strong>Duración:</strong> ${ruta.tiempo} horas</p>
+      <p><strong>Dificultad:</strong> ${ruta.dificultad}/3</p>
+    `;
+    contenedor.appendChild(tarjeta);
+  });
+}
+
+export function pintarResumen(contenedor, datos) {
+  if (!contenedor) return;
+  contenedor.replaceChildren(
+    crearElemento("p", `Rutas: ${datos.rutas} / Km: ${datos.km}`)
+  );
+}
+
+export function crearBotonesFiltro(contenedor, tipos, alFiltrar) {
+  if (!contenedor) return;
+
+  const btnTodas = crearElemento("button", "Todas");
+  btnTodas.addEventListener("click", () => alFiltrar(null));
+  contenedor.appendChild(btnTodas);
+
+  tipos.forEach((t) => {
+    const btn = crearElemento("button", t.nombre);
+    btn.addEventListener("click", () => alFiltrar(t.id));
+    contenedor.appendChild(btn);
+  });
+}
+
+// Botón "Ver más / Ocultar" de las rutas ya escritas en el HTML.
+export function activarDetallesRutas(articulos, listaRutas) {
+  articulos.forEach((articulo, indice) => {
+    const boton = articulo.querySelector("button");
+    const ruta = listaRutas[indice];
+    if (!boton || !ruta) return;
+
+    boton.addEventListener("click", () => {
+      const detalles = articulo.querySelector(".detalles");
+
+      if (detalles) {
+        detalles.remove();
+        boton.textContent = "Ver más";
+        return;
+      }
+
+      const categoria = obtenerTipo(ruta.tipoId);
+      const nuevo = document.createElement("div");
+      nuevo.classList.add("detalles");
+      nuevo.innerHTML = `
+        <p>Nombre: ${ruta.nombre}</p>
+        <p>Tipo: ${categoria.nombre}</p>
+        <p>Distancia: ${ruta.distancia} km</p>
+        <p>Duración: ${ruta.tiempo} horas</p>
+        <p>Dificultad: ${ruta.dificultad}/3</p>
+      `;
+      articulo.appendChild(nuevo);
+      boton.textContent = "Ocultar";
+    });
+  });
+}

@@ -1,0 +1,232 @@
+:root {
+  color-scheme: light dark;
+  --primitive-primary-light: #be81ca;
+  --primitive-color-on-text-light: #000;
+  --primitive-color-on-background-light: #c9c9c9;
+  --primitive-color-on-surface-button-light: #234428;
+  --primitive-color-on-button-light: #72a779;
+  --primitive-color-on-error-light: #f0d600;
+  --primitive-color-on-surface-error-light: #b1a800;
+  --primitive-color-on-border-light: #93639b;
+  --primitive-color-on-accessibility-light: #7aedeb;
+  --primitive-color-on-easy-path-light: #96fe6f;
+  --primitive-color-on-medium-path-light: #fdef6e;
+  --primitive-color-on-hard-path-light: #fd3f42;
+  --primitive-primary-dark: #813b8c;
+  --primitive-color-on-text-dark: #fff;
+  --primitive-color-on-background-dark: #595959;
+  --primitive-color-on-surface-button-dark: #476b4c;
+  --primitive-color-on-button-dark: #234428;
+  --primitive-color-on-error-dark: #5f5807;
+  --primitive-color-on-surface-error-dark: #afa000;
+  --primitive-color-on-border-dark: #a44ab2;
+  --primitive-color-on-accessibility-dark: #65f5fd;
+  --primitive-color-on-easy-path-dark: #81fd65;
+  --primitive-color-on-medium-path-dark: #fdf865;
+  --primitive-color-on-hard-path-dark: #fd1b1e;
+  --primary: light-dark(var(--primitive-primary-light), var(--primitive-primary-dark));
+  --color-on-text: light-dark(var(--primitive-color-on-text-light), var(--primitive-color-on-text-dark));
+  --color-on-background: light-dark(var(--primitive-color-on-background-light), var(--primitive-color-on-background-dark));
+  --color-on-surface-button: light-dark(var(--primitive-color-on-surface-button-light), var(--primitive-color-on-surface-button-dark));
+  --color-on-button: light-dark(var(--primitive-color-on-button-light), var(--primitive-color-on-button-dark));
+  --color-on-error: light-dark(var(--primitive-color-on-error-light), var(--primitive-color-on-error-dark));
+  --color-on-surface-error: light-dark(var(--primitive-color-on-surface-error-light), var(--primitive-color-on-surface-error-dark));
+  --color-on-border: light-dark(var(--primitive-color-on-border-light), var(--primitive-color-on-border-dark));
+  --color-on-accessibility: light-dark(var(--primitive-color-on-accessibility-light), var(--primitive-color-on-accessibility-dark));
+  --color-on-easy-path: light-dark(var(--primitive-color-on-easy-path-light), var(--primitive-color-on-easy-path-dark));
+  --color-on-medium-path: light-dark(var(--primitive-color-on-medium-path-light), var(--primitive-color-on-medium-path-dark));
+  --color-on-hard-path: light-dark(var(--primitive-color-on-hard-path-light), var(--primitive-color-on-hard-path-dark));
+  --titulo-de-la-ruta-font-family: "Konkhmer Sleokchher", sans-serif;
+  --titulo-de-la-ruta-font-size: 2rem;
+  --descripcion-ruta-font-family: "Kokoro", sans-serif;
+  --descripcion-ruta-font-size: 1.25rem;
+  --texto-tiempo-y-distancia-font-family: "Konkhmer Sleokchher", sans-serif;
+  --texto-tiempo-y-distancia-font-size: 2.5rem;
+  --boton-font-family: "Konkhmer Sleokchher", sans-serif;
+  --boton-font-size: 2.25rem;
+  --titulo-font-family: "Momo Trust Display", sans-serif;
+  --titulo-font-size: 3rem;
+  --letra-para-enunciar-font-family: "Kokoro", sans-serif;
+  --letra-para-enunciar-font-size: 1.5rem;
+  --spacing-xs: .25rem;
+  --spacing-sm: .5rem;
+  --spacing-md: .75rem;
+  --spacing-base: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-4xl: 5rem;
+  --radius-button: 48px;
+  --radius-image: 24px;
+  --radius-card: 12px;
+}
+
+html[data-theme="light"] {
+  color-scheme: light !important;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark !important;
+}
+
+*, :before, :after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+}
+
+img, picture, video {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+body {
+  font-family: var(--descripcion-ruta-font-family);
+  font-size: var(--descripcion-ruta-font-size);
+  color: var(--color-on-text);
+  background-color: var(--color-on-background);
+}
+
+footer {
+  background-color: var(--primary);
+}
+
+h1 {
+  font-family: var(--titulo-font-family);
+  font-size: var(--titulo-font-size);
+  color: var(--color-on-text);
+}
+
+h2 {
+  font-family: var(--titulo-de-la-ruta-font-family);
+  font-size: var(--titulo-de-la-ruta-font-size);
+  color: var(--color-on-text);
+}
+
+p {
+  font-family: var(--descripcion-ruta-font-family);
+  font-size: var(--descripcion-ruta-font-size);
+  color: var(--color-on-text);
+}
+
+button {
+  font-family: var(--boton-font-family);
+  font-size: var(--boton-font-size);
+  background-color: var(--color-on-button);
+  cursor: pointer;
+  border: .5rem solid var(--color-on-surface-button);
+  border-radius: 48px;
+  padding: .5rem;
+}
+
+article {
+  padding-bottom: 3rem;
+}
+
+img {
+  max-width: 10rem;
+  height: auto;
+}
+
+.o-contenedor {
+  width: 100%;
+  max-width: 1200px;
+  padding-inline: var(--spacing-base);
+  margin-inline: auto;
+}
+
+.o-grid {
+  gap: var(--spacing-base);
+  grid-template-columns: repeat(2, 1fr);
+  display: grid;
+}
+
+.o-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.o-grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.cabecera {
+  background-color: var(--primary);
+  flex-direction: row;
+  justify-content: space-around;
+  display: flex;
+}
+
+.o-flex_centro {
+  flex-direction: column;
+  justify-content: center;
+  justify-self: center;
+  display: flex;
+}
+
+.error {
+  color: var(--color-on-error);
+  margin: .25rem 0 0;
+  font-size: .9rem;
+}
+
+.error:empty {
+  display: none;
+}
+
+[aria-invalid="true"] {
+  border: 2px solid var(--color-on-error);
+}
+
+.o-img_mapa {
+  width: 75%;
+  max-width: 90%;
+  height: 75%;
+  max-height: 90%;
+}
+
+.o-menu_dentro {
+  color: var(--color-on-text);
+  background-color: var(--color-on-button);
+  border: .5rem solid var(--color-on-surface-button);
+  border-radius: 48px;
+  margin-right: 1rem;
+  padding: 1rem;
+}
+
+.o-menu {
+  background-color: var(--primary);
+  margin-top: auto;
+  margin-bottom: auto;
+  margin-left: auto;
+}
+
+.o-rutas {
+  background-color: var(--color-on-background);
+  flex-wrap: wrap;
+  justify-content: space-around;
+  padding: 1rem;
+  display: flex;
+}
+/*# sourceMappingURL=Diseño web.47ca9330.css.map */

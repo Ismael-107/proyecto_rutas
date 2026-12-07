@@ -3,6 +3,6 @@ color: var(--color-on-text);
 background-color: var(--color-on-button);
 padding: 1rem;
 border: 0.5rem solid var(--color-on-surface-button);
-border-radius: 48px;
+border-radius: var(--radius-button);
 margin-right: 1rem;
 }

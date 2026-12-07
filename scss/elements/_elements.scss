@@ -7,7 +7,9 @@ body {
   color: var(--color-on-text);
   background-color: var(--color-on-background);
 }
-
+footer{
+  background-color: var(--primary);
+}
 h1 {
   font-family: var(--titulo-font-family);
   font-size: var(--titulo-font-size);
@@ -34,6 +36,10 @@ button {
   border: 0.5rem solid var(--color-on-surface-button);
   border-radius: 48px;
   padding: 0.5rem;
+}
+
+article{
+  padding-bottom: 3rem;
 }
 
 img {

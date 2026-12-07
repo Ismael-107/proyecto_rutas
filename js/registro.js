@@ -1,8 +1,15 @@
-// js/registro.js
+// registro.js
+// Formulario de registro y gestión de usuarios (crear / editar / borrar).
 import * as v from './validacion.js';
+import { obtenerTodos, crear, actualizar, borrar } from './almacen.js';
+import { mostrarError, crearElemento, crearBoton } from './ui.js';
 
-const form = document.querySelector('#registro');
-if (form) {
+const CLAVE = 'usuarios';
+
+export function iniciarRegistro() {
+  const form = document.querySelector('#registro');
+  if (!form) return;
+
   const usuario = document.querySelector('#usuario');
   const email = document.querySelector('#email');
   const password = document.querySelector('#password');
@@ -17,7 +24,6 @@ if (form) {
   const lista = document.querySelector('#lista-usuarios');
   const usuariosVacio = document.querySelector('#usuarios-vacio');
 
-  const CLAVE = 'usuarios';
   const hoyISO = () => {
     const hoy = new Date();
     const local = new Date(hoy.getTime() - hoy.getTimezoneOffset() * 60000);
@@ -25,32 +31,7 @@ if (form) {
   };
   nacimiento.max = hoyISO();
 
-  function leerUsuarios() {
-    try {
-      const datos = JSON.parse(localStorage.getItem(CLAVE) || '[]');
-      return Array.isArray(datos) ? datos : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function guardarUsuarios(usuarios) {
-    localStorage.setItem(CLAVE, JSON.stringify(usuarios));
-  }
-
-
-function mostrarError(campo, texto) {
-    const caja = document.querySelector(`#${campo.id}-error`);
-    if (texto) {
-        campo.setAttribute('aria-invalid', 'true');
-    } else {
-        campo.setAttribute('aria-invalid', 'false');
-    }
-    if (caja) {
-        caja.textContent = texto || '';
-    }
-}
-
+  /* ---------- Validación de campos ---------- */
 
   const campos = [
     [usuario, () => v.validarUsuario(usuario.value, {
@@ -89,26 +70,16 @@ function mostrarError(campo, texto) {
     if (confirmar.dataset.tocado) comprobar(confirmar, campos[3][1]);
   });
 
-  
-
-function validarTodo() {
-    let primerCampoIncorrecto = null;
-
+  function validarTodo() {
+    let primerIncorrecto = null;
     for (const [campo, validar] of campos) {
-        campo.dataset.tocado = 'true';
-
-        const error = comprobar(campo, validar);
-        if (error && !primerCampoIncorrecto) {
-            primerCampoIncorrecto = campo;
-        }
+      campo.dataset.tocado = 'true';
+      const error = comprobar(campo, validar);
+      if (error && !primerIncorrecto) primerIncorrecto = campo;
     }
-
-    if (primerCampoIncorrecto) {
-        primerCampoIncorrecto.focus();
-    }
-    return primerCampoIncorrecto === null;
-}
-
+    if (primerIncorrecto) primerIncorrecto.focus();
+    return primerIncorrecto === null;
+  }
 
   function limpiarErrores() {
     campos.forEach(([campo]) => {
@@ -116,6 +87,8 @@ function validarTodo() {
       mostrarError(campo, '');
     });
   }
+
+  /* ---------- Modo crear / editar ---------- */
 
   function modoRegistro(user = null) {
     form.reset();
@@ -140,22 +113,10 @@ function validarTodo() {
     }
   }
 
-  function crearElemento(etiqueta, texto = '') {
-    const nodo = document.createElement(etiqueta);
-    nodo.textContent = texto;
-    return nodo;
-  }
-
-  function crearBoton(texto, accion, id) {
-    const boton = crearElemento('button', texto);
-    boton.type = 'button';
-    boton.dataset.accion = accion;
-    boton.dataset.id = id;
-    return boton;
-  }
+  /* ---------- Listado ---------- */
 
   function pintarUsuarios() {
-    const usuarios = leerUsuarios();
+    const usuarios = obtenerTodos(CLAVE);
     usuariosVacio.hidden = usuarios.length > 0;
     lista.replaceChildren();
 
@@ -172,6 +133,8 @@ function validarTodo() {
     });
   }
 
+  /* ---------- Eventos ---------- */
+
   form.addEventListener('submit', (evento) => {
     evento.preventDefault();
     if (!validarTodo()) return;
@@ -184,25 +147,20 @@ function validarTodo() {
       // Importante: password y confirmar NO se incluyen en el objeto.
     };
 
-    const usuarios = leerUsuarios();
     const id = form.dataset.editando;
 
-    if (id) {
-      const indice = usuarios.findIndex((u) => u.id === id);
-      if (indice === -1) {
-        aviso.textContent = 'No se ha encontrado el usuario que quieres editar.';
-        modoRegistro();
-        return;
-      }
-      usuarios[indice] = { ...usuarios[indice], ...dato };
-      aviso.textContent = 'Usuario actualizado.';
-    } else {
-      usuarios.push({ ...dato, id: `${Date.now()}-${Math.random().toString(16).slice(2)}` });
-      aviso.textContent = 'Cuenta creada correctamente.';
-    }
-
     try {
-      guardarUsuarios(usuarios);
+      if (id) {
+        if (!actualizar(CLAVE, id, dato)) {
+          aviso.textContent = 'No se ha encontrado el usuario que quieres editar.';
+          modoRegistro();
+          return;
+        }
+        aviso.textContent = 'Usuario actualizado.';
+      } else {
+        crear(CLAVE, dato);
+        aviso.textContent = 'Cuenta creada correctamente.';
+      }
       modoRegistro();
       pintarUsuarios();
     } catch {
@@ -216,8 +174,7 @@ function validarTodo() {
     const boton = evento.target.closest('button[data-accion]');
     if (!boton) return;
 
-    const usuarios = leerUsuarios();
-    const user = usuarios.find((u) => u.id === boton.dataset.id);
+    const user = obtenerTodos(CLAVE).find((u) => u.id === boton.dataset.id);
     if (!user) return;
 
     if (boton.dataset.accion === 'editar') {
@@ -225,7 +182,7 @@ function validarTodo() {
       usuario.focus();
     } else if (boton.dataset.accion === 'borrar' &&
                confirm(`¿Borrar al usuario «${user.usuario}»?`)) {
-      guardarUsuarios(usuarios.filter((u) => u.id !== user.id));
+      borrar(CLAVE, user.id);
       if (form.dataset.editando === user.id) modoRegistro();
       pintarUsuarios();
       aviso.textContent = 'Usuario borrado.';
