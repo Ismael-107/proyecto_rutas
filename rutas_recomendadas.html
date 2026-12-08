@@ -17,6 +17,23 @@
     <main>
         <h1>Rutas recomendadas</h1>
             <div id="boton_filtro"></div>
+            <div role="search" id="controles-rutas">
+                <label for="buscador">Buscar ruta</label>
+                <input type="search" id="buscador" placeholder="Nombre de la ruta...">
+
+                <label for="orden">Ordenar por</label>
+                <select id="orden">
+                    <option value="">Sin ordenar</option>
+                    <option value="nombre:asc">Nombre (A-Z)</option>
+                    <option value="distancia:asc">Distancia (menor a mayor)</option>
+                    <option value="distancia:desc">Distancia (mayor a menor)</option>
+                    <option value="tiempo:asc">Duración (menor a mayor)</option>
+                    <option value="dificultad:asc">Dificultad (menor a mayor)</option>
+                    <option value="dificultad:desc">Dificultad (mayor a menor)</option>
+                </select>
+
+                <button type="button" id="limpiar-filtros">Limpiar</button>
+            </div>
         <section id="listado-rutas" class="rutas_recomendada">
         </section>
         <article id="resumen-rutas">
