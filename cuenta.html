@@ -6,7 +6,6 @@
   <title>Cuenta</title>
   <link rel="stylesheet" href="css/main.css">
   <script type="module" src="./js/main.js"></script>
-  <script type="module" src="./js/registro.js"></script>
 </head>
 <body>
   <header>
@@ -17,10 +16,34 @@
       <a href="cuenta.html" hidden>
         <img src="img/cuenta_inactiva.png" alt="Imagen de la cuenta">
       </a>
+ 
+      <!-- Sesión: main.js muestra u oculta cada elemento según quién haya entrado -->
+      <div id="zona-sesion">
+        <a id="enlace-acceso" href="#acceso">Iniciar sesión</a>
+        <span id="sesion-nombre" hidden></span>
+        <button type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
+      </div>
     </nav>
   </header>
 
   <main>
+        <form id="acceso" novalidate>
+      <h2>¿Ya tienes una cuenta? Inicia sesión</h2>
+ 
+      <label for="acceso-usuario">Nombre de usuario:</label>
+      <input type="text" id="acceso-usuario" name="usuario" required
+             minlength="3" maxlength="20" autocomplete="username"
+             aria-describedby="acceso-usuario-error">
+      <p class="error" id="acceso-usuario-error"></p>
+ 
+      <label for="acceso-email">Correo electrónico:</label>
+      <input type="email" id="acceso-email" name="email" required
+             autocomplete="email" aria-describedby="acceso-email-error">
+      <p class="error" id="acceso-email-error"></p>
+ 
+      <button type="submit" id="acceso-entrar">Entrar</button>
+    </form>
+    <br><br>
     <h1>Cuenta</h1>
     <h2 id="registro-titulo">Crear una cuenta</h2>
 
@@ -68,10 +91,6 @@
       <p role="status" id="registro-aviso"></p>
     </form>
 
-    <p>¿Ya tienes una cuenta? 
-      <a href="index.html">Iniciar sesión</a>
-    </p>
-
     <section id="usuarios">
       <h2>Usuarios</h2>
       <p id="usuarios-vacio">Todavía no hay usuarios.</p>
@@ -80,3 +99,5 @@
   </main>
 </body>
 </html>
+ 
+

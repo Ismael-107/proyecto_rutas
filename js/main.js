@@ -11,10 +11,13 @@ import {
   activarDetallesRutas,
   crearZonaEstado,
   mostrarEstado,
-  retrasar
+  retrasar,
+  pintarCabeceraSesion
 } from "./ui.js";
 import { iniciarRegistro } from "./registro.js";
 import { iniciarContacto } from "./contacto.js";
+import { iniciarLogin } from "./login.js";
+import { obtenerSesion, cerrarSesion, alCambiarSesion } from "./sesion.js";
 
 const contenedor = document.querySelector("#listado-rutas");
 const botonesFiltro = document.querySelector("#boton_filtro");
@@ -145,7 +148,15 @@ async function cargarAyuda() {
   }
 }
 
+function iniciarCabecera() {
+  pintarCabeceraSesion(obtenerSesion());
+  alCambiarSesion(() => pintarCabeceraSesion(obtenerSesion()));
+  document.querySelector("#cerrar-sesion")?.addEventListener("click", cerrarSesion);
+}
+
 iniciarTema();
+iniciarCabecera();
+iniciarLogin();
 iniciarRutas();
 cargarAyuda();
 iniciarRegistro();

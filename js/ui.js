@@ -165,3 +165,17 @@ export function activarDetallesRutas(articulos, listaRutas, tipos) {
     });
   });
 }
+
+/* ---------- Cabecera de sesión ---------- */
+export function pintarCabeceraSesion(sesion) {
+  const nombre = document.querySelector("#sesion-nombre");
+  const salir = document.querySelector("#cerrar-sesion");
+  const enlace = document.querySelector("#enlace-acceso");
+
+  if (nombre) {
+    nombre.textContent = sesion ? `Hola, ${sesion.usuario}` : "";
+    nombre.hidden = !sesion;
+  }
+  if (salir) salir.hidden = !sesion;
+  if (enlace) enlace.hidden = Boolean(sesion);
+}
