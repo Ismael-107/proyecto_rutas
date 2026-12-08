@@ -1,58 +1,63 @@
-// almacen.js
-// Única capa que toca localStorage. El resto de archivos usan estas funciones.
+const URL_API = 'http://localhost:3000';
+const CABECERAS_JSON = { 'Content-Type': 'application/json' };
 
-/* ---------- Utilidades de bajo nivel (clave -> valor) ---------- */
-
-export function leer(clave, porDefecto = null) {
+async function pedir(ruta, opciones, accion) {
+  let respuesta;
   try {
-    const crudo = localStorage.getItem(clave);
-    return crudo === null ? porDefecto : JSON.parse(crudo);
+    respuesta = await fetch(`${URL_API}/${ruta}`, opciones);
   } catch {
-    return porDefecto;
+    // fetch solo rechaza la promesa cuando no hay conexión con el servidor.
+    throw new Error('No se pudo conectar con el servidor. ¿Está encendida la API?');
   }
+
+  // Un 404 o un 500 NO hacen fallar a fetch: hay que comprobarlo a mano.
+  if (!respuesta.ok) {
+    const error = new Error(`Error ${respuesta.status} al ${accion}`);
+    error.status = respuesta.status;
+    throw error;
+  }
+  return respuesta;
 }
 
-export function guardar(clave, valor) {
-  localStorage.setItem(clave, JSON.stringify(valor));
+export async function obtenerTodos(coleccion) {
+  const respuesta = await pedir(coleccion, { method: 'GET' }, `obtener ${coleccion}`);
+  return respuesta.json();
 }
 
-export function eliminar(clave) {
-  localStorage.removeItem(clave);
+export async function obtenerPorId(coleccion, id) {
+  const respuesta = await pedir(`${coleccion}/${id}`, { method: 'GET' }, `obtener ${coleccion}/${id}`);
+  return respuesta.json();
 }
 
-export function generarId() {
-  return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+export async function crear(coleccion, dato) {
+  const respuesta = await pedir(coleccion, {
+    method: 'POST',
+    headers: CABECERAS_JSON,
+    body: JSON.stringify(dato)
+  }, `crear en ${coleccion}`);
+  return respuesta.json();
 }
 
-/* ---------- CRUD de colecciones (listas de objetos con id) ---------- */
-
-export function obtenerTodos(coleccion) {
-  const datos = leer(coleccion, []);
-  return Array.isArray(datos) ? datos : [];
+export async function actualizar(coleccion, id, dato) {
+  const respuesta = await pedir(`${coleccion}/${id}`, {
+    method: 'PATCH',
+    headers: CABECERAS_JSON,
+    body: JSON.stringify(dato)
+  }, `actualizar ${coleccion}/${id}`);
+  return respuesta.json();
 }
 
-export function obtenerPorId(coleccion, id) {
-  return obtenerTodos(coleccion).find((item) => item.id === id) ?? null;
+export async function borrar(coleccion, id) {
+  await pedir(`${coleccion}/${id}`, { method: 'DELETE' }, `borrar ${coleccion}/${id}`);
 }
 
-export function crear(coleccion, dato) {
-  const lista = obtenerTodos(coleccion);
-  const nuevo = { ...dato, id: dato.id ?? generarId() };
-  lista.push(nuevo);
-  guardar(coleccion, lista);
-  return nuevo;
-}
-
-export function actualizar(coleccion, id, dato) {
-  const lista = obtenerTodos(coleccion);
-  const indice = lista.findIndex((item) => item.id === id);
-  if (indice === -1) return null;
-  lista[indice] = { ...lista[indice], ...dato, id };
-  guardar(coleccion, lista);
-  return lista[indice];
-}
-
-export function borrar(coleccion, id) {
-  const lista = obtenerTodos(coleccion).filter((item) => item.id !== id);
-  guardar(coleccion, lista);
+export async function obtenerTexto(ruta) {
+  let respuesta;
+  try {
+    respuesta = await fetch(ruta);
+  } catch {
+    throw new Error('No se pudo cargar el fichero.');
+  }
+  if (!respuesta.ok) throw new Error(`Error ${respuesta.status} al cargar ${ruta}`);
+  return respuesta.text();
 }
