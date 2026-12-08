@@ -1,15 +1,16 @@
 // ui.js
 // Todo lo que crea o modifica elementos del DOM de forma reutilizable.
-import { leer, guardar } from "./almacen.js";
+import { leerTexto, guardarTexto } from "./preferencias.js";
 import { obtenerTipo } from "./rutas.js";
 
 /* ---------- Tema claro / oscuro ---------- */
+
 
 export function iniciarTema() {
   const toggleBtn = document.getElementById("theme-toggle");
   const html = document.documentElement;
 
-  const temaGuardado = leer("theme");
+  const temaGuardado = leerTexto("theme");
   if (temaGuardado) html.setAttribute("data-theme", temaGuardado);
 
   if (!toggleBtn) {
@@ -23,7 +24,7 @@ export function iniciarTema() {
     const nuevo = actual === "light" ? "dark" : "light";
 
     html.setAttribute("data-theme", nuevo);
-    guardar("theme", nuevo);
+    guardarTexto("theme", nuevo);
   });
 }
 
