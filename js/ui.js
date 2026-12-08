@@ -49,7 +49,17 @@ export function mostrarError(campo, texto) {
   const caja = document.querySelector(`#${campo.id}-error`);
   if (caja) caja.textContent = texto || "";
 }
- 
+
+// Retrasa una función hasta que pasen `ms` sin nuevas llamadas.
+// Sirve para no lanzar una petición por cada tecla pulsada.
+export function retrasar(funcion, ms = 300) {
+  let temporizador;
+  return (...args) => {
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => funcion(...args), ms);
+  };
+}
+
 /* ---------- Estados: cargando / error / vacío ---------- */
  
 // Crea un <p> oculto junto a un elemento de referencia donde se mostrarán los estados.
@@ -70,12 +80,12 @@ export function mostrarEstado(zona, texto = "", esError = false) {
  
 /* ---------- Rutas ---------- */
  
-export function pintarRutas(contenedor, listaRutas, tipos) {
+export function pintarRutas(contenedor, listaRutas, tipos, mensajeVacio = "No hay rutas que mostrar.") {
   if (!contenedor) return;
   contenedor.innerHTML = "";
  
   if (listaRutas.length === 0) {
-    contenedor.append(crearElemento("p", "No hay rutas que mostrar."));
+    contenedor.append(crearElemento("p", mensajeVacio));
     return;
   }
  
@@ -101,17 +111,26 @@ export function pintarResumen(contenedor, datos) {
   );
 }
  
+// Botones de filtro por tipo. alFiltrar recibe el id del tipo, o null para "Todas".
 export function crearBotonesFiltro(contenedor, tipos, alFiltrar) {
   if (!contenedor) return;
- 
-  const btnTodas = crearElemento("button", "Todas");
-  btnTodas.addEventListener("click", () => alFiltrar(null));
-  contenedor.appendChild(btnTodas);
- 
-  tipos.forEach((t) => {
-    const btn = crearElemento("button", t.nombre);
-    btn.addEventListener("click", () => alFiltrar(t.id));
+  contenedor.replaceChildren();
+
+  [{ id: null, nombre: "Todas" }, ...tipos].forEach((opcion) => {
+    const btn = crearBoton(opcion.nombre);
+    btn.dataset.tipo = opcion.id ?? "";
+    btn.addEventListener("click", () => alFiltrar(opcion.id));
     contenedor.appendChild(btn);
+  });
+  marcarFiltroActivo(contenedor, null);
+}
+
+// Marca con aria-pressed el botón del filtro que está activo.
+export function marcarFiltroActivo(contenedor, idTipo) {
+  if (!contenedor) return;
+  const activo = idTipo === null ? "" : String(idTipo);
+  contenedor.querySelectorAll("button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.tipo === activo));
   });
 }
  
@@ -146,4 +165,3 @@ export function activarDetallesRutas(articulos, listaRutas, tipos) {
     });
   });
 }
- 

@@ -17,3 +17,20 @@ export function calcularResumen(listaRutas) {
     km: listaRutas.reduce((total, ruta) => total + ruta.distancia, 0)
   };
 }
+
+export function construirParametros({ texto = "", tipoId = null, orden = "" } = {}) {
+  const parametros = new URLSearchParams();
+
+  const busqueda = texto.trim();
+  if (busqueda) parametros.set("q", busqueda); // busca en todos los campos
+
+  // OJO: tipoId 0 es válido, por eso se compara con null y no con "if (tipoId)".
+  if (tipoId !== null) parametros.set("tipoId", tipoId);
+
+  if (orden) {
+    const [campo, sentido] = orden.split(":");
+    parametros.set("_sort", campo);
+    parametros.set("_order", sentido);
+  }
+  return parametros;
+}
