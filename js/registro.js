@@ -1,10 +1,10 @@
 // registro.js
 // Formulario de registro y gestión de usuarios (crear / editar / borrar).
 import * as v from './validacion.js';
-import { obtenerTodos, crear, actualizar, borrar } from './almacen.js';
-import { mostrarError, crearElemento, crearBoton } from './ui.js';
+import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
+import { mostrarError, crearElemento, crearBoton, crearZonaEstado, mostrarEstado } from './ui.js';
 
-const CLAVE = 'usuarios';
+const COLECCION = 'usuarios';
 
 export function iniciarRegistro() {
   const form = document.querySelector('#registro');
@@ -23,6 +23,9 @@ export function iniciarRegistro() {
   const bloquePasswords = document.querySelector('#registro-passwords');
   const lista = document.querySelector('#lista-usuarios');
   const usuariosVacio = document.querySelector('#usuarios-vacio');
+
+  // Zona donde se mostrará "cargando" o el error al listar.
+  const estado = crearZonaEstado(lista);
 
   const hoyISO = () => {
     const hoy = new Date();
@@ -113,29 +116,37 @@ export function iniciarRegistro() {
     }
   }
 
-  /* ---------- Listado ---------- */
+  /* ---------- Listado (cargando / vacío / error) ---------- */
 
-  function pintarUsuarios() {
-    const usuarios = obtenerTodos(CLAVE);
-    usuariosVacio.hidden = usuarios.length > 0;
+  async function pintarUsuarios() {
+    mostrarEstado(estado, 'Cargando usuarios...');
+    usuariosVacio.hidden = true;
     lista.replaceChildren();
 
-    usuarios.forEach((u) => {
-      const li = document.createElement('li');
-      const fecha = v.aFecha(u.nacimiento).toLocaleDateString('es-ES');
-      li.append(
-        crearElemento('strong', u.usuario),
-        crearElemento('span', ` · ${u.email} · nacido el ${fecha} `),
-        crearBoton('Editar', 'editar', u.id),
-        crearBoton('Borrar', 'borrar', u.id)
-      );
-      lista.append(li);
-    });
+    try {
+      const usuarios = await obtenerTodos(COLECCION);
+      mostrarEstado(estado, '');
+      usuariosVacio.hidden = usuarios.length > 0;
+
+      usuarios.forEach((u) => {
+        const li = document.createElement('li');
+        const fecha = v.aFecha(u.nacimiento).toLocaleDateString('es-ES');
+        li.append(
+          crearElemento('strong', u.usuario),
+          crearElemento('span', ` · ${u.email} · nacido el ${fecha} `),
+          crearBoton('Editar', 'editar', u.id),
+          crearBoton('Borrar', 'borrar', u.id)
+        );
+        lista.append(li);
+      });
+    } catch (error) {
+      mostrarEstado(estado, `No se pudieron cargar los usuarios: ${error.message}`, true);
+    }
   }
 
   /* ---------- Eventos ---------- */
 
-  form.addEventListener('submit', (evento) => {
+  form.addEventListener('submit', async (evento) => {
     evento.preventDefault();
     if (!validarTodo()) return;
 
@@ -148,44 +159,57 @@ export function iniciarRegistro() {
     };
 
     const id = form.dataset.editando;
+    botonGuardar.disabled = true; // evita enviar dos veces mientras se espera
+    aviso.textContent = 'Guardando...';
 
     try {
       if (id) {
-        if (!actualizar(CLAVE, id, dato)) {
-          aviso.textContent = 'No se ha encontrado el usuario que quieres editar.';
-          modoRegistro();
-          return;
-        }
+        await actualizar(COLECCION, id, dato);
         aviso.textContent = 'Usuario actualizado.';
       } else {
-        crear(CLAVE, dato);
+        await crear(COLECCION, dato);
         aviso.textContent = 'Cuenta creada correctamente.';
       }
+      // Solo si el guardado ha ido bien se vacía el formulario y se refresca la lista.
       modoRegistro();
-      pintarUsuarios();
-    } catch {
-      aviso.textContent = 'No se han podido guardar los datos en este navegador.';
+      await pintarUsuarios();
+    } catch (error) {
+      if (id && error.status === 404) {
+        aviso.textContent = 'No se ha encontrado el usuario que quieres editar.';
+        modoRegistro();
+        await pintarUsuarios();
+      } else {
+        // Si falla, NO se toca el formulario: se conserva lo escrito.
+        aviso.textContent = `No se han podido guardar los datos: ${error.message}`;
+      }
+    } finally {
+      botonGuardar.disabled = false;
     }
   });
 
   cancelar.addEventListener('click', () => modoRegistro());
 
-  lista.addEventListener('click', (evento) => {
+  lista.addEventListener('click', async (evento) => {
     const boton = evento.target.closest('button[data-accion]');
     if (!boton) return;
+    const { accion, id } = boton.dataset;
 
-    const user = obtenerTodos(CLAVE).find((u) => u.id === boton.dataset.id);
-    if (!user) return;
+    try {
+      if (accion === 'editar') {
+        const user = await obtenerPorId(COLECCION, id);
+        modoRegistro(user);
+        usuario.focus();
+      } else if (accion === 'borrar') {
+        const nombre = boton.closest('li').querySelector('strong').textContent;
+        if (!confirm(`¿Borrar al usuario «${nombre}»?`)) return;
 
-    if (boton.dataset.accion === 'editar') {
-      modoRegistro(user);
-      usuario.focus();
-    } else if (boton.dataset.accion === 'borrar' &&
-               confirm(`¿Borrar al usuario «${user.usuario}»?`)) {
-      borrar(CLAVE, user.id);
-      if (form.dataset.editando === user.id) modoRegistro();
-      pintarUsuarios();
-      aviso.textContent = 'Usuario borrado.';
+        await borrar(COLECCION, id);
+        if (form.dataset.editando === id) modoRegistro();
+        await pintarUsuarios();
+        aviso.textContent = 'Usuario borrado.';
+      }
+    } catch (error) {
+      aviso.textContent = `No se ha podido completar la acción: ${error.message}`;
     }
   });
 
