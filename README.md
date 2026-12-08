@@ -73,3 +73,244 @@ borra algo.
 - `rutas.js`: lógica de rutas.
 - `validacion.js`: validaciones puras.
 - `registro.js` y `contacto.js`: formularios.
+
+# Preguntas de reflexión
+ 
+## 1. Datos asíncronos frente a datos en el código
+ 
+**Ventajas de cargarlos del servidor**
+ 
+- Los datos están separados del código: puedo cambiarlos sin tocar los
+  archivos JavaScript.
+- Son compartidos y persistentes: lo que guarda un usuario lo ve cualquier
+  navegador que hable con el servidor, no solo el suyo.
+- Hay una única fuente de verdad (`db.json`) en lugar de datos repetidos en
+  `datos.js` y en `localStorage`.
+- El servidor puede hacer el trabajo pesado: buscar, filtrar y ordenar
+  (`?q=playa&_sort=distancia`) sin que el navegador tenga que descargar y
+  recorrer todo.
+- Es la misma forma de trabajar que con un backend real.
+ 
+**Inconvenientes**
+ 
+- Hay latencia: los datos no están al instante, hay que esperar.
+- Puede fallar: el servidor puede estar apagado o la red caída, y la app tiene
+  que saber reaccionar.
+- El código es más complejo (`async/await`, `try/catch`, estados).
+- Pueden llegar respuestas fuera de orden (si pido «pl» y luego «playa», la
+  primera puede llegar más tarde).
+- Si no hay servidor, la app no funciona: antes funcionaba sola.
+ 
+**Qué he tenido que cambiar**
+ 
+- **`almacen.js`** se ha reescrito por dentro con `fetch`. Como toda la app
+  accedía a los datos a través de este módulo, el cambio quedó concentrado ahí.
+- **`datos.js` desaparece.** Sus datos pasaron a `db.json`. `rutas.js` ya no lo
+  importa y `obtenerTipo(tipos, tipoId)` recibe ahora la lista de tipos cargada
+  del servidor.
+- **Todo lo que usa datos es asíncrono.** `main.js` espera a que lleguen los
+  tipos y las rutas (con `Promise.all`) antes de crear los botones de filtro y
+  pintar las tarjetas. Si fallase la carga, esos botones no se activarían.
+- **Estados visibles.** Con `crearZonaEstado` y `mostrarEstado` se muestra
+  «Cargando...», el error del servidor o la lista vacía, también al guardar y
+  borrar.
+- **El formulario solo se vacía si el guardado ha ido bien**; si falla, se
+  conserva lo escrito. Los botones se desactivan mientras se espera, para no
+  enviar dos veces.
+- **Los `id` ahora son números generados por el servidor.** Los atributos del
+  DOM (`data-id`) son siempre texto, así que ya no se puede comparar con `===`
+  contra la lista; para editar se pide el usuario con `obtenerPorId`.
+- **Respuestas atrasadas.** `main.js` numera cada petición (`peticionActual`) y
+  descarta las que llegan cuando ya hay otra más reciente. Además, la búsqueda
+  espera 300 ms sin teclear (`retrasar`) para no lanzar una petición por tecla.
+ 
+## 2. Por qué `fetch` con `async/await`
+ 
+**`XMLHttpRequest`** funciona con eventos y callbacks. Es más largo y hay que
+comprobar el estado a mano en varios sitios. Para crear un mensaje sería algo así:
+ 
+```js
+const xhr = new XMLHttpRequest();
+xhr.open('POST', 'http://localhost:3000/mensajes');
+xhr.setRequestHeader('Content-Type', 'application/json');
+xhr.onload = () => {
+  if (xhr.status >= 200 && xhr.status < 300) {
+    resolver(JSON.parse(xhr.responseText));
+  } else {
+    rechazar(new Error(`Error ${xhr.status}`));
+  }
+};
+xhr.onerror = () => rechazar(new Error('Sin conexión'));
+xhr.send(JSON.stringify(solicitud));
+```
+ 
+**`fetch` con `.then()`** usa promesas, pero cuando hay varios pasos seguidos
+(guardar, luego recargar la lista, luego avisar) se encadenan funciones y
+resulta más difícil de leer:
+ 
+```js
+fetch(`${URL_API}/mensajes`, { method: 'POST', /* ... */ })
+  .then((respuesta) => {
+    if (!respuesta.ok) throw new Error(`Error ${respuesta.status}`);
+    return respuesta.json();
+  })
+  .then(() => obtenerTodos('mensajes'))
+  .then((lista) => pintar(lista))
+  .catch((error) => mostrarEstado(zona, error.message, true));
+```
+ 
+**`fetch` con `async/await`** (lo que uso) se lee de arriba abajo, como código
+normal, y un único `try/catch/finally` recoge tanto los fallos de red como los
+errores que lanzo yo. Este es mi `almacen.js`:
+ 
+```js
+async function pedir(ruta, opciones, accion) {
+  let respuesta;
+  try {
+    respuesta = await fetch(`${URL_API}/${ruta}`, opciones);
+  } catch {
+    // fetch solo rechaza la promesa cuando no hay conexión con el servidor.
+    throw new Error('No se pudo conectar con el servidor. ¿Está encendida la API?');
+  }
+ 
+  // Un 404 o un 500 NO hacen fallar a fetch: hay que comprobarlo a mano.
+  if (!respuesta.ok) {
+    const error = new Error(`Error ${respuesta.status} al ${accion}`);
+    error.status = respuesta.status;
+    throw error;
+  }
+  return respuesta;
+}
+```
+ 
+Y así lo usa `login.js`, donde el flujo (desactivar botón, esperar, tratar el
+resultado, volver a activar) queda en un solo bloque:
+ 
+```js
+botonEntrar.disabled = true;
+mostrarEstado(aviso, 'Comprobando acceso...');
+try {
+  const coincidencias = await obtenerTodos('usuarios', parametros);
+  if (coincidencias.length === 0) {
+    mostrarEstado(aviso, 'Usuario o correo incorrectos.', true);
+    return;
+  }
+  iniciarSesion(coincidencias[0]);
+} catch (error) {
+  mostrarEstado(aviso, `No se ha podido iniciar sesión: ${error.message}`, true);
+} finally {
+  botonEntrar.disabled = false;
+}
+```
+ 
+Con `async/await` además puedo usar `finally`, `return` dentro del `try` y
+`Promise.all` para lanzar varias peticiones a la vez (como en `main.js` con
+`tipos` y `rutas`) sin perder claridad.
+ 
+## 3. Qué protege (y qué no) el inicio de sesión simulado
+ 
+**Lo que consigue**
+ 
+- Mejora la experiencia: la cabecera muestra quién ha entrado y la app cambia
+  según haya sesión o no (solo se ofrecen los botones de editar y borrar con
+  sesión iniciada).
+- Evita acciones accidentales de un visitante, porque los controladores también
+  comprueban `obtenerSesion()`.
+- No guarda ninguna contraseña en el navegador (ni siquiera se almacena), y la
+  sesión vive en `sessionStorage`, así que se pierde al cerrar la pestaña.
+ 
+**Lo que NO protege**
+ 
+- **No hay autenticación real.** Entrar solo exige conocer un nombre de usuario
+  y un correo, y el correo no es un secreto. Cualquiera que los conozca entra.
+- **La API está abierta.** Aunque oculte el botón, cualquiera puede escribir
+  `fetch('http://localhost:3000/usuarios/1', { method: 'DELETE' })` en la consola
+  y borrar datos. Ocultar un botón no protege nada.
+- **La sesión se puede falsificar:** basta con escribir un valor en
+  `sessionStorage` desde las herramientas del navegador.
+- **Los datos son públicos:** `GET /usuarios` devuelve todos los usuarios con
+  sus correos a quien lo pida.
+- Todo viaja por HTTP sin cifrar, y la validación solo está en el cliente.
+ 
+**Qué haría falta en una app real**
+ 
+- Una contraseña por usuario, guardada en el servidor como *hash* (bcrypt o
+  argon2), nunca en claro ni en el navegador.
+- Un endpoint de login en el servidor que compruebe las credenciales y devuelva
+  una sesión: un token (por ejemplo JWT) o una cookie `HttpOnly`, `Secure` y
+  `SameSite`.
+- Que el servidor compruebe esa sesión en **cada** petición protegida y también
+  los permisos (autorización): por ejemplo, que solo el propio usuario o un
+  administrador pueda editar o borrar una cuenta.
+- HTTPS, validación de los datos también en el servidor, CORS restringido y
+  límite de intentos de acceso.
+- Que la API no exponga datos de otros usuarios (por ejemplo, la lista completa
+  con correos).
+ 
+## 4. Una petición real de la app y la del fichero de texto
+ 
+### Petición a la API: buscar y ordenar rutas
+ 
+Lo que lanza `obtenerTodos('rutas', parametros)` cuando escribo «arena»,
+elijo el tipo Playa y ordeno por distancia descendente:
+ 
+```
+GET http://localhost:3000/rutas?q=arena&tipoId=5&_sort=distancia&_order=desc
+```
+ 
+- **En la URL:** el servidor y la colección (`/rutas`) y, después de `?`, los
+  **criterios** de consulta (`q`, `tipoId`, `_sort`, `_order`), montados con
+  `URLSearchParams`.
+- **En el cuerpo:** nada. Un `GET` no envía cuerpo, y por eso no hace falta la
+  cabecera `Content-Type`.
+- **Respuesta:** estado `200 OK`, con `Content-Type: application/json`. El
+  cuerpo es un array de objetos que leo con `respuesta.json()`:
+ 
+```json
+[
+  { "id": 12, "nombre": "Arena mojada", "distancia": 22, "tiempo": 4, "dificultad": 1, "tipoId": 5 },
+  { "id": 11, "nombre": "Arena monto naranja", "distancia": 15, "tiempo": 2, "dificultad": 1, "tipoId": 5 }
+]
+```
+ 
+Cuando **guardo** datos es al revés: los datos van en el cuerpo, en JSON. Por
+ejemplo, al enviar el formulario de contacto:
+ 
+```
+POST http://localhost:3000/mensajes
+Content-Type: application/json
+ 
+{ "nombre": "Ana", "email": "ana@ejemplo.com", "telefono": "", "motivo": "...", "mensaje": "...", "llamada": false }
+```
+ 
+La respuesta es `201 Created` con el objeto guardado, que ya incluye el `id`
+generado por el servidor.
+ 
+### Petición al fichero de texto
+ 
+```
+GET ayuda.txt
+```
+ 
+- **En la URL:** solo la ruta del fichero, relativa a la página. No lleva
+  parámetros.
+- **En el cuerpo:** nada.
+- **Respuesta:** `200 OK` con `Content-Type: text/plain`. El cuerpo es texto
+  sin estructura, que leo con `respuesta.text()` y escribo con `textContent` en
+  un `<pre>`.
+ 
+### Diferencias
+ 
+| | API (`/rutas`) | Fichero de texto (`ayuda.txt`) |
+|---|---|---|
+| Quién responde | json-server (puerto 3000) | El servidor que sirve la página (Live Server) |
+| Formato | JSON (estructurado) | Texto plano |
+| Lectura | `respuesta.json()` → objetos y arrays | `respuesta.text()` → una cadena |
+| Criterios | En la URL (`?q=...`) | No hay |
+| Escritura | `POST`/`PATCH`/`DELETE` con cuerpo JSON | Solo lectura |
+| Origen | Distinto de la página (CORS) | El mismo que la página |
+ 
+Si intentara leer `ayuda.txt` con `respuesta.json()` daría error, porque el
+texto no es JSON válido; y al revés, `respuesta.text()` sobre la API devolvería
+el JSON como una cadena, sin convertirla en objetos.
+ 
