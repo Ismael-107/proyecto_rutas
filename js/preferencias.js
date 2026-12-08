@@ -2,11 +2,11 @@
 export function leerTexto(clave) {
   return localStorage.getItem(clave);
 }
-
+ 
 export function guardarTexto(clave, valor) {
   localStorage.setItem(clave, valor);
 }
-
+ 
 export function leer(clave, porDefecto = null) {
   try {
     const crudo = localStorage.getItem(clave);
@@ -15,11 +15,12 @@ export function leer(clave, porDefecto = null) {
     return porDefecto;
   }
 }
-
+ 
 export function guardar(clave, valor) {
   localStorage.setItem(clave, JSON.stringify(valor));
 }
-
+ 
 export function eliminar(clave) {
   localStorage.removeItem(clave);
 }
+ 

@@ -1,11 +1,18 @@
 // contacto.js
 // Formulario "solicitud de ruta" (antes estaba al final de validacion.js).
 import { validarTelefono } from "./validacion.js";
-import { leer, guardar, eliminar } from "./almacen.js";
-import { mostrarError, crearElemento, crearBoton } from "./ui.js";
+import { obtenerTodos, crear, borrar } from "./almacen.js";
+import { leer, guardar, eliminar } from "./preferencias.js";
+import {
+  mostrarError,
+  crearElemento,
+  crearBoton,
+  crearZonaEstado,
+  mostrarEstado
+} from "./ui.js";
 
-const CLAVE_MENSAJES = "mensajesRutas";
-const CLAVE_USUARIO = "usuarioRuta";
+const COLECCION = "mensajes";
+const CLAVE_USUARIO = "usuarioRuta"; // se queda en el navegador, como estaba
 const DURACION = 30 * 24 * 60 * 60 * 1000; // 30 días
 
 export function iniciarContacto() {
@@ -20,6 +27,10 @@ export function iniciarContacto() {
   const mensaje = document.querySelector("#f_mensaje");
   const contador = document.querySelector("#contador-mensaje");
   const listaMensajes = document.querySelector("#lista-mensajes");
+  const botonEnviar = formulario.querySelector('[type="submit"]');
+
+  const estadoLista = crearZonaEstado(listaMensajes);
+  const estadoEnvio = crearZonaEstado(formulario, "afterend");
 
   const camposTocados = new Set();
   const campos = [nombre, email, telefono, motivo, mensaje].filter(Boolean);
@@ -54,16 +65,20 @@ export function iniciarContacto() {
     contador.textContent = `${mensaje.value.length} / 500 caracteres`;
   });
 
-  /* ---------- Mensajes guardados ---------- */
+  /* ---------- Mensajes guardados (API) ---------- */
 
-  const obtenerMensajes = () => {
-    const datos = leer(CLAVE_MENSAJES, []);
-    return Array.isArray(datos) ? datos : [];
-  };
-
-  function mostrarMensajes() {
-    const mensajes = obtenerMensajes();
+  async function mostrarMensajes() {
+    mostrarEstado(estadoLista, "Cargando solicitudes...");
     listaMensajes.replaceChildren();
+
+    let mensajes;
+    try {
+      mensajes = await obtenerTodos(COLECCION);
+    } catch (error) {
+      mostrarEstado(estadoLista, `No se pudieron cargar las solicitudes: ${error.message}`, true);
+      return;
+    }
+    mostrarEstado(estadoLista, "");
 
     if (mensajes.length === 0) {
       listaMensajes.appendChild(
@@ -72,15 +87,19 @@ export function iniciarContacto() {
       return;
     }
 
-    mensajes.forEach((m, indice) => {
+    mensajes.forEach((m) => {
       const tarjeta = document.createElement("article");
       const boton = crearBoton("Borrar");
 
-      boton.addEventListener("click", () => {
-        const actualizados = obtenerMensajes();
-        actualizados.splice(indice, 1);
-        guardar(CLAVE_MENSAJES, actualizados);
-        mostrarMensajes();
+      boton.addEventListener("click", async () => {
+        boton.disabled = true;
+        try {
+          await borrar(COLECCION, m.id);
+          await mostrarMensajes();
+        } catch (error) {
+          boton.disabled = false;
+          mostrarEstado(estadoLista, `No se pudo borrar la solicitud: ${error.message}`, true);
+        }
       });
 
       tarjeta.append(
@@ -94,7 +113,7 @@ export function iniciarContacto() {
     });
   }
 
-  /* ---------- Datos del usuario recordados 30 días ---------- */
+  /* ---------- Datos del usuario recordados 30 días (navegador) ---------- */
 
   function guardarDatosUsuario(nombreUsuario, correoUsuario) {
     guardar(CLAVE_USUARIO, {
@@ -118,7 +137,7 @@ export function iniciarContacto() {
 
   /* ---------- Envío ---------- */
 
-  formulario.addEventListener("submit", (evento) => {
+  formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
 
     let primerIncorrecto = null;
@@ -141,23 +160,35 @@ export function iniciarContacto() {
       llamada: llamada.checked
     };
 
-    const mensajes = obtenerMensajes();
-    mensajes.push(solicitud);
+    botonEnviar.disabled = true;
+    mostrarEstado(estadoEnvio, "Enviando solicitud...");
+
+    try {
+      await crear(COLECCION, solicitud);
+    } catch (error) {
+      // Falla el guardado: no se vacía el formulario, se conserva lo escrito.
+      mostrarEstado(estadoEnvio, `No se ha podido enviar la solicitud: ${error.message}`, true);
+      botonEnviar.disabled = false;
+      return;
+    }
+
+    // A partir de aquí el guardado ya ha ido bien.
     guardarDatosUsuario(solicitud.nombre, solicitud.email);
-    guardar(CLAVE_MENSAJES, mensajes);
 
     formulario.reset();
     camposTocados.clear();
     campos.forEach((campo) => {
-      campo.removeAttribute("aria-invalid");
       mostrarError(campo, "");
       campo.removeAttribute("aria-invalid");
     });
     telefono.setCustomValidity("");
     contador.textContent = "0 / 500 caracteres";
 
-    mostrarMensajes();
+    mostrarEstado(estadoEnvio, "Solicitud enviada correctamente.");
+    botonEnviar.disabled = false;
+
     recuperarDatosUsuario();
+    await mostrarMensajes();
   });
 
   mostrarMensajes();
