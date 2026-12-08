@@ -10,6 +10,7 @@ import {
   crearZonaEstado,
   mostrarEstado
 } from "./ui.js";
+import { obtenerSesion, alCambiarSesion } from "./sesion.js";
 
 const COLECCION = "mensajes";
 const CLAVE_USUARIO = "usuarioRuta"; // se queda en el navegador, como estaba
@@ -87,11 +88,16 @@ export function iniciarContacto() {
       return;
     }
 
+    const sesion = obtenerSesion();
     mensajes.forEach((m) => {
       const tarjeta = document.createElement("article");
       const boton = crearBoton("Borrar");
 
       boton.addEventListener("click", async () => {
+        if (!obtenerSesion()) {
+          mostrarEstado(estadoLista, "Debes iniciar sesión para borrar solicitudes.", true);
+          return;
+        }
         boton.disabled = true;
         try {
           await borrar(COLECCION, m.id);
@@ -107,7 +113,7 @@ export function iniciarContacto() {
         crearElemento("p", `Nombre: ${m.nombre}`),
         crearElemento("p", `Correo: ${m.email}`),
         crearElemento("p", `Mensaje: ${m.mensaje}`),
-        boton
+        ...(sesion ? [boton] : []) // borrar solo con sesión iniciada
       );
       listaMensajes.appendChild(tarjeta);
     });
@@ -191,6 +197,9 @@ export function iniciarContacto() {
     await mostrarMensajes();
   });
 
+  alCambiarSesion(() => mostrarMensajes());
+
   mostrarMensajes();
   recuperarDatosUsuario();
 }
+ 

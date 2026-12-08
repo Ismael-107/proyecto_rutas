@@ -3,6 +3,7 @@
 import * as v from './validacion.js';
 import { obtenerTodos, obtenerPorId, crear, actualizar, borrar } from './almacen.js';
 import { mostrarError, crearElemento, crearBoton, crearZonaEstado, mostrarEstado } from './ui.js';
+import { obtenerSesion, cerrarSesion, alCambiarSesion } from './sesion.js';
 
 const COLECCION = 'usuarios';
 
@@ -26,6 +27,7 @@ export function iniciarRegistro() {
 
   // Zona donde se mostrará "cargando" o el error al listar.
   const estado = crearZonaEstado(lista);
+  const avisoSesion = crearZonaEstado(lista);
 
   const hoyISO = () => {
     const hoy = new Date();
@@ -119,6 +121,8 @@ export function iniciarRegistro() {
   /* ---------- Listado (cargando / vacío / error) ---------- */
 
   async function pintarUsuarios() {
+    const sesion = obtenerSesion();
+    mostrarEstado(avisoSesion, sesion ? '' : 'Inicia sesión para poder editar o borrar usuarios.');
     mostrarEstado(estado, 'Cargando usuarios...');
     usuariosVacio.hidden = true;
     lista.replaceChildren();
@@ -133,10 +137,15 @@ export function iniciarRegistro() {
         const fecha = v.aFecha(u.nacimiento).toLocaleDateString('es-ES');
         li.append(
           crearElemento('strong', u.usuario),
-          crearElemento('span', ` · ${u.email} · nacido el ${fecha} `),
-          crearBoton('Editar', 'editar', u.id),
-          crearBoton('Borrar', 'borrar', u.id)
+          crearElemento('span', ` · ${u.email} · nacido el ${fecha} `)
         );
+        // Los botones de editar y borrar solo se ofrecen con sesión iniciada.
+        if (sesion) {
+          li.append(
+            crearBoton('Editar', 'editar', u.id),
+            crearBoton('Borrar', 'borrar', u.id)
+          );
+        }
         lista.append(li);
       });
     } catch (error) {
@@ -194,6 +203,13 @@ export function iniciarRegistro() {
     if (!boton) return;
     const { accion, id } = boton.dataset;
 
+    // Comprobación de comodidad: ocultar botones no protege nada (la API sigue abierta).
+    const sesion = obtenerSesion();
+    if (!sesion) {
+      aviso.textContent = 'Debes iniciar sesión para hacer esto.';
+      return;
+    }
+
     try {
       if (accion === 'editar') {
         const user = await obtenerPorId(COLECCION, id);
@@ -207,10 +223,18 @@ export function iniciarRegistro() {
         if (form.dataset.editando === id) modoRegistro();
         await pintarUsuarios();
         aviso.textContent = 'Usuario borrado.';
+        // Si has borrado tu propia cuenta, se cierra la sesión.
+        if (String(sesion.id) === id) cerrarSesion();
       }
     } catch (error) {
       aviso.textContent = `No se ha podido completar la acción: ${error.message}`;
     }
+  });
+
+  // Al entrar o salir se vuelve a pintar la lista (con o sin botones).
+  alCambiarSesion(() => {
+    if (!obtenerSesion() && form.dataset.editando) modoRegistro();
+    pintarUsuarios();
   });
 
   modoRegistro();
