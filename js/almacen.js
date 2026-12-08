@@ -20,9 +20,12 @@ async function pedir(ruta, opciones, accion) {
   return respuesta;
 }
  
-// GET /coleccion
-export async function obtenerTodos(coleccion) {
-  const respuesta = await pedir(coleccion, { method: 'GET' }, `obtener ${coleccion}`);
+// GET /coleccion  (o GET /coleccion?q=flan&tipoId=1&_sort=distancia&_order=desc)
+// parametros (opcional): URLSearchParams o un objeto simple con los criterios.
+export async function obtenerTodos(coleccion, parametros) {
+  const consulta = new URLSearchParams(parametros ?? '').toString();
+  const ruta = consulta ? `${coleccion}?${consulta}` : coleccion;
+  const respuesta = await pedir(ruta, { method: 'GET' }, `obtener ${coleccion}`);
   return respuesta.json();
 }
  
