@@ -314,3 +314,7 @@ Si intentara leer `ayuda.txt` con `respuesta.json()` daría error, porque el
 texto no es JSON válido; y al revés, `respuesta.text()` sobre la API devolvería
 el JSON como una cadena, sin convertirla en objetos.
  
+## reflexion 
+
+El proyecto esta tomando forma teniendo un filtrado dinamico, inicio de sesion y cerrado recordando al usuario y llamadas a la api junto a un sistema async/await con fetch para llamarla.
+he aprendido a distribuir las funciones en modulos para no sobrecargar el main
