@@ -52,8 +52,7 @@ export function mostrarError(campo, texto) {
 }
 
 /* ---------- Rutas ---------- */
-
-export function pintarRutas(contenedor, listaRutas) {
+export function pintarRutas(contenedor, listaRutas, tipos) {
   if (!contenedor) return;
   contenedor.innerHTML = "";
 
@@ -99,7 +98,7 @@ export function crearBotonesFiltro(contenedor, tipos, alFiltrar) {
 }
 
 // Botón "Ver más / Ocultar" de las rutas ya escritas en el HTML.
-export function activarDetallesRutas(articulos, listaRutas) {
+export function activarDetallesRutas(articulos, listaRutas, tipos) {
   articulos.forEach((articulo, indice) => {
     const boton = articulo.querySelector("button");
     const ruta = listaRutas[indice];
@@ -114,7 +113,7 @@ export function activarDetallesRutas(articulos, listaRutas) {
         return;
       }
 
-      const categoria = obtenerTipo(ruta.tipoId);
+      const categoria = obtenerTipo(tipos, ruta.tipoId);
       const nuevo = document.createElement("div");
       nuevo.classList.add("detalles");
       nuevo.innerHTML = `

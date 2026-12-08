@@ -1,10 +1,10 @@
 // rutas.js
 // Lógica pura sobre las rutas: no toca el DOM ni localStorage.
-import { tipo } from "./datos.js";
 
-// Devuelve el tipo de una ruta; si no existe, "Tipo inexistente" (id 0).
-export function obtenerTipo(tipoId) {
-  return tipo.find((t) => t.id === tipoId) ?? tipo[0];
+const TIPO_INEXISTENTE = { id: 0, nombre: "Tipo inexistente" };
+
+export function obtenerTipo(tipos, tipoId) {
+  return tipos.find((t) => t.id === tipoId) ?? TIPO_INEXISTENTE;
 }
 
 export function filtrarPorTipo(listaRutas, idTipo) {
