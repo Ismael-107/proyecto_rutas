@@ -8,8 +8,8 @@
   --primitive-color-on-background-light: #C9C9C9;
   --primitive-color-on-surface-button-light: #234428;
   --primitive-color-on-button-light: #72A779;
-  --primitive-color-on-error-light: #F0D600;
-  --primitive-color-on-surface-error-light: #B1A800;
+  --primitive-color-on-error-light: #5e0000;
+  --primitive-color-on-surface-error-light: #b10000;
   --primitive-color-on-border-light: #93639B;
   --primitive-color-on-accessibility-light: #7AEDEB;
   --primitive-color-on-easy-path-light: #96FE6F;
@@ -21,8 +21,8 @@
   --primitive-color-on-background-dark: #595959;
   --primitive-color-on-surface-button-dark: #476B4C;
   --primitive-color-on-button-dark: #234428;
-  --primitive-color-on-error-dark: #5F5807;
-  --primitive-color-on-surface-error-dark: #AFA000;
+  --primitive-color-on-error-dark: #ff0000;
+  --primitive-color-on-surface-error-dark: #af0000;
   --primitive-color-on-border-dark: #A44AB2;
   --primitive-color-on-accessibility-dark: #65F5FD;
   --primitive-color-on-easy-path-dark: #81FD65;
@@ -85,7 +85,7 @@
   --texto-tiempo-y-distancia-font-family: "Konkhmer Sleokchher", sans-serif;
   --texto-tiempo-y-distancia-font-size: 2.5rem;
   --boton-font-family: "Konkhmer Sleokchher", sans-serif;
-  --boton-font-size: 2.25rem;
+  --boton-font-size: 1.5rem;
   --titulo-font-family: "Momo Trust Display", sans-serif;
   --titulo-font-size: 3rem;
   --letra-para-enunciar-font-family: "Kokoro", sans-serif;
@@ -199,12 +199,16 @@ button {
 }
 
 article {
-  padding-bottom: 3rem;
+  padding-bottom: 1rem;
 }
 
 img {
   max-width: 10rem;
   height: auto;
+}
+
+main {
+  margin: 3rem;
 }
 
 /* 4. OBJECTS */
@@ -236,15 +240,17 @@ img {
 .cabecera {
   display: flex;
   flex-direction: row;
-  justify-content: space-around;
+  justify-content: space-between;
   background-color: var(--primary);
 }
 
 .o-flex_centro {
   display: flex;
+  align-items: center;
   justify-content: center;
   justify-self: center;
   flex-direction: column;
+  text-align: center;
 }
 
 .error {
@@ -273,11 +279,13 @@ img {
   background-color: var(--color-on-button);
   padding: 1rem;
   border: 0.5rem solid var(--color-on-surface-button);
-  border-radius: 48px;
+  border-radius: var(--radius-button);
   margin-right: 1rem;
 }
 
 .o-menu {
+  display: flex;
+  justify-content: end;
   margin-left: auto;
   margin-top: auto;
   margin-bottom: auto;
@@ -290,6 +298,53 @@ img {
   padding: 1rem;
   justify-content: space-around;
   background-color: var(--color-on-background);
+}
+
+/* 5. COMPONENTS */
+.button {
+  --button-bg: var(--color-on-button);
+  --button-bg-hover: var(--color-on-surface-button);
+  --button-color: var(--color-on-text);
+  --button-border: var(--color-on-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 2px solid var(--button-border);
+  border-radius: var(--radius-button);
+  background: var(--button-bg);
+  color: var(--button-color);
+  font-family: var(--boton-font-family);
+  font-size: var(--boton-font-size);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.button:hover {
+  background: var(--button-bg-hover);
+}
+.button:focus-visible {
+  outline: 3px solid var(--color-on-accessibility);
+  outline-offset: 2px;
+}
+.button:disabled, .button[aria-disabled=true] {
+  --button-bg: var(--color-on-background);
+  --button-bg-hover: var(--color-on-background);
+  --button-border: transparent;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.button--error {
+  --button-bg: var(--color-on-error);
+  --button-bg-hover: var(--color-on-surface-error);
+  --button-border: var(--color-on-surface-error);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
 }
 
 /*# sourceMappingURL=main.css.map */

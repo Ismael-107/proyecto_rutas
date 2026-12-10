@@ -1,6 +1,8 @@
 .o-flex_centro{
     display: flex;
+    align-items: center;
     justify-content: center;
     justify-self: center;
     flex-direction: column;
+    text-align: center;
 }

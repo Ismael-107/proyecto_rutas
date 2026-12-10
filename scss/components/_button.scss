@@ -1,0 +1,48 @@
+.button {
+  // Tokens de componente
+  --button-bg: var(--color-on-button);
+  --button-bg-hover: var(--color-on-surface-button);
+  --button-color: var(--color-on-text);
+  --button-border: var(--color-on-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 2px solid var(--button-border);
+  border-radius: var(--radius-button);
+  background: var(--button-bg);
+  color: var(--button-color);
+  font-family: var(--boton-font-family);
+  font-size: var(--boton-font-size);
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
+  &:hover { background: var(--button-bg-hover); }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-on-accessibility);
+    outline-offset: 2px;
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    --button-bg: var(--color-on-background);
+    --button-bg-hover: var(--color-on-background);
+    --button-border: transparent;
+    cursor: not-allowed;
+    opacity: 0.6; // mejor un token de componente: --button-disabled-opacity
+  }
+
+  &--error {
+    --button-bg: var(--color-on-error);
+    --button-bg-hover: var(--color-on-surface-error);
+    --button-border: var(--color-on-surface-error);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+}

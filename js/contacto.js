@@ -1,6 +1,6 @@
 // contacto.js
 // Formulario "solicitud de ruta" (antes estaba al final de validacion.js).
-import { validarTelefono } from "./validacion.js";
+import { validarTelefono,validarEmail } from "./validacion.js";
 import { obtenerTodos, crear, borrar } from "./almacen.js";
 import { leer, guardar, eliminar } from "./preferencias.js";
 import {
@@ -13,8 +13,8 @@ import {
 import { obtenerSesion, alCambiarSesion } from "./sesion.js";
 
 const COLECCION = "mensajes";
-const CLAVE_USUARIO = "usuarioRuta"; // se queda en el navegador, como estaba
-const DURACION = 30 * 24 * 60 * 60 * 1000; // 30 días
+const CLAVE_USUARIO = "usuarioRuta"; 
+const DURACION = 30 * 24 * 60 * 60 * 1000;
 
 export function iniciarContacto() {
   const formulario = document.querySelector("#formulario-ruta");
@@ -41,6 +41,9 @@ export function iniciarContacto() {
   function validarCampo(campo) {
     if (campo === telefono) {
       telefono.setCustomValidity(validarTelefono(telefono.value, llamada.checked) || "");
+    }
+     if (campo === email) {
+      email.setCustomValidity(validarEmail(email.value) || "");
     }
     const valido = campo.checkValidity();
     mostrarError(campo, valido ? "" : campo.validationMessage);
