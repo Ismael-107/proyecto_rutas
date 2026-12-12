@@ -4,7 +4,7 @@
 
 | Qué | Enlace |
 |---|---|
-| Aplicación publicada | |
+| Aplicación publicada | [pagina desplegada](https://ismael-107.github.io/proyecto_rutas/index.html)|
 | Página de componentes | |
 | Archivo de Figma (versión "Entrega Órbita 2") | |
 
