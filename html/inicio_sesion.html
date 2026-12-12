@@ -10,19 +10,26 @@
 <body id="top">
   <header>
     <nav class="cabecera">
-      <a class="cabecera__logo" href="index.html">
-        <img src="../img/Logotipo.png" alt="Logotipo de la aplicación">
-      </a>
-      <a href="cuenta.html" hidden>
-        <img src="../img/cuenta_inactiva.png" alt="Imagen de la cuenta">
-      </a>
+      <section class="cabecera__barra">
+        <a class="cabecera__enlace" href="index.html">
+          <img class="cabecera__icono" src="../img/Logotipo.png"
+               alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
+        </a>
 
-      <!-- Sesión: main.js muestra u oculta cada elemento según quién haya entrado -->
-      <p class="sesion" id="zona-sesion">
-        <a class="button button--pequeno" id="enlace-acceso" href="#acceso">Iniciar sesión</a>
-        <span id="sesion-nombre" hidden></span>
-        <button class="button button--pequeno button--secundario" type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
-      </p>
+        <ul class="cabecera__acciones">
+          <li>
+            <button class="button" id="theme-toggle" type="button" aria-pressed="false">
+              <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
+              </svg>
+              Cambiar modo
+            </button>
+          </li>
+          <li hidden>
+            <button class="button button--pequeno" type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
+          </li>
+        </ul>
+      </section>
     </nav>
   </header>
 
@@ -42,6 +49,7 @@
           <label class="campo__etiqueta" for="acceso-usuario">Nombre de usuario:</label>
           <input class="campo__input" type="text" id="acceso-usuario" name="usuario" required
                  minlength="3" maxlength="20" autocomplete="username"
+                 placeholder="Ej. fulanito"
                  aria-describedby="acceso-usuario-error">
           <span class="error campo__error" id="acceso-usuario-error"></span>
         </p>
@@ -49,7 +57,9 @@
         <p class="campo">
           <label class="campo__etiqueta" for="acceso-email">Correo electrónico:</label>
           <input class="campo__input" type="email" id="acceso-email" name="email" required
-                 autocomplete="email" aria-describedby="acceso-email-error">
+                 autocomplete="email"
+                 placeholder="Ej. correo@ejemplo.com"
+                 aria-describedby="acceso-email-error">
           <span class="error campo__error" id="acceso-email-error"></span>
         </p>
 

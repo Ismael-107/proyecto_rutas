@@ -10,18 +10,26 @@
 <body id="top">
   <header>
     <nav class="cabecera">
-      <a class="cabecera__logo" href="index.html">
-        <img src="../img/Logotipo.png" alt="Logotipo de la aplicación">
-      </a>
-      <a href="cuenta.html" hidden>
-        <img src="../img/cuenta_inactiva.png" alt="Imagen de la cuenta">
-      </a>
+      <section class="cabecera__barra">
+        <a class="cabecera__enlace" href="index.html">
+          <img class="cabecera__icono" src="../img/Logotipo.png"
+               alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
+        </a>
 
-      <p class="sesion" id="zona-sesion">
-        <a class="button button--pequeno button--secundario" id="enlace-acceso" href="inicio_sesion.html">Iniciar sesión</a>
-        <span id="sesion-nombre" hidden></span>
-        <button class="button button--pequeno button--secundario" type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
-      </p>
+        <ul class="cabecera__acciones">
+          <li>
+            <button class="button" id="theme-toggle" type="button" aria-pressed="false">
+              <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
+              </svg>
+              Cambiar modo
+            </button>
+          </li>
+          <li hidden>
+            <button class="button button--pequeno" type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
+          </li>
+        </ul>
+      </section>
     </nav>
   </header>
 
@@ -41,6 +49,7 @@
           <label class="campo__etiqueta" for="usuario">Nombre de usuario:</label>
           <input class="campo__input" type="text" id="usuario" name="usuario" required
                  minlength="3" maxlength="20" autocomplete="username"
+                 placeholder="Ej. fulanito"
                  aria-describedby="usuario-error">
           <span class="error campo__error" id="usuario-error"></span>
         </p>
@@ -48,7 +57,9 @@
         <p class="campo">
           <label class="campo__etiqueta" for="email">Correo electrónico:</label>
           <input class="campo__input" type="email" id="email" name="email" required
-                 autocomplete="email" aria-describedby="email-error">
+                 autocomplete="email"
+                 placeholder="Ej. correo@ejemplo.com"
+                 aria-describedby="email-error">
           <span class="error campo__error" id="email-error"></span>
         </p>
 
@@ -59,6 +70,7 @@
             <label class="campo__etiqueta" for="password">Contraseña:</label>
             <input class="campo__input" type="password" id="password" name="password" required
                    minlength="8" autocomplete="new-password"
+                   placeholder="••••••••"
                    aria-describedby="password-ayuda password-error">
             <span class="campo__ayuda" id="password-ayuda">Mínimo 8 caracteres, una mayúscula y un número.</span>
             <span class="error campo__error" id="password-error"></span>
@@ -67,7 +79,9 @@
           <p class="campo">
             <label class="campo__etiqueta" for="confirmar">Repetir contraseña:</label>
             <input class="campo__input" type="password" id="confirmar" name="confirmar" required
-                   autocomplete="new-password" aria-describedby="confirmar-error">
+                   autocomplete="new-password"
+                   placeholder="••••••••"
+                   aria-describedby="confirmar-error">
             <span class="error campo__error" id="confirmar-error"></span>
           </p>
         </fieldset>

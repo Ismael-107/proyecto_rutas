@@ -9,12 +9,14 @@
   padding-block: var(--spacing-lg) var(--spacing-xl);
 }
 
-/* Botón "Volver": el tamaño se pasa con los tokens de contexto del botón */
+/* Botón "Volver": rectángulo horizontal delgado, altura fija de 2 rem */
 .detalle-ruta__volver {
-  --button-font-size: 1.125rem;
-  --button-padding-block: 0;
-  --button-padding-inline: var(--spacing-md);
+  --button-font-size: var(--boton-font-size); /* tamaño de texto normal */
+  --button-padding-block: 0;                  /* sin padding vertical extra */
+  --button-padding-inline: var(--spacing-lg); /* padding horizontal para alargar */
+  block-size: 2rem;                           /* altura fija de 2 rem */
   justify-self: start;
+  inline-size: auto; /* se ajusta al texto, forma de rectángulo horizontal */
 }
 
 /* Apilado por defecto: imagen arriba, texto abajo */

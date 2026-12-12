@@ -1,7 +1,7 @@
 @charset "UTF-8";
 /* 1. SETTINGS */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   /*Colores del sistema*/
   /* Modo claro */
   --primitive-primary-light: #BE81CA;
@@ -561,7 +561,7 @@ main > section {
 .rutas-recientes__lista {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
-  gap: var(--spacing-lg);
+  gap: var(--spacing-lg) var(--spacing-2xl);
   list-style: none;
   padding: 0;
 }
@@ -570,6 +570,7 @@ main > section {
 .rutas-recientes__item {
   container-type: inline-size;
   container-name: ruta;
+  height: 100%; /* ocupar el alto completo de la fila para que todas las tarjetas sean iguales */
 }
 
 /* La sección de rutas recientes: 1/10 de margen a cada lado */
@@ -591,6 +592,7 @@ main > section {
   display: grid;
   gap: 1rem; /* solo 1 rem entre imagen y cuadrado de texto */
   color: var(--color-on-text);
+  height: 100%; /* ocupar el alto completo de su celda para que todas las tarjetas sean iguales */
 }
 
 .ruta__img {
@@ -708,18 +710,22 @@ main > section {
   margin-block: var(--spacing-xl);
 }
 
-/* Línea arriba del título: 1/3 del ancho, grueso 0.75 rem, bordes redondeados, color de fondo de las tarjetas */
-#rutas-recientes-titulo::before {
-  content: "";
-  display: block;
-  width: 33.33%;
-  height: 0.75rem;
-  background: var(--primary);
-  border-radius: var(--spacing-base);
-  margin-inline: auto;
-  margin-block-end: var(--spacing-md);
+/* Línea debajo del título: ancho completo, color del borde, grueso fino */
+.linea-titulo {
+  border: none;
+  height: 0.25rem;
+  background: var(--color-on-border);
+  margin-block: var(--spacing-sm);
+  margin-block-end: var(--spacing-lg); /* espacio extra debajo de la línea */
+  width: 100%;
 }
 
+/* Lista con exactamente 2 columnas en desktop */
+@media (min-width: 48rem) {
+  .rutas-recientes__lista--dos-columnas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 /* ===== Tarjeta clicable (enlace "estirado") ===== */
 .ruta__enlace {
   color: inherit;
@@ -751,12 +757,14 @@ main > section {
   padding-block: var(--spacing-lg) var(--spacing-xl);
 }
 
-/* Botón "Volver": el tamaño se pasa con los tokens de contexto del botón */
+/* Botón "Volver": rectángulo horizontal delgado, altura fija de 2 rem */
 .detalle-ruta__volver {
-  --button-font-size: 1.125rem;
-  --button-padding-block: 0;
-  --button-padding-inline: var(--spacing-md);
+  --button-font-size: var(--boton-font-size); /* tamaño de texto normal */
+  --button-padding-block: 0; /* sin padding vertical extra */
+  --button-padding-inline: var(--spacing-lg); /* padding horizontal para alargar */
+  block-size: 2rem; /* altura fija de 2 rem */
   justify-self: start;
+  inline-size: auto; /* se ajusta al texto, forma de rectángulo horizontal */
 }
 
 /* Apilado por defecto: imagen arriba, texto abajo */
@@ -932,7 +940,7 @@ main > section {
 .cuenta {
   display: grid;
   gap: var(--spacing-xl);
-  inline-size: min(100% - 2rem, 36rem);
+  inline-size: min(100% - 2rem, 50rem);
   margin-inline: auto;
   padding-block: var(--spacing-lg) var(--spacing-2xl);
 }

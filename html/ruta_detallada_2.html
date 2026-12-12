@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Los Toruños · Detalle de ruta</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script type="module" src="../js/main.js"></script>
+</head>
+<body id="top">
+  <header>
+    <nav class="cabecera">
+      <section class="cabecera__barra">
+        <a class="cabecera__enlace" href="index.html">
+          <img class="cabecera__icono" src="../img/Logotipo.png"
+               alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
+        </a>
+
+        <ul class="cabecera__acciones">
+          <li>
+            <button class="button" id="theme-toggle" type="button" aria-pressed="false">
+              <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
+              </svg>
+              Cambiar modo
+            </button>
+          </li>
+          <li>
+            <a class="cabecera__enlace" href="inicio_sesion.html">
+              <img class="cabecera__icono" src="../img/cuenta_inactiva.png"
+                   alt="Mi cuenta" width="108" height="108">
+            </a>
+          </li>
+        </ul>
+      </section>
+    </nav>
+  </header>
+
+  <main class="detalle-ruta">
+    <a class="button detalle-ruta__volver" href="rutas_recientes.html">← Volver a las rutas</a>
+
+    <article class="detalle">
+      <img class="detalle__img" src="../img/ruta2.png"
+           alt="Los Toruños"
+           width="600" height="800">
+
+      <section class="detalle__cuerpo">
+        <h1 class="detalle__titulo">Los Toruños</h1>
+
+        <img class="detalle__nivel" src="../img/medio.png"
+             alt="Dificultad media" width="72" height="72">
+
+        <p class="detalle__intro">Esta ruta se hará con 2 paradas y una para comer.</p>
+
+        <ol class="detalle__tramos">
+          <li class="tramo">
+            <h2 class="tramo__titulo">1.ª parte</h2>
+            <p class="tramo__distancia">7 km</p>
+            <p class="tramo__texto">Desde la entrada hasta el principio del puente.</p>
+          </li>
+          <li class="tramo">
+            <h2 class="tramo__titulo">2.ª parte</h2>
+            <p class="tramo__distancia">5 km</p>
+            <p class="tramo__texto">Desde el puente hasta la zona de la playa, donde se hará una parada para comer.</p>
+          </li>
+        </ol>
+
+        <ul class="detalle__iconos">
+          <li><img class="detalle__icono" src="../img/bebe.png" alt="Apta para niños pequeños" width="56" height="56"></li>
+          <li><img class="detalle__icono" src="../img/ciclistas.png" alt="Apta para bicicleta" width="56" height="56"></li>
+        </ul>
+
+        <p class="detalle__datos">
+          <span class="detalle__distancia">15 km</span>
+          <span class="detalle__tiempo">3 h</span>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <a href="#top" class="footer__linea">↑ Ir arriba</a>
+    <section class="footer__contenido">
+      <img class="footer__logo" src="../img/Logotipo.png" alt="Logotipo Rutas Masters Company">
+      <p class="footer__copyright">© Rutas Masters Company</p>
+    </section>
+  </footer>
+</body>
+</html>

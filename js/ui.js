@@ -10,7 +10,13 @@ export function iniciarTema() {
   const html = document.documentElement;
  
   const temaGuardado = leerTexto("theme");
-  if (temaGuardado) html.setAttribute("data-theme", temaGuardado);
+  if (temaGuardado) {
+    html.setAttribute("data-theme", temaGuardado);
+  } else {
+    // Por defecto la aplicación arranca en modo claro
+    html.setAttribute("data-theme", "light");
+    guardarTexto("theme", "light");
+  }
  
   if (!toggleBtn) {
     console.warn('No se encontró el botón con id="theme-toggle"');
@@ -18,8 +24,7 @@ export function iniciarTema() {
   }
  
   toggleBtn.addEventListener("click", () => {
-    const sistemaOscuro = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const actual = html.getAttribute("data-theme") || (sistemaOscuro ? "dark" : "light");
+    const actual = html.getAttribute("data-theme") || "light";
     const nuevo = actual === "light" ? "dark" : "light";
  
     html.setAttribute("data-theme", nuevo);

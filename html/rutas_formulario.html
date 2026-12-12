@@ -1,105 +1,114 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="../css/main.css">
-    <script type="module" src="../js/main.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta de la semana</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script type="module" src="../js/main.js" defer></script>
   <script type="module" src="../js/registro.js"></script>
 </head>
 <body id="top">
-    <header>
-        <nav class="cabecera">
-            <section class="cabecera__barra">
-                <a class="cabecera__enlace" href="index.html">
-                    <img class="cabecera__icono" src="../img/Logotipo.png"
-                         alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
-                </a>
+  <header>
+    <nav class="cabecera">
+      <section class="cabecera__barra">
+        <a class="cabecera__enlace" href="index.html">
+          <img class="cabecera__icono" src="../img/Logotipo.png"
+               alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
+        </a>
 
-                <ul class="cabecera__acciones">
-                    <li>
-                        <button class="button" id="theme-toggle" type="button" aria-pressed="false">
-                            <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                                <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
-                            </svg>
-                            Cambiar modo
-                        </button>
-                    </li>
-                    <li>
-                        <a class="cabecera__enlace" href="inicio_sesion.html">
-                            <img class="cabecera__icono" src="../img/cuenta_inactiva.png"
-                                 alt="Mi cuenta" width="108" height="108">
-                        </a>
-                    </li>
-                </ul>
-            </section>
-        </nav>
-    </header>
-    <main>
-        <h1>Ruta de la semana cercana</h1>
-            <p>Te mandaremos la ruta mas cercana y popular de esta semana para que la realices</p>
-        <form id="formulario-ruta" novalidate>
+        <ul class="cabecera__acciones">
+          <li>
+            <button class="button" id="theme-toggle" type="button" aria-pressed="false">
+              <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
+              </svg>
+              Cambiar modo
+            </button>
+          </li>
+          <li>
+            <a class="cabecera__enlace" href="inicio_sesion.html">
+              <img class="cabecera__icono" src="../img/cuenta_inactiva.png"
+                   alt="Mi cuenta" width="108" height="108">
+            </a>
+          </li>
+        </ul>
+      </section>
+    </nav>
+  </header>
 
-            <label for="f_nombre">Nombre:</label>
-            <input type="text" id="f_nombre" name="nombre"
-                required aria-describedby="f_nombre-error">
-            <p class="error" id="f_nombre-error"></p>
-            <br><br>
+  <main class="cuenta">
+    <h1 class="cuenta__titulo">Ruta de la semana cercana</h1>
 
-            <label for="f_email">Correo electrónico:</label>
-            <input type="email" id="f_email" name="email"
-                required aria-describedby="f_email-error">
-            <p class="error" id="f_email-error"></p>
+    <p class="cuenta__descripcion">
+      Te mandaremos la ruta más cercana y popular de esta semana para que la realices.
+    </p>
 
-            <br><br>
+    <form class="formulario" id="formulario-ruta" novalidate>
+      <p class="campo">
+        <label class="campo__etiqueta" for="f_nombre">Nombre:</label>
+        <input class="campo__input" type="text" id="f_nombre" name="nombre" required
+               placeholder="Ej. Juan Pérez"
+               aria-describedby="f_nombre-error">
+        <span class="error campo__error" id="f_nombre-error"></span>
+      </p>
 
-            <label for="f_telefono">Teléfono (opcional):</label>
-            <input type="tel" id="f_telefono" name="telefono"
-                aria-describedby="f_telefono-error">
-            <p class="error" id="f_telefono-error"></p>
+      <p class="campo">
+        <label class="campo__etiqueta" for="f_email">Correo electrónico:</label>
+        <input class="campo__input" type="email" id="f_email" name="email" required
+               placeholder="Ej. correo@ejemplo.com"
+               aria-describedby="f_email-error">
+        <span class="error campo__error" id="f_email-error"></span>
+      </p>
 
-            <br><br>
+      <p class="campo">
+        <label class="campo__etiqueta" for="f_telefono">Teléfono (opcional):</label>
+        <input class="campo__input" type="tel" id="f_telefono" name="telefono"
+               placeholder="Ej. 600 00 00 00"
+               aria-describedby="f_telefono-error">
+        <span class="error campo__error" id="f_telefono-error"></span>
+      </p>
 
-            <label for="f_motivo">Motivo de la solicitud:</label>
-            <select id="f_motivo" name="motivo" required
-                    aria-describedby="f_motivo-error">
-                <option value="">Selecciona un motivo</option>
-                <option value="recibir-ruta">Recibir la ruta semanal</option>
-                <option value="proponer-ruta">Proponer una ruta</option>
-                <option value="consultar-ruta">Consultar información sobre rutas</option>
-                <option value="otro">Otro motivo</option>
-            </select>
-            <p class="error" id="f_motivo-error"></p>
+      <p class="campo">
+        <label class="campo__etiqueta" for="f_motivo">Motivo de la solicitud:</label>
+        <select class="campo__input" id="f_motivo" name="motivo" required
+                aria-describedby="f_motivo-error">
+          <option value="">Selecciona un motivo</option>
+          <option value="recibir-ruta">Recibir la ruta semanal</option>
+          <option value="proponer-ruta">Proponer una ruta</option>
+          <option value="consultar-ruta">Consultar información sobre rutas</option>
+          <option value="otro">Otro motivo</option>
+        </select>
+        <span class="error campo__error" id="f_motivo-error"></span>
+      </p>
 
-            <br><br>
-            <label for="f_mensaje">Mensaje:</label>
-            <textarea id="f_mensaje" name="mensaje"
-                    minlength="10" maxlength="500" required
-                    aria-describedby="f_mensaje-error contador-mensaje"
-                    placeholder="Escribe aquí tu mensaje..."></textarea>
-            <p class="error" id="f_mensaje-error"></p>
-            <p id="contador-mensaje">0 / 500 caracteres</p>
+      <p class="campo">
+        <label class="campo__etiqueta" for="f_mensaje">Mensaje:</label>
+        <textarea class="campo__input" id="f_mensaje" name="mensaje" required
+                  minlength="10" maxlength="500"
+                  placeholder="Escribe aquí tu mensaje..."
+                  aria-describedby="f_mensaje-error contador-mensaje"></textarea>
+        <span class="error campo__error" id="f_mensaje-error"></span>
+        <span id="contador-mensaje">0 / 500 caracteres</span>
+      </p>
 
-            <br><br>
+      <p class="campo">
+        <span class="campo__casilla">
+          <input class="campo__check" type="checkbox" id="f_llamada" name="llamada">
+          <label for="f_llamada">Prefiero que me llaméis</label>
+        </span>
+      </p>
 
-            <label>
-                <input type="checkbox" id="f_llamada" name="llamada">
-                Prefiero que me llaméis
-            </label>
+      <p class="formulario__acciones">
+        <button class="button" type="submit">Enviar solicitud</button>
+      </p>
+    </form>
 
-            <br><br>
-
-            <button type="submit">Enviar solicitud</button>
-
-        </form>
-        <section id="mensajes-enviados">
-            <h2>Mensajes enviados</h2>
-
-            <div id="lista-mensajes"></div>
-
-        </section>
-    </main>
+    <section id="mensajes-enviados">
+      <h2>Mensajes enviados</h2>
+      <ul id="lista-mensajes"></ul>
+    </section>
+  </main>
 
   <footer>
     <a href="#top" class="footer__linea">↑ Ir arriba</a>
