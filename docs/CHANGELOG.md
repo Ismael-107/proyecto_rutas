@@ -1,4 +1,15 @@
 # CHANGELOG
+## Decisiones de cambios
+**Cambios realizados**
+- Se agregaron en el index.html 3 botones en la parte superior para poder navegar a 3 diferentes pantallas.
+- Se agrego la pagina rutas_formulario para ver como seria el diseño de formularios aparte del inicio de sesion y creacion de cuenta
+- Se agrego un footer en las paginas con el que puedes volver a la parte superior y esta el logo junto al copyright
+- Se dividio la pagina cuenta en inicio_sesion.html y crear_cuenta.html
+- No se realizo el poder registrarse en cada pantalla
+
+**Tokens**
+- Se cambiaron algunos colores como el de error pasando de ser amarrilo #F0D600 a rojo #ff0000 para que se pudiera ver mejor
+- Se amplio las distintas variables de espacios
 
 ## Uso de la IA
 **Modelo de Inteligencia Artificial usada** 
