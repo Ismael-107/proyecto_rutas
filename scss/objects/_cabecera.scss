@@ -1,13 +1,9 @@
-// objects/_cabecera.scss: cabecera / cabecera de página (objeto de layout)
-// Estructura de la cabecera: barra superior con logo, acciones y navegación de rutas.
-
 .cabecera {
-  // Tokens de componente: tamaño pequeño (móvil)
-  --cabecera-icono: 4rem;
+  --cabecera-icono: 3rem;
   --cabecera-espacio: var(--spacing-sm);
   --button-font-size: 1rem;
-  --button-padding-block: 0.125rem;
-  --button-padding-inline: var(--spacing-md);
+  --button-padding-block: var(--spacing-xs);
+  --button-padding-inline: var(--spacing-sm);
 
   display: grid;
   gap: var(--cabecera-espacio);
@@ -19,7 +15,6 @@
     padding var(--duracion-cambio, 300ms) var(--curva-cambio, ease-in-out);
 }
 
-/* Logo en una esquina, tema y cuenta en la otra */
 .cabecera__barra {
   display: flex;
   align-items: center;
@@ -45,7 +40,7 @@
 
 .cabecera__icono {
   inline-size: var(--cabecera-icono);
-  max-inline-size: none; /* evita que un reset con max-width lo deje a 0 */
+  max-inline-size: none;
   block-size: auto;
   transition: inline-size var(--duracion-cambio, 300ms) var(--curva-cambio, ease-in-out);
 }
@@ -62,29 +57,29 @@
   margin: 0;
 }
 
-/* Tamaño medio */
+/* Tamaño medio:*/
 @media (min-width: 30rem) {
   .cabecera {
-    --cabecera-icono: 3rem;
+    --cabecera-icono: 4rem;
     --cabecera-espacio: var(--spacing-md);
     --button-font-size: 1.25rem;
-    --button-padding-block: var(--spacing-xs);
+    --button-padding-block: var(--spacing-sm);
     --button-padding-inline: var(--spacing-base);
   }
 }
 
-/* Tamaño grande */
+/* Tamaño grande:*/
 @media (min-width: 48rem) {
   .cabecera {
-    --cabecera-icono: 10rem;
+    --cabecera-icono: 6rem;
     --cabecera-espacio: var(--spacing-base);
-    --button-font-size: var(--boton-font-size);
-    --button-padding-block: var(--spacing-xs);
+    --button-font-size: 1.5rem;
+    --button-padding-block: var(--spacing-base);
     --button-padding-inline: var(--spacing-lg);
   }
 }
 
-/* Sin animación si el usuario pide menos movimiento */
+
 @media (prefers-reduced-motion: reduce) {
   .cabecera,
   .cabecera__icono,

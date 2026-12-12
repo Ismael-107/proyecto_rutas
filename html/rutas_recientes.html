@@ -7,12 +7,44 @@
     <link rel="stylesheet" href="../css/main.css">
     <script type="module" src="../js/main.js"></script>
 </head>
-<body>
+<body id="top">
     <header>
         <nav class="cabecera">
-            <a href="index.html"><img src="../img/Logotipo.png" alt="logotipo de la aplicacion"></a>
-            <a href="cuenta.html" ><img src="../img/cuenta_inactiva.png" alt="imagen de la cuenta"></a>
+            <section class="cabecera__barra">
+                <a class="cabecera__enlace" href="index.html">
+                    <img class="cabecera__icono" src="../img/Logotipo.png"
+                         alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
+                </a>
+
+                <ul class="cabecera__acciones">
+                    <li>
+                        <button class="button" id="theme-toggle" type="button" aria-pressed="false">
+                            <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                                <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
+                            </svg>
+                            Cambiar modo
+                        </button>
+                    </li>
+                    <li>
+                        <a class="cabecera__enlace" href="inicio_sesion.html">
+                            <img class="cabecera__icono" src="../img/cuenta_inactiva.png"
+                                 alt="Mi cuenta" width="108" height="108">
+                        </a>
+                    </li>
+                </ul>
+            </section>
         </nav>
     </header>
+    <main>
+        
+    </main>
+
+  <footer>
+    <a href="#top" class="footer__linea">↑ Ir arriba</a>
+    <section class="footer__contenido">
+      <img class="footer__logo" src="../img/Logotipo.png" alt="Logotipo Rutas Masters Company">
+      <p class="footer__copyright">© Rutas Masters Company</p>
+    </section>
+  </footer>
 </body>
 </html>

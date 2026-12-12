@@ -1,47 +1,111 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/main.css">
-    <script type="module" src="../js/main.js" defer></script>
-    <title>Pagina de rutas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutas</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script type="module" src="../js/main.js" defer></script>
 </head>
-<body>
-    <header>
-        <nav>
-            <article class="cabecera">
-                <a href="index.html"><img src="../img/Logotipo.png" alt="logotipo de la aplicacion"></a>
-                
-                <a href="cuenta.html" ><img src="../img/cuenta_inactiva.png" alt="imagen de la cuenta"></a> 
-            </article>
-            <article class="o-menu">
-                <button class="o-menu_dentro"><a href="rutas_recientes.html" >Rutas recientes</a></button>
-                <button class="o-menu_dentro"><a href="rutas_recomendadas.html" >Rutas recomentadas</a></button>
-                <button class="o-menu_dentro"><a href="rutas_formulario.html">Rutas semanales</a></button>
-                <button class="o-menu_dentro" id="theme-toggle">Cambiar tema</button>
-            </article> 
-                  
-        </nav>
-    </header>
-    <main>
-        <section class="rutas_recientes">
-            <article>
-                <img src="../img/mapa.jpg" alt="" class=".img .rutas_r">
-                <div>
-                    <h2 class=".titulo .rutas_r">Ruta del atun</h2>
-                    <p class=".descripcion">ruta por donde pasareis por distintas partes de un rio para poder observar su fauna y datos curiosos de sus especies</p>
-                    <img src="../img/fácil.png" alt="Cara de nivel facil" class="nivel">
-                    <img src="../img/ciclistas.png" alt="" class="o-accesibilidad">
-                    <p class="tiempo_y_distancia">5,0 KM / 1,5h</p>
-                </div>
-            </article>
-        </section>
-    </main>
-    <footer>
-        <article>
-            <h2>Informacion de la parte baja</h2>
-        </article>
-    </footer>
+<body id="top">
+  <header>
+    <nav class="cabecera">
+      <section class="cabecera__barra">
+        <a class="cabecera__enlace" href="index.html">
+          <img class="cabecera__icono" src="../img/Logotipo.png"
+               alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
+        </a>
+
+        <ul class="cabecera__acciones">
+          <li>
+            <button class="button" id="theme-toggle" type="button" aria-pressed="false">
+              <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
+              </svg>
+              Cambiar modo
+            </button>
+          </li>
+          <li>
+            <a class="cabecera__enlace" href="inicio_sesion.html">
+              <img class="cabecera__icono" src="../img/cuenta_inactiva.png"
+                   alt="Mi cuenta" width="108" height="108">
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <nav class="cabecera__rutas" aria-label="Rutas">
+        <ul class="cabecera__lista">
+          <li><a class="button" href="rutas_formulario.html">Rutas semanales</a></li>
+          <li><a class="button" href="rutas_recientes.html">Rutas recientes</a></li>
+          <li><a class="button" href="rutas_recomendadas.html">Rutas recomendadas</a></li>
+        </ul>
+      </nav>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Imagen central con transición al pasar el ratón -->
+    <section class="imagen-principal">
+      <figure class="imagen-central" aria-label="Mapa de rutas">
+        <img class="imagen-central__img" src="../img/mapa_sin_seleccionar.png" alt="Mapa sin seleccionar">
+        <img class="imagen-central__img--seleccionada" src="../img/mapa_seleccionada.png" alt="Mapa seleccionada" aria-hidden="true">
+      </figure>
+    </section>
+
+    <section class="rutas-recientes" id="rutas-recientes" aria-labelledby="rutas-recientes-titulo">
+      <h2 id="rutas-recientes-titulo">Rutas recientes</h2>
+
+      <ul class="rutas-recientes__lista">
+        <li class="rutas-recientes__item">
+          <article class="ruta">
+            <img class="ruta__img" src="../img/mapa.jpg" alt="Ruta del atún" width="400" height="400">
+            <section class="ruta__cuerpo">
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="#">Ruta del atún</a></h3>
+              <img class="ruta__nivel" src="../img/facil.png" alt="Nivel fácil" width="64" height="64">
+              <p class="ruta__descripcion">
+                Ruta por donde pasaréis por distintas partes de un río para poder observar su fauna y datos curiosos de sus especies.
+              </p>
+              <ul class="ruta__iconos">
+                <li><img class="ruta__icono" src="../img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+              </ul>
+              <p class="ruta__datos">
+                <span class="ruta__distancia">5,0 km</span>
+                <span class="ruta__tiempo">1,5 h</span>
+              </p>
+            </section>
+          </article>
+        </li>
+
+        <li class="rutas-recientes__item">
+          <article class="ruta">
+            <img class="ruta__img" src="../img/mapa.jpg" alt="Los Toruños" width="400" height="400">
+            <section class="ruta__cuerpo">
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="#">Los Toruños</a></h3>
+              <img class="ruta__nivel" src="../img/facil.png" alt="Nivel medio" width="64" height="64">
+              <p class="ruta__descripcion">
+                Camino donde iréis por campo junto a partes de playa para observar las aves silvestres y apreciar el mar junto a su olor.
+              </p>
+              <ul class="ruta__iconos">
+                <li><img class="ruta__icono" src="../img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+              </ul>
+              <p class="ruta__datos">
+                <span class="ruta__distancia">15 km</span>
+                <span class="ruta__tiempo">3 h</span>
+              </p>
+            </section>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#top" class="footer__linea">↑ Ir arriba</a>
+    <section class="footer__contenido">
+      <img class="footer__logo" src="../img/Logotipo.png" alt="Logotipo Rutas Masters Company">
+      <p class="footer__copyright">© Rutas Masters Company</p>
+    </section>
+  </footer>
 </body>
 </html>

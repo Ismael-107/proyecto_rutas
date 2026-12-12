@@ -6,10 +6,59 @@ body {
   font-size: var(--descripcion-ruta-font-size);
   color: var(--color-on-text);
   background-color: var(--color-on-background);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
-footer{
-  background-color: var(--primary);
+
+main {
+  flex: 1;
+  margin: 3rem;
 }
+
+footer {
+  background-color: var(--color-on-border-hover);
+  color: var(--color-on-text);
+}
+
+.footer__linea {
+  display: block;
+  width: 100%;
+  background: var(--primary);
+  color: var(--color-on-text);
+  text-align: center;
+  padding: var(--spacing-xs);
+  text-decoration: none;
+  font-family: var(--boton-font-family);
+  font-weight: bold;
+  transition: background-color 150ms ease;
+}
+
+.footer__linea:hover {
+  background: var(--color-on-button-hover);
+}
+
+.footer__contenido {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-base);
+  margin-inline: auto;
+}
+
+.footer__logo {
+  inline-size: 4rem;
+  block-size: auto;
+  display: block;
+}
+
+.footer__copyright {
+  margin: 0;
+  font-family: var(--boton-font-family);
+  font-size: var(--boton-font-size);
+}
+
 h1 {
   font-family: var(--titulo-font-family);
   font-size: var(--titulo-font-size);
@@ -43,10 +92,61 @@ article{
 }
 
 img {
-  max-width: 10rem;
+  width: auto;
   height: auto;
 }
 
-main{
+main {
   margin: 3rem;
+}
+
+/* Separación entre las diferentes partes del main */
+main > section {
+  margin-block: var(--spacing-3xl);
+}
+
+/* Imagen central con transición al pasar el ratón */
+.imagen-principal {
+  display: flex;
+  justify-content: center;
+  margin-block: var(--spacing-lg);
+  max-inline-size: 60%;
+  margin-inline: auto;
+  transition: max-inline-size 0.4s ease;
+}
+
+@media (max-width: 48rem) {
+  .imagen-principal {
+    max-inline-size: 100%;
+  }
+}
+
+.imagen-central {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+}
+
+.imagen-central__img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+  transition: opacity var(--duracion-cambio, 400ms) ease;
+}
+
+.imagen-central__img--seleccionada {
+  position: absolute;
+  inset: 0;
+  max-inline-size: 100%;
+  block-size: auto;
+  opacity: 0;
+  transition: opacity var(--duracion-cambio, 400ms) ease;
+}
+
+.imagen-central:hover .imagen-central__img {
+  opacity: 0;
+}
+
+.imagen-central:hover .imagen-central__img--seleccionada {
+  opacity: 1;
 }

@@ -4,22 +4,19 @@
   --button-bg-hover: var(--color-on-button-hover);
   --button-color: var(--color-on-text);
   --button-border: var(--color-on-surface-button);
-  --button-padding-block: var(--spacing-xs);
-  --button-padding-inline: var(--spacing-lg);
-  --button-font-size: var(--boton-font-size);
   --button-opacity-disabled: 0.6;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-sm);
-  padding: var(--button-padding-block) var(--button-padding-inline);
+  padding: var(--button-padding-block, var(--spacing-xs)) var(--button-padding-inline, var(--spacing-lg));
   border: 0.1875rem solid var(--button-border);
   border-radius: var(--radius-button);
   background: var(--button-bg);
   color: var(--button-color);
   font-family: var(--boton-font-family);
-  font-size: var(--button-font-size);
+  font-size: var(--button-font-size, var(--boton-font-size));
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
@@ -53,10 +50,10 @@
     --button-font-size: 1.25rem;
   }
 
-  // Variante: secundario (fondo transparente)
+  // Variante: secundario (fondo normal, igual que el por defecto)
   &--secundario {
-    --button-bg: transparent;
-    --button-bg-hover: var(--color-on-background);
+    --button-bg: var(--color-on-button);
+    --button-bg-hover: var(--color-on-button-hover);
   }
 
   // Variante: página actual / activo

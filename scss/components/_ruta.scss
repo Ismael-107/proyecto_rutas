@@ -1,7 +1,7 @@
 // components/_ruta.scss: tarjeta de ruta (componente)
-// Se apoya en los tokens de settings y en el componente button.
+// Basado en pruebas/prueba-ruta.css
 
-/* Listado: cuántas tarjetas por fila */
+/* Listado: cuántas tarjetas por fila (como en la prueba) */
 .rutas-recientes__lista {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
@@ -16,20 +16,34 @@
   container-name: ruta;
 }
 
-/* Tarjeta: apilada por defecto (imagen arriba, texto abajo) */
+/* La sección de rutas recientes: 1/10 de margen a cada lado */
+.rutas-recientes {
+  max-inline-size: 80%;
+  margin-inline: 10%;
+  transition: max-inline-size 0.4s ease;
+}
+
+@media (max-width: 48rem) {
+  .rutas-recientes {
+    max-inline-size: 100%;
+    margin-inline: 10%;
+  }
+}
+
+/* Tarjeta: solo separación entre imagen y texto */
 .ruta {
   position: relative;
   display: grid;
-  gap: var(--spacing-base);
+  gap: 1rem; /* solo 1 rem entre imagen y cuadrado de texto */
   color: var(--color-on-text);
 }
 
 .ruta__img {
-  inline-size: 100%;
+  inline-size: 100%; /* se ajusta al ancho de la página */
   aspect-ratio: 2 / 1;
   max-block-size: 14rem;
   object-fit: cover;
-  border: 0.25rem solid var(--color-on-border);
+  border: 0.25rem solid var(--color-on-border); /* borde en la imagen, no en toda la tarjeta */
   border-radius: var(--radius-image);
   background: var(--color-on-border); /* se ve aunque falte la imagen */
 }
@@ -126,7 +140,7 @@
   }
 }
 
-/* Tarjeta ancha: imagen a la izquierda, con el mismo alto que el cuadro de texto */
+/* Tarjeta ancha: imagen a la izquierda, mismo alto que el cuadro de texto */
 @container ruta (min-width: 28rem) {
   .ruta {
     grid-template-columns: minmax(7rem, 30%) 1fr;
@@ -136,8 +150,26 @@
     aspect-ratio: auto;
     max-block-size: none;
     block-size: 0;
-    min-block-size: 100%;
+    min-block-size: 100%; /* la imagen llena su espacio al lado del texto */
   }
+}
+
+/* Título de rutas recientes: centrado con margen arriba y abajo */
+#rutas-recientes-titulo {
+  text-align: center;
+  margin-block: var(--spacing-xl);
+}
+
+/* Línea arriba del título: 1/3 del ancho, grueso 0.75 rem, bordes redondeados, color de fondo de las tarjetas */
+#rutas-recientes-titulo::before {
+  content: "";
+  display: block;
+  width: 33.33%;
+  height: 0.75rem;
+  background: var(--primary);
+  border-radius: var(--spacing-base);
+  margin-inline: auto;
+  margin-block-end: var(--spacing-md);
 }
 
 /* ===== Tarjeta clicable (enlace "estirado") ===== */
