@@ -327,6 +327,40 @@ main > section {
   opacity: 1;
 }
 
+/* Mapa de Leaflet a pantalla completa */
+.mapa-pagina {
+  position: relative;
+  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+#mapa {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+}
+
+.mapa-pagina .cabecera.cabecera--sin-fondo {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 1000;
+  background: transparent;
+  border: none;
+  padding-block: var(--spacing-lg);
+}
+
+.mapa-pagina .cabecera.cabecera--sin-fondo .cabecera__barra {
+  margin-inline: auto;
+  padding-inline: var(--spacing-base);
+  justify-content: space-between;
+}
+
 /* 4. OBJECTS */
 .o-contenedor {
   width: 100%;
@@ -399,6 +433,26 @@ main > section {
 
 .cabecera__rutas {
   justify-self: center;
+}
+
+/* Cabecera sin fondo (usar en mapa.html) */
+.cabecera--sin-fondo {
+  background: transparent;
+  border: none;
+}
+
+/* Cabecera encima del mapa (pantalla completa) */
+.mapa-pagina .cabecera {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  z-index: 10;
+  padding-block: var(--spacing-lg);
+}
+
+.mapa-pagina .cabecera__barra {
+  margin-inline: auto;
+  padding-inline: var(--spacing-base);
 }
 
 .cabecera__lista {
