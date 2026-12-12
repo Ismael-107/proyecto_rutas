@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta · Cuenta</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script type="module" src="../js/main.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="cabecera">
+      <a class="cabecera__logo" href="index.html">
+        <img src="../img/Logotipo.png" alt="Logotipo de la aplicación">
+      </a>
+      <a href="cuenta.html" hidden>
+        <img src="../img/cuenta_inactiva.png" alt="Imagen de la cuenta">
+      </a>
+
+      <p class="sesion" id="zona-sesion">
+        <a class="button button--pequeno button--secundario" id="enlace-acceso" href="inicio_sesion.html">Iniciar sesión</a>
+        <span id="sesion-nombre" hidden></span>
+        <button class="button button--pequeno button--secundario" type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
+      </p>
+    </nav>
+  </header>
+
+  <main class="cuenta">
+    <h1 class="cuenta__titulo">Cuenta</h1>
+
+    <section id="crear-cuenta" aria-labelledby="registro-titulo">
+      <form class="formulario" id="registro" action="#" method="post" novalidate>
+        <h2 class="formulario__titulo" id="registro-titulo">Crear una cuenta</h2>
+
+        <p class="formulario__cambio">
+          ¿Ya tienes cuenta?
+          <a class="button button--pequeno button--secundario" href="inicio_sesion.html">Iniciar sesión</a>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="usuario">Nombre de usuario:</label>
+          <input class="campo__input" type="text" id="usuario" name="usuario" required
+                 minlength="3" maxlength="20" autocomplete="username"
+                 aria-describedby="usuario-error">
+          <span class="error campo__error" id="usuario-error"></span>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="email">Correo electrónico:</label>
+          <input class="campo__input" type="email" id="email" name="email" required
+                 autocomplete="email" aria-describedby="email-error">
+          <span class="error campo__error" id="email-error"></span>
+        </p>
+
+        <fieldset class="campo-grupo" id="registro-passwords">
+          <legend class="campo-grupo__leyenda">Contraseña</legend>
+
+          <p class="campo">
+            <label class="campo__etiqueta" for="password">Contraseña:</label>
+            <input class="campo__input" type="password" id="password" name="password" required
+                   minlength="8" autocomplete="new-password"
+                   aria-describedby="password-ayuda password-error">
+            <span class="campo__ayuda" id="password-ayuda">Mínimo 8 caracteres, una mayúscula y un número.</span>
+            <span class="error campo__error" id="password-error"></span>
+          </p>
+
+          <p class="campo">
+            <label class="campo__etiqueta" for="confirmar">Repetir contraseña:</label>
+            <input class="campo__input" type="password" id="confirmar" name="confirmar" required
+                   autocomplete="new-password" aria-describedby="confirmar-error">
+            <span class="error campo__error" id="confirmar-error"></span>
+          </p>
+        </fieldset>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="fecha">Fecha de nacimiento:</label>
+          <input class="campo__input" type="date" id="fecha" name="fecha" min="1910-01-01" required
+                 aria-describedby="fecha-error">
+          <span class="error campo__error" id="fecha-error"></span>
+        </p>
+
+        <p class="campo">
+          <span class="campo__casilla">
+            <input class="campo__check" type="checkbox" id="terminos" name="terminos" required
+                   aria-describedby="terminos-error">
+            <label for="terminos">Acepto los términos y condiciones</label>
+          </span>
+          <span class="error campo__error" id="terminos-error"></span>
+        </p>
+
+        <p class="formulario__acciones">
+          <button class="button button--secundario" type="button" id="registro-cancelar" hidden>Cancelar edición</button>
+          <button class="button" type="submit" id="registro-guardar">Crear cuenta</button>
+        </p>
+
+        <p class="formulario__aviso" role="status" id="registro-aviso"></p>
+      </form>
+    </section>
+
+    <section class="usuarios" id="usuarios">
+      <h2 class="usuarios__titulo">Usuarios</h2>
+      <p class="usuarios__vacio" id="usuarios-vacio" hidden>Todavía no hay usuarios.</p>
+      <ul class="usuarios__lista" id="lista-usuarios"></ul>
+    </section>
+  </main>
+</body>
+</html>

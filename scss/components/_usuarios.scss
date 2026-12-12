@@ -1,0 +1,27 @@
+// components/_usuarios.scss: listado de usuarios (componente)
+
+.usuarios { display: grid; gap: var(--spacing-base); }
+
+.usuarios__titulo {
+  font-family: var(--boton-font-family);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.usuarios__lista {
+  display: grid;
+  gap: var(--spacing-md);
+}
+
+.usuarios__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-base);
+  border: 0.125rem solid var(--color-on-border);
+  border-radius: var(--radius-card);
+}
+
+.usuarios__nombre { font-weight: bold; }

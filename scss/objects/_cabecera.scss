@@ -1,7 +1,92 @@
-// objects/_stack.scss: elementos uno debajo de otro
+// objects/_cabecera.scss: cabecera / cabecera de página (objeto de layout)
+// Estructura de la cabecera: barra superior con logo, acciones y navegación de rutas.
+
 .cabecera {
+  // Tokens de componente: tamaño pequeño (móvil)
+  --cabecera-icono: 4rem;
+  --cabecera-espacio: var(--spacing-sm);
+  --button-font-size: 1rem;
+  --button-padding-block: 0.125rem;
+  --button-padding-inline: var(--spacing-md);
+
+  display: grid;
+  gap: var(--cabecera-espacio);
+  padding: var(--cabecera-espacio) var(--spacing-base);
+  background: var(--primary);
+  border-block-end: 0.25rem solid var(--color-on-border);
+  transition:
+    gap var(--duracion-cambio, 300ms) var(--curva-cambio, ease-in-out),
+    padding var(--duracion-cambio, 300ms) var(--curva-cambio, ease-in-out);
+}
+
+/* Logo en una esquina, tema y cuenta en la otra */
+.cabecera__barra {
   display: flex;
-  flex-direction: row;
+  align-items: center;
   justify-content: space-between;
-  background-color: var(--primary);
+  gap: var(--cabecera-espacio);
+}
+
+.cabecera__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--cabecera-espacio);
+}
+
+.cabecera__enlace {
+  flex: none;
+  border-radius: 50%;
+}
+
+.cabecera__enlace:focus-visible {
+  outline: var(--focus-ring-width, 0.1875rem) solid var(--color-on-focus);
+  outline-offset: var(--focus-ring-offset, 0.125rem);
+}
+
+.cabecera__icono {
+  inline-size: var(--cabecera-icono);
+  max-inline-size: none; /* evita que un reset con max-width lo deje a 0 */
+  block-size: auto;
+  transition: inline-size var(--duracion-cambio, 300ms) var(--curva-cambio, ease-in-out);
+}
+
+.cabecera__rutas { justify-self: center; }
+
+.cabecera__lista {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--cabecera-espacio);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Tamaño medio */
+@media (min-width: 30rem) {
+  .cabecera {
+    --cabecera-icono: 3rem;
+    --cabecera-espacio: var(--spacing-md);
+    --button-font-size: 1.25rem;
+    --button-padding-block: var(--spacing-xs);
+    --button-padding-inline: var(--spacing-base);
+  }
+}
+
+/* Tamaño grande */
+@media (min-width: 48rem) {
+  .cabecera {
+    --cabecera-icono: 10rem;
+    --cabecera-espacio: var(--spacing-base);
+    --button-font-size: var(--boton-font-size);
+    --button-padding-block: var(--spacing-xs);
+    --button-padding-inline: var(--spacing-lg);
+  }
+}
+
+/* Sin animación si el usuario pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .cabecera,
+  .cabecera__icono,
+  .button { transition: none; }
 }

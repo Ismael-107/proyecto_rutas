@@ -1,30 +1,40 @@
 .button {
-  // Tokens de componente
+  // Tokens de componente (heredan del contexto o usan el valor por defecto)
   --button-bg: var(--color-on-button);
-  --button-bg-hover: var(--color-on-surface-button);
+  --button-bg-hover: var(--color-on-button-hover);
   --button-color: var(--color-on-text);
-  --button-border: var(--color-on-border);
+  --button-border: var(--color-on-surface-button);
+  --button-padding-block: var(--spacing-xs);
+  --button-padding-inline: var(--spacing-lg);
+  --button-font-size: var(--boton-font-size);
+  --button-opacity-disabled: 0.6;
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-sm);
-  padding: var(--spacing-sm) var(--spacing-lg);
-  border: 2px solid var(--button-border);
+  padding: var(--button-padding-block) var(--button-padding-inline);
+  border: 0.1875rem solid var(--button-border);
   border-radius: var(--radius-button);
   background: var(--button-bg);
   color: var(--button-color);
   font-family: var(--boton-font-family);
-  font-size: var(--boton-font-size);
+  font-size: var(--button-font-size);
   line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    font-size var(--duracion-cambio, 300ms) var(--curva-cambio, ease-in-out),
+    padding var(--duracion-cambio, 300ms) var(--curva-cambio, ease-in-out);
 
   &:hover { background: var(--button-bg-hover); }
 
   &:focus-visible {
-    outline: 3px solid var(--color-on-accessibility);
-    outline-offset: 2px;
+    outline: var(--focus-ring-width, 0.1875rem) solid var(--color-on-focus);
+    outline-offset: var(--focus-ring-offset, 0.125rem);
   }
 
   &:disabled,
@@ -32,14 +42,32 @@
     --button-bg: var(--color-on-background);
     --button-bg-hover: var(--color-on-background);
     --button-border: transparent;
+    opacity: var(--button-opacity-disabled);
     cursor: not-allowed;
-    opacity: 0.6; // mejor un token de componente: --button-disabled-opacity
   }
 
-  &--error {
-    --button-bg: var(--color-on-error);
-    --button-bg-hover: var(--color-on-surface-error);
-    --button-border: var(--color-on-surface-error);
+  // Variante: tamaño pequeño
+  &--pequeno {
+    --button-padding-block: 0;
+    --button-padding-inline: var(--spacing-md);
+    --button-font-size: 1.25rem;
+  }
+
+  // Variante: secundario (fondo transparente)
+  &--secundario {
+    --button-bg: transparent;
+    --button-bg-hover: var(--color-on-background);
+  }
+
+  // Variante: página actual / activo
+  &--activo { --button-border: var(--color-on-text); }
+
+  // Parte: el icono se escala con el texto
+  &__icono {
+    inline-size: 0.9em;
+    block-size: 0.9em;
+    margin-inline-end: 0.4em;
+    flex: none;
   }
 }
 

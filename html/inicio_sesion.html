@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · Cuenta</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <script type="module" src="../js/main.js" defer></script>
+</head>
+<body>
+  <header>
+    <nav class="cabecera">
+      <a class="cabecera__logo" href="index.html">
+        <img src="../img/Logotipo.png" alt="Logotipo de la aplicación">
+      </a>
+      <a href="cuenta.html" hidden>
+        <img src="../img/cuenta_inactiva.png" alt="Imagen de la cuenta">
+      </a>
+
+      <!-- Sesión: main.js muestra u oculta cada elemento según quién haya entrado -->
+      <p class="sesion" id="zona-sesion">
+        <a class="button button--pequeno" id="enlace-acceso" href="#acceso">Iniciar sesión</a>
+        <span id="sesion-nombre" hidden></span>
+        <button class="button button--pequeno button--secundario" type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
+      </p>
+    </nav>
+  </header>
+
+  <main class="cuenta">
+    <h1 class="cuenta__titulo">Cuenta</h1>
+
+    <section id="inicio-sesion" aria-label="Inicio de sesión">
+      <form class="formulario" id="acceso" novalidate>
+        <h2 class="formulario__titulo">Inicio de sesión</h2>
+
+        <p class="formulario__cambio">
+          ¿Eres nuevo?
+          <a class="button button--pequeno" href="crear_cuenta.html">Crear cuenta</a>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="acceso-usuario">Nombre de usuario:</label>
+          <input class="campo__input" type="text" id="acceso-usuario" name="usuario" required
+                 minlength="3" maxlength="20" autocomplete="username"
+                 aria-describedby="acceso-usuario-error">
+          <span class="error campo__error" id="acceso-usuario-error"></span>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="acceso-email">Correo electrónico:</label>
+          <input class="campo__input" type="email" id="acceso-email" name="email" required
+                 autocomplete="email" aria-describedby="acceso-email-error">
+          <span class="error campo__error" id="acceso-email-error"></span>
+        </p>
+
+        <p class="formulario__acciones">
+          <button class="button" type="submit" id="acceso-entrar">Entrar</button>
+        </p>
+      </form>
+    </section>
+
+    <section class="usuarios" id="usuarios">
+      <h2 class="usuarios__titulo">Usuarios</h2>
+      <p class="usuarios__vacio" id="usuarios-vacio" hidden>Todavía no hay usuarios.</p>
+      <ul class="usuarios__lista" id="lista-usuarios">
+        <!-- main.js crea <li class="usuarios__item"> -->
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

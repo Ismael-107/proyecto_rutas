@@ -8,13 +8,16 @@
   --primitive-color-on-background-light: #C9C9C9;
   --primitive-color-on-surface-button-light: #234428;
   --primitive-color-on-button-light: #72A779;
-  --primitive-color-on-error-light: #5e0000;
-  --primitive-color-on-surface-error-light: #b10000;
+  --primitive-color-on-error-light: #ff0000;
+  --primitive-color-on-surface-error-light: #af0000;
   --primitive-color-on-border-light: #93639B;
   --primitive-color-on-accessibility-light: #7AEDEB;
   --primitive-color-on-easy-path-light: #96FE6F;
   --primitive-color-on-medium-path-light: #FDEF6E;
   --primitive-color-on-hard-path-light: #FD3F42;
+  --primitive-color-on-button-hover-light: #5E9166;
+  --primitive-color-on-border-hover-light: #7A4A83;
+  --primitive-color-on-focus-light: #0B3C5D;
   /* Modo oscuro */
   --primitive-primary-dark: #813B8C;
   --primitive-color-on-text-dark: #FFFFFF;
@@ -28,6 +31,9 @@
   --primitive-color-on-easy-path-dark: #81FD65;
   --primitive-color-on-medium-path-dark: #FDF865;
   --primitive-color-on-hard-path-dark: #FD1B1E;
+  --primitive-color-on-button-hover-dark: #2F5A35;
+  --primitive-color-on-border-hover-dark: #C06FCE;
+  --primitive-color-on-focus-dark: #65F5FD;
   /*Cambio de color entre ligth y dark*/
   --primary: light-dark(
     var(--primitive-primary-light),
@@ -76,6 +82,18 @@
   --color-on-hard-path: light-dark(
     var(--primitive-color-on-hard-path-light),
     var(--primitive-color-on-hard-path-dark)
+  );
+  --color-on-button-hover: light-dark(
+  var(--primitive-color-on-button-hover-light),
+  var(--primitive-color-on-button-hover-dark)
+  );
+  --color-on-border-hover: light-dark(
+  var(--primitive-color-on-border-hover-light),
+  var(--primitive-color-on-border-hover-dark)
+  );
+  --color-on-focus: light-dark(
+  var(--primitive-color-on-focus-light),
+  var(--primitive-color-on-focus-dark)
   );
   /*Las tipogradias que usaremos con sus nombres y rem siendo 1 rem de 16px*/
   --titulo-de-la-ruta-font-family: "Konkhmer Sleokchher", sans-serif;

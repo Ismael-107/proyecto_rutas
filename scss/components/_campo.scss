@@ -1,0 +1,68 @@
+// components/_campo.scss: campo de formulario (componente)
+
+.campo {
+  display: grid;
+  gap: var(--spacing-sm);
+}
+
+.campo__etiqueta { text-align: center; }
+
+.campo__input {
+  inline-size: 100%;
+  padding: var(--spacing-sm) var(--spacing-base);
+  border: 0.125rem solid transparent;
+  border-radius: var(--radius-button);
+  background: var(--color-on-background);
+  color: var(--color-on-text);
+  font: inherit;
+}
+
+.campo__input:hover { border-color: var(--color-on-border); }
+
+.campo__input:focus-visible {
+  outline: var(--focus-ring-width, 0.1875rem) solid var(--color-on-focus);
+  outline-offset: var(--focus-ring-offset, 0.125rem);
+}
+
+.campo__input[aria-invalid="true"] { border-color: var(--color-on-error); }
+
+.campo__ayuda { font-size: 0.875rem; text-align: center; }
+
+.campo__error {
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: var(--radius-card);
+  background: var(--color-on-error);
+  color: var(--color-on-text);
+  font-size: 0.875rem;
+}
+
+.campo__error:empty { display: none; }
+
+.campo__casilla {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.campo__check {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  flex: none;
+  accent-color: var(--color-on-button);
+}
+
+.campo__check:focus-visible {
+  outline: var(--focus-ring-width, 0.1875rem) solid var(--color-on-focus);
+  outline-offset: var(--focus-ring-offset, 0.125rem);
+}
+
+/* Grupo de campos (contraseñas) */
+.campo-grupo {
+  display: grid;
+  gap: var(--spacing-base);
+  padding: var(--spacing-base);
+  border: 0.125rem solid var(--color-on-border);
+  border-radius: var(--radius-card);
+}
+
+.campo-grupo__leyenda { padding-inline: var(--spacing-sm); }

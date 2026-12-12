@@ -1,0 +1,15 @@
+// components/_cuenta.scss: página de cuenta (componente)
+
+.cuenta {
+  display: grid;
+  gap: var(--spacing-xl);
+  inline-size: min(100% - 2rem, 36rem);
+  margin-inline: auto;
+  padding-block: var(--spacing-lg) var(--spacing-2xl);
+}
+
+.cuenta__titulo {
+  font-family: var(--titulo-font-family);
+  font-size: var(--titulo-font-size, 3rem);
+  line-height: 1.2;
+}

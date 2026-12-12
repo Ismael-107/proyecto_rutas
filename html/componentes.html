@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes</title>
+  <link rel="stylesheet" href="../css/main.css">
+
+  <!-- SOLO PARA PRUEBAS: bórralo al terminar. Dibuja muestras y hace el conmutador de tema. -->
+  
+</head>
+<body>
+  <header>
+    <h1>Componentes</h1>
+    <p>Catálogo de pruebas. Usa el mismo <code>main.css</code> que la aplicación.</p>
+
+    <fieldset>
+      <legend>Tema</legend>
+      <input type="radio" name="tema" id="tema-auto" checked>
+      <label for="tema-auto">Automático</label>
+      <input type="radio" name="tema" id="tema-claro">
+      <label for="tema-claro">Claro</label>
+      <input type="radio" name="tema" id="tema-oscuro">
+      <label for="tema-oscuro">Oscuro</label>
+    </fieldset>
+  </header>
+
+  <main>
+
+    <section aria-labelledby="t-botones">
+      <h2 id="t-botones">Botón</h2>
+
+      <h3>Variantes</h3>
+      <ul class="test-row">
+        <li><button type="button" class="button">Normal</button></li>
+        <li><button type="button" class="button button--error">Error</button></li>
+      </ul>
+
+      <h3>Estados</h3>
+      <ul class="test-row">
+        <li><button type="button" class="button">Hover: pasa el ratón</button></li>
+        <li><button type="button" class="button">Focus: pulsa Tab</button></li>
+        <li><button type="button" class="button" disabled>Desactivado</button></li>
+        <li><button type="button" class="button" aria-disabled="true">aria-disabled</button></li>
+        <li><button type="button" class="button button--error" disabled>Error desactivado</button></li>
+      </ul>
+
+      <h3>Como enlace</h3>
+      <p><a class="button" href="#t-botones">Enlace con aspecto de botón</a></p>
+    </section>
+
+    <section aria-labelledby="t-colores">
+      <h2 id="t-colores">Colores (tokens)</h2>
+      <ul class="test-swatches">
+        <li class="test-swatch" style="--c: var(--primary)"><code>--primary</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-text)"><code>--color-on-text</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-background)"><code>--color-on-background</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-surface-button)"><code>--color-on-surface-button</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-button)"><code>--color-on-button</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-error)"><code>--color-on-error</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-surface-error)"><code>--color-on-surface-error</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-border)"><code>--color-on-border</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-accessibility)"><code>--color-on-accessibility</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-easy-path)"><code>--color-on-easy-path</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-medium-path)"><code>--color-on-medium-path</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-hard-path)"><code>--color-on-hard-path</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-button-hover)"><code>--color-on-button-hover</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-border-hover)"><code>--color-on-border-hover</code></li>
+        <li class="test-swatch" style="--c: var(--color-on-focus)"><code>--color-on-focus</code></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-tipos">
+      <h2 id="t-tipos">Tipografías</h2>
+      <ul class="test-list">
+        <li class="test-font" style="--f: var(--titulo-de-la-ruta-font-family); --fs: var(--titulo-de-la-ruta-font-size)">Título de la ruta: Ruta del atún</li>
+        <li class="test-font" style="--f: var(--descripcion-ruta-font-family); --fs: var(--descripcion-ruta-font-size)">Descripción ruta: Camino por campo junto a la playa</li>
+        <li class="test-font" style="--f: var(--texto-tiempo-y-distancia-font-family); --fs: var(--texto-tiempo-y-distancia-font-size)">Tiempo y distancia: 5,0 km · 1,5 h</li>
+        <li class="test-font" style="--f: var(--boton-font-family); --fs: var(--boton-font-size)">Botón: Elegir hora</li>
+        <li class="test-font" style="--f: var(--titulo-font-family); --fs: var(--titulo-font-size)">Título</li>
+        <li class="test-font" style="--f: var(--letra-para-enunciar-font-family); --fs: var(--letra-para-enunciar-font-size)">Letra para enunciar</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-espacios">
+      <h2 id="t-espacios">Espaciado</h2>
+      <ul class="test-list">
+        <li class="test-space" style="--s: var(--spacing-xs)"><code>--spacing-xs</code></li>
+        <li class="test-space" style="--s: var(--spacing-sm)"><code>--spacing-sm</code></li>
+        <li class="test-space" style="--s: var(--spacing-md)"><code>--spacing-md</code></li>
+        <li class="test-space" style="--s: var(--spacing-base)"><code>--spacing-base</code></li>
+        <li class="test-space" style="--s: var(--spacing-lg)"><code>--spacing-lg</code></li>
+        <li class="test-space" style="--s: var(--spacing-xl)"><code>--spacing-xl</code></li>
+        <li class="test-space" style="--s: var(--spacing-2xl)"><code>--spacing-2xl</code></li>
+        <li class="test-space" style="--s: var(--spacing-3xl)"><code>--spacing-3xl</code></li>
+        <li class="test-space" style="--s: var(--spacing-4xl)"><code>--spacing-4xl</code></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-radios">
+      <h2 id="t-radios">Radios</h2>
+      <ul class="test-row">
+        <li><div class="test-radius" style="--r: var(--radius-button)"></div><small>button</small></li>
+        <li><div class="test-radius" style="--r: var(--radius-image)"></div><small>image</small></li>
+        <li><div class="test-radius" style="--r: var(--radius-card)"></div><small>card</small></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-etiquetas">
+      <h2 id="t-etiquetas">Etiquetas (elements)</h2>
+      <h3>Encabezado 3</h3>
+      <h4>Encabezado 4</h4>
+      <p>Párrafo con un <a href="#t-etiquetas">enlace</a>, <strong>negrita</strong>, <em>cursiva</em> y <code>código</code>.</p>
+      <ul><li>Elemento de lista</li><li>Otro elemento</li></ul>
+      <ol><li>Primero</li><li>Segundo</li></ol>
+      <label for="prueba-campo">Campo de texto</label>
+      <input id="prueba-campo" type="text" placeholder="Escribe aquí">
+    </section>
+
+    <section aria-labelledby="t-objetos">
+      <h2 id="t-objetos">Objetos</h2>
+      <!--
+        Pon aquí tus clases reales (contenedor, grid, cabecera, flex_centro,
+        error, img_mapa, menu, menu_dentro, rutas). Ejemplo:
+
+        <div class="grid">
+          <div>Uno</div><div>Dos</div><div>Tres</div>
+        </div>
+      -->
+      <p>Añade aquí tus objetos.</p>
+    </section>
+
+  </main>
+</body>
+</html>

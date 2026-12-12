@@ -1,0 +1,35 @@
+// components/_formulario.scss: formulario de cuenta (componente)
+
+.formulario {
+  display: grid;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg);
+  background: var(--primary);
+  border: 0.25rem solid var(--color-on-border);
+  border-radius: var(--radius-card);
+  scroll-margin-block-start: var(--spacing-base);
+}
+
+.formulario__titulo {
+  font-family: var(--boton-font-family);
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+/* "¿Eres nuevo? [Crear cuenta]" */
+.formulario__cambio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-block-start: calc(var(--spacing-sm) * -1);
+}
+
+.formulario__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacing-md);
+}
+
+.formulario__aviso:empty { display: none; }

@@ -1,0 +1,198 @@
+// components/_detalle-ruta.scss: página/detalle de ruta (componente)
+// Se apoya en los tokens de settings y en el componente button.
+
+.detalle-ruta {
+  display: grid;
+  gap: var(--spacing-lg);
+  inline-size: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+  padding-block: var(--spacing-lg) var(--spacing-xl);
+}
+
+/* Botón "Volver": el tamaño se pasa con los tokens de contexto del botón */
+.detalle-ruta__volver {
+  --button-font-size: 1.125rem;
+  --button-padding-block: 0;
+  --button-padding-inline: var(--spacing-md);
+  justify-self: start;
+}
+
+/* Apilado por defecto: imagen arriba, texto abajo */
+.detalle {
+  display: grid;
+  gap: var(--spacing-base);
+  color: var(--color-on-text);
+}
+
+.detalle__img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  max-block-size: 20rem;
+  object-fit: cover;
+  border: 0.25rem solid var(--color-on-border);
+  border-radius: var(--radius-image);
+  background: var(--color-on-border); /* se ve aunque falte la imagen */
+}
+
+/* El cuadro de texto es su propio contenedor: los cqi se miden con SU ancho */
+.detalle__cuerpo {
+  container-type: inline-size;
+  container-name: detalle-cuerpo;
+  --detalle-nivel: clamp(3rem, 14cqi, 4.5rem);
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "cabecera cabecera"
+    "intro    intro"
+    "tramos   tramos"
+    "iconos   datos";
+  align-items: end;
+  gap: var(--spacing-base);
+  padding: var(--spacing-lg);
+  background: var(--primary);
+  border: 0.25rem solid var(--color-on-border);
+  border-radius: var(--radius-card);
+}
+
+/* Título centrado; deja sitio a ambos lados para la carita de dificultad */
+.detalle__titulo {
+  grid-area: cabecera;
+  align-self: center;
+  padding-inline: var(--detalle-nivel);
+  text-align: center;
+  font-family: var(--titulo-de-la-ruta-font-family);
+  font-size: clamp(1.5rem, 8cqi, 2.5rem);
+  line-height: 1.2;
+}
+
+/* Carita de dificultad: en la esquina superior, a la altura del título */
+.detalle__nivel {
+  grid-area: cabecera;
+  justify-self: end;
+  align-self: start;
+  inline-size: var(--detalle-nivel);
+  max-inline-size: none; /* evita que un reset con max-width lo deje a 0 */
+  block-size: auto;
+}
+
+.detalle__intro {
+  grid-area: intro;
+  align-self: start;
+  font-family: var(--descripcion-ruta-font-family);
+  font-size: clamp(1rem, 3.5cqi, var(--descripcion-ruta-font-size));
+  line-height: 1.5;
+}
+
+/* Tramos */
+.detalle__tramos {
+  grid-area: tramos;
+  align-self: start;
+  display: grid;
+  gap: var(--spacing-md);
+  list-style: none;
+  padding: 0;
+}
+
+.tramo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "titulo distancia"
+    "texto  texto";
+  column-gap: var(--spacing-base);
+  row-gap: var(--spacing-xs);
+  padding-block-start: var(--spacing-md);
+  border-block-start: 0.125rem solid var(--color-on-border);
+}
+
+.tramo__titulo {
+  grid-area: titulo;
+  font-family: var(--boton-font-family);
+  font-size: clamp(1.125rem, 4.5cqi, 1.5rem);
+  line-height: 1.2;
+}
+
+.tramo__distancia {
+  grid-area: distancia;
+  font-family: var(--texto-tiempo-y-distancia-font-family);
+  font-size: clamp(1.125rem, 4.5cqi, 1.5rem);
+}
+
+.tramo__texto {
+  grid-area: texto;
+  font-family: var(--descripcion-ruta-font-family);
+  font-size: clamp(1rem, 3.5cqi, var(--descripcion-ruta-font-size));
+  line-height: 1.5;
+}
+
+/* Iconos y datos: se conservan debajo, como en la tarjeta */
+.detalle__iconos {
+  grid-area: iconos;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+  list-style: none;
+  padding: 0;
+}
+
+.detalle__icono {
+  inline-size: clamp(2.5rem, 11cqi, 3.5rem);
+  max-inline-size: none;
+  block-size: auto;
+}
+
+.detalle__datos {
+  grid-area: datos;
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-xs);
+  font-family: var(--texto-tiempo-y-distancia-font-family);
+  font-size: clamp(1.25rem, 6cqi, var(--texto-tiempo-y-distancia-font-size));
+  white-space: nowrap;
+}
+
+/* La raya entre distancia y tiempo */
+.detalle__tiempo {
+  inline-size: 100%;
+  text-align: center;
+  padding-block-start: var(--spacing-xs);
+  border-block-start: 0.125rem solid var(--color-on-border);
+}
+
+/* Cuadro de texto muy estrecho: los datos bajan debajo de los iconos
+   (se cambian los hijos: una container query no puede estilar su propio contenedor) */
+@container detalle-cuerpo (max-width: 20rem) {
+  .detalle__iconos {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .detalle__datos {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    justify-items: start;
+  }
+}
+
+/* Pantalla ancha: imagen a la izquierda, mismo alto que el cuadro de texto */
+@media (min-width: 48rem) {
+  .detalle {
+    grid-template-columns: minmax(14rem, 40%) 1fr;
+  }
+
+  .detalle__img {
+    aspect-ratio: auto;
+    max-block-size: none;
+    block-size: 0;
+    min-block-size: 100%;
+  }
+}
+
+/* Sin animación si el usuario pide menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .detalle__img,
+  .detalle__nivel,
+  .detalle__icono { transition: none; }
+}

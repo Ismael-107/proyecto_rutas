@@ -18,10 +18,18 @@
 @use "objects/_menu_dentro";
 @use "objects/_menu";
 @use "objects/_rutas";
+@use "objects/_nivel";
+@use "objects/_accesibilidad";
 
 
 /* 5. COMPONENTS */
 @use "components/a";
 @use "components/img";
 @use "components/article";
-@use "components/button"
+@use "components/button";
+@use "components/ruta";
+@use "components/detalle-ruta";
+@use "components/cuenta";
+@use "components/formulario";
+@use "components/campo";
+@use "components/usuarios";

@@ -1,0 +1,162 @@
+// components/_ruta.scss: tarjeta de ruta (componente)
+// Se apoya en los tokens de settings y en el componente button.
+
+/* Listado: cuántas tarjetas por fila */
+.rutas-recientes__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: var(--spacing-lg);
+  list-style: none;
+  padding: 0;
+}
+
+/* Contenedor de la container query (decide la disposición de la tarjeta) */
+.rutas-recientes__item {
+  container-type: inline-size;
+  container-name: ruta;
+}
+
+/* Tarjeta: apilada por defecto (imagen arriba, texto abajo) */
+.ruta {
+  position: relative;
+  display: grid;
+  gap: var(--spacing-base);
+  color: var(--color-on-text);
+}
+
+.ruta__img {
+  inline-size: 100%;
+  aspect-ratio: 2 / 1;
+  max-block-size: 14rem;
+  object-fit: cover;
+  border: 0.25rem solid var(--color-on-border);
+  border-radius: var(--radius-image);
+  background: var(--color-on-border); /* se ve aunque falte la imagen */
+}
+
+/* El cuadro de texto es su propio contenedor: los tamaños (cqi) se miden
+   con SU ancho, no con el de toda la tarjeta */
+.ruta__cuerpo {
+  container-type: inline-size;
+  container-name: ruta-cuerpo;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "titulo   nivel"
+    "texto    texto"
+    "iconos   datos";
+  align-items: end;
+  gap: var(--spacing-base);
+  padding: var(--spacing-base) var(--spacing-lg);
+  background: var(--primary);
+  border: 0.25rem solid var(--color-on-border);
+  border-radius: var(--radius-card);
+}
+
+.ruta__titulo {
+  grid-area: titulo;
+  align-self: start;
+  font-family: var(--titulo-de-la-ruta-font-family);
+  font-size: clamp(1.25rem, 6cqi, var(--titulo-de-la-ruta-font-size));
+  line-height: 1.2;
+}
+
+.ruta__nivel {
+  grid-area: nivel;
+  align-self: start;
+  inline-size: clamp(3rem, 14cqi, 5rem);
+  max-inline-size: none; /* evita que un reset con max-width lo deje a 0 */
+  block-size: auto;
+}
+
+.ruta__descripcion {
+  grid-area: texto;
+  font-family: var(--descripcion-ruta-font-family);
+  font-size: clamp(1rem, 4cqi, var(--descripcion-ruta-font-size));
+  line-height: 1.5;
+}
+
+.ruta__iconos {
+  grid-area: iconos;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacing-sm);
+  list-style: none;
+  padding: 0;
+}
+
+.ruta__icono {
+  inline-size: clamp(2.5rem, 11cqi, 3.5rem);
+  max-inline-size: none;
+  block-size: auto;
+}
+
+.ruta__datos {
+  grid-area: datos;
+  display: grid;
+  justify-items: center;
+  gap: var(--spacing-xs);
+  font-family: var(--texto-tiempo-y-distancia-font-family);
+  font-size: clamp(1.25rem, 6cqi, var(--texto-tiempo-y-distancia-font-size));
+  white-space: nowrap;
+}
+
+/* La raya entre distancia y tiempo */
+.ruta__tiempo {
+  inline-size: 100%;
+  text-align: center;
+  padding-block-start: var(--spacing-xs);
+  border-block-start: 0.125rem solid var(--color-on-border);
+}
+
+/* Cuadro de texto muy estrecho: los datos bajan debajo de los iconos.
+   (Una container query no puede dar estilo al propio contenedor,
+   por eso se cambian los hijos y no la rejilla del padre) */
+@container ruta-cuerpo (max-width: 18rem) {
+  .ruta__iconos {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .ruta__datos {
+    grid-column: 1 / -1;
+    grid-row: 5;
+    justify-items: start;
+  }
+}
+
+/* Tarjeta ancha: imagen a la izquierda, con el mismo alto que el cuadro de texto */
+@container ruta (min-width: 28rem) {
+  .ruta {
+    grid-template-columns: minmax(7rem, 30%) 1fr;
+  }
+
+  .ruta__img {
+    aspect-ratio: auto;
+    max-block-size: none;
+    block-size: 0;
+    min-block-size: 100%;
+  }
+}
+
+/* ===== Tarjeta clicable (enlace "estirado") ===== */
+.ruta__enlace {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* El enlace del título cubre toda la tarjeta */
+.ruta__enlace::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* El foco del teclado se ve alrededor de toda la tarjeta */
+.ruta:has(.ruta__enlace:focus-visible) {
+  outline: 0.1875rem solid var(--color-on-border);
+  outline-offset: 0.25rem;
+}
+
+.ruta__enlace:focus-visible { outline: none; }
