@@ -1,6 +1,8 @@
 
 /* 1. SETTINGS */
 @use "settings/tokens";
+@use "tools/breakpoints";
+@use "tools/mq";
 
 /* 2. GENERIC */
 @use "generic/reset";

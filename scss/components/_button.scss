@@ -1,5 +1,4 @@
 .button {
-  // Tokens de componente (heredan del contexto o usan el valor por defecto)
   --button-bg: var(--color-on-button);
   --button-bg-hover: var(--color-on-button-hover);
   --button-color: var(--color-on-text);
@@ -43,23 +42,19 @@
     cursor: not-allowed;
   }
 
-  // Variante: tamaño pequeño
   &--pequeno {
     --button-padding-block: 0;
     --button-padding-inline: var(--spacing-md);
     --button-font-size: 1.25rem;
   }
 
-  // Variante: secundario (fondo normal, igual que el por defecto)
   &--secundario {
     --button-bg: var(--color-on-button);
     --button-bg-hover: var(--color-on-button-hover);
   }
 
-  // Variante: página actual / activo
   &--activo { --button-border: var(--color-on-text); }
 
-  // Parte: el icono se escala con el texto
   &__icono {
     inline-size: 0.9em;
     block-size: 0.9em;

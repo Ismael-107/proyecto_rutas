@@ -1,3 +1,6 @@
+@use "../tools/mq" as *;
+@use "../tools/breakpoints" as *;
+
 // components/_ruta.scss: tarjeta de ruta (componente)
 // Basado en pruebas/prueba-ruta.css
 
@@ -14,7 +17,7 @@
 .rutas-recientes__item {
   container-type: inline-size;
   container-name: ruta;
-  height: 100%; /* ocupar el alto completo de la fila para que todas las tarjetas sean iguales */
+  height: 100%;
 }
 
 /* La sección de rutas recientes: 1/10 de margen a cada lado */
@@ -24,7 +27,7 @@
   transition: max-inline-size 0.4s ease;
 }
 
-@media (max-width: 48rem) {
+@include until($bp-md) {
   .rutas-recientes {
     max-inline-size: 100%;
     margin-inline: 10%;
@@ -35,19 +38,19 @@
 .ruta {
   position: relative;
   display: grid;
-  gap: 1rem; /* solo 1 rem entre imagen y cuadrado de texto */
+  gap: 1rem;
   color: var(--color-on-text);
-  height: 100%; /* ocupar el alto completo de su celda para que todas las tarjetas sean iguales */
+  height: 100%;
 }
 
 .ruta__img {
-  inline-size: 100%; /* se ajusta al ancho de la página */
+  inline-size: 100%;
   aspect-ratio: 2 / 1;
   max-block-size: 14rem;
   object-fit: cover;
-  border: 0.25rem solid var(--color-on-border); /* borde en la imagen, no en toda la tarjeta */
+  border: 0.25rem solid var(--color-on-border);
   border-radius: var(--radius-image);
-  background: var(--color-on-border); /* se ve aunque falte la imagen */
+  background: var(--color-on-border);
 }
 
 /* El cuadro de texto es su propio contenedor: los tamaños (cqi) se miden
@@ -81,7 +84,7 @@
   grid-area: nivel;
   align-self: start;
   inline-size: clamp(3rem, 14cqi, 5rem);
-  max-inline-size: none; /* evita que un reset con max-width lo deje a 0 */
+  max-inline-size: none;
   block-size: auto;
 }
 
@@ -152,7 +155,7 @@
     aspect-ratio: auto;
     max-block-size: none;
     block-size: 0;
-    min-block-size: 100%; /* la imagen llena su espacio al lado del texto */
+    min-block-size: 100%;
   }
 }
 
@@ -168,14 +171,12 @@
   height: 0.25rem;
   background: var(--color-on-border);
   margin-block: var(--spacing-sm);
-  margin-block-end: var(--spacing-lg); /* espacio extra debajo de la línea */
+  margin-block-end: var(--spacing-lg);
   width: 100%;
 }
 
-
-
 /* Lista con exactamente 2 columnas en desktop */
-@media (min-width: 48rem) {
+@include from($bp-md) {
   .rutas-recientes__lista--dos-columnas {
     grid-template-columns: repeat(2, 1fr);
   }

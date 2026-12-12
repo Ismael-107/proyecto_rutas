@@ -1,3 +1,6 @@
+@use "../tools/mq" as *;
+@use "../tools/breakpoints" as *;
+
 .cabecera {
   --cabecera-icono: 3rem;
   --cabecera-espacio: var(--spacing-sm);
@@ -47,13 +50,11 @@
 
 .cabecera__rutas { justify-self: center; }
 
-/* Cabecera sin fondo (usar en mapa.html) */
 .cabecera--sin-fondo {
   background: transparent;
   border: none;
 }
 
-/* Cabecera encima del mapa (pantalla completa) */
 .mapa-pagina .cabecera {
   position: absolute;
   inset-inline: 0;
@@ -77,8 +78,7 @@
   margin: 0;
 }
 
-/* Tamaño medio:*/
-@media (min-width: 30rem) {
+@include from($bp-sm) {
   .cabecera {
     --cabecera-icono: 4rem;
     --cabecera-espacio: var(--spacing-md);
@@ -88,8 +88,7 @@
   }
 }
 
-/* Tamaño grande:*/
-@media (min-width: 48rem) {
+@include from($bp-md) {
   .cabecera {
     --cabecera-icono: 6rem;
     --cabecera-espacio: var(--spacing-base);
@@ -98,7 +97,6 @@
     --button-padding-inline: var(--spacing-lg);
   }
 }
-
 
 @media (prefers-reduced-motion: reduce) {
   .cabecera,

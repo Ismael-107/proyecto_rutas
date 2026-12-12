@@ -1,3 +1,6 @@
+@use "../tools/mq" as *;
+@use "../tools/breakpoints" as *;
+
 // components/_detalle-ruta.scss: página/detalle de ruta (componente)
 // Se apoya en los tokens de settings y en el componente button.
 
@@ -11,12 +14,12 @@
 
 /* Botón "Volver": rectángulo horizontal delgado, altura fija de 2 rem */
 .detalle-ruta__volver {
-  --button-font-size: var(--boton-font-size); /* tamaño de texto normal */
-  --button-padding-block: 0;                  /* sin padding vertical extra */
-  --button-padding-inline: var(--spacing-lg); /* padding horizontal para alargar */
-  block-size: 2rem;                           /* altura fija de 2 rem */
+  --button-font-size: var(--boton-font-size);
+  --button-padding-block: 0;
+  --button-padding-inline: var(--spacing-lg);
+  block-size: 2rem;
   justify-self: start;
-  inline-size: auto; /* se ajusta al texto, forma de rectángulo horizontal */
+  inline-size: auto;
 }
 
 /* Apilado por defecto: imagen arriba, texto abajo */
@@ -33,7 +36,7 @@
   object-fit: cover;
   border: 0.25rem solid var(--color-on-border);
   border-radius: var(--radius-image);
-  background: var(--color-on-border); /* se ve aunque falte la imagen */
+  background: var(--color-on-border);
 }
 
 /* El cuadro de texto es su propio contenedor: los cqi se miden con SU ancho */
@@ -74,7 +77,7 @@
   justify-self: end;
   align-self: start;
   inline-size: var(--detalle-nivel);
-  max-inline-size: none; /* evita que un reset con max-width lo deje a 0 */
+  max-inline-size: none;
   block-size: auto;
 }
 
@@ -179,7 +182,7 @@
 }
 
 /* Pantalla ancha: imagen a la izquierda, mismo alto que el cuadro de texto */
-@media (min-width: 48rem) {
+@include from($bp-md) {
   .detalle {
     grid-template-columns: minmax(14rem, 40%) 1fr;
   }
