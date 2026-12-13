@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rutas</title>
+</head>
+<body>
+  <!--
+    Servidores estáticos (GitHub Pages, etc.) sirven este archivo cuando se pide
+    una ruta que no existe, sin cambiar la URL de la barra de direcciones.
+    Guardamos la ruta intentada y arrancamos la SPA desde / para que, al recargar
+    o pegar una dirección (por ejemplo /contacto), se siga mostrando la misma vista.
+  -->
+  <script>
+    sessionStorage.setItem("ruta-spa", window.location.pathname);
+    window.location.replace("/");
+  </script>
+</body>
+</html>

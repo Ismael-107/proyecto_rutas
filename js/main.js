@@ -18,6 +18,8 @@ import { iniciarRegistro } from "./registro.js";
 import { iniciarContacto } from "./contacto.js";
 import { iniciarLogin } from "./login.js";
 import { obtenerSesion, cerrarSesion, alCambiarSesion } from "./sesion.js";
+import Router from "./router.js";
+const router = new Router();
 
 const contenedor = document.querySelector("#listado-rutas");
 const botonesFiltro = document.querySelector("#boton_filtro");
@@ -111,7 +113,7 @@ async function iniciarRutas() {
   zona = crearZonaEstado(referencia);
   mostrarEstado(zona, "Cargando rutas...");
 
-  let todasLasRutas = [];
+  let todasLasRutas;
   try {
     // Los tipos se necesitan siempre. Las rutas completas solo para las tarjetas fijas del HTML.
     [tipos, todasLasRutas] = await Promise.all([
@@ -150,8 +152,25 @@ async function cargarAyuda() {
 
 function iniciarCabecera() {
   pintarCabeceraSesion(obtenerSesion());
-  alCambiarSesion(() => pintarCabeceraSesion(obtenerSesion()));
-  document.querySelector("#cerrar-sesion")?.addEventListener("click", cerrarSesion);
+  alCambiarSesion(() => {
+    const sesion = obtenerSesion();
+    pintarCabeceraSesion(sesion);
+
+    // Al iniciar sesión se vuelve a la ruta que se intentó visitar (si la hay)
+    // o al inicio; al cerrar sesión se vuelve siempre al inicio.
+    if (sesion) {
+      const destino = router.consumirDestino();
+      if (destino) {
+        router.navegar(destino);
+      }
+    } else {
+      router.navegar("/");
+    }
+  });
+  document.querySelector("#cerrar-sesion")?.addEventListener("click", (evento) => {
+    evento.preventDefault();
+    cerrarSesion();
+  });
 }
 
 iniciarTema();
@@ -161,3 +180,4 @@ iniciarRutas();
 cargarAyuda();
 iniciarRegistro();
 iniciarContacto();
+router.iniciar();

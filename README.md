@@ -2,11 +2,11 @@
 
 # Backlog
 ## Registrarse
-- Que se pueden registrar las cuentas para guardar los datos
+- [x] Que se pueden registrar las cuentas para guardar los datos (Hito 2)
 ## Ver favoritos
-- Puedes ver tus rutas de favoritos para tenerlas guardadas
+- [ ] Puedes ver tus rutas de favoritos para tenerlas guardadas (pendiente; se contempla en el mapa de pantallas)
 ## Filtrar por ciertas necesidades
-- Puedes filtrar las rutas por si tienes alguna necesidad específica
+- [x] Puedes filtrar las rutas por tipo de ruta (montañoso, playa, ciudad, campo, pradera) (Hito 3)
 
 # Mapa de pantallas
 
@@ -20,7 +20,7 @@
 - Sera la pantalal para decidir donde estaran (cada punto de interes junto a su informacion, poner puntos propios, el orden de cada punto, agregar a favoritos la ruta, empezar la ruta)
 
 ## Pantalla de favoritos
-- Pantalla con las rutas favoritas que se guardaran en tu cuenta 
+- Pantalla con las rutas favoritas que se guardaran en tu cuenta (pendiente de implementar)
 
 ## Hito 3
 # Rutas – SPA en JavaScript
@@ -66,13 +66,65 @@ Los datos viven en `db.json`; json-server lo modifica cuando se crea, edita o
 borra algo.
  
 ## Estructura de módulos
- 
-- `main.js`: punto de entrada.
+
+- `main.js`: punto de entrada; ensambla los módulos y arranca el enrutador.
+- `router.js`: enrutador propio de la SPA (qué vista mostrar según la URL, sesiones y redirecciones).
 - `almacen.js`: acceso a los datos (comunicación con la API).
 - `ui.js`: funciones que pintan el DOM.
 - `rutas.js`: lógica de rutas.
 - `validacion.js`: validaciones puras.
+- `sesion.js`: gestión de la sesión simulada en `sessionStorage`.
 - `registro.js` y `contacto.js`: formularios.
+
+## Hito 4 · La aplicación es una SPA (una sola página)
+
+A partir de este hito el proyecto ya no es un conjunto de páginas sueltas: es una **SPA** con un único `index.html` que cambia de vista sin recargar.
+
+### Qué hace ahora que es una SPA
+
+- **Un único punto de entrada:** todo vive en `index.html`; cada pantalla del mapa de pantallas es una `<section>` dentro de `<main id="app">` y solo una está visible a la vez.
+- **Enrutador propio** (`js/router.js`, implementado como una clase): decide qué vista mostrar según la URL y la mantiene sincronizada con `history.pushState`, sin recargar la página. Los botones atrás y adelante del navegador funcionan.
+- **La URL acompaña:** si recargas o pegas la dirección (por ejemplo `/contacto` o `/ruta/3`), sigues en la misma vista. En servidores estáticos (GitHub Pages, etc.) esto se logra con `404.html`, que guarda la ruta intentada y la restaura al arrancar la SPA.
+- **Estado en memoria y sesión compartida:** los datos y la sesión de Hito 3 siguen funcionando igual, y la cabecera muestra quién ha iniciado sesión desde cualquier vista (iniciar sesión ahora puede hacerse en cualquier página).
+- **Vistas que piden sesión:** el enrutador tiene el mecanismo `sesionRequerida` (redirige al login si no hay sesión y recuerda a dónde volver tras entrar). En esta aplicación las vistas principales son públicas (entrar, registrarse, enviar solicitud); la sesión se exige para acciones concretas de Hito 3 (editar/borrar usuarios, borrar mensajes), ya comprobadas con `obtenerSesion()` en sus controladores.
+
+### Mapa de rutas (ruta → vista)
+
+| Ruta | Vista | ¿Pide sesión? |
+| --- | --- | --- |
+| `/` | Inicio (mapa central, rutas recientes) | No |
+| `/inicio-sesion` | Inicio de sesión y lista de usuarios | No |
+| `/crear-cuenta` | Registro de cuenta y administración de usuarios | No (editar/borrar usuarios sí requieren sesión) |
+| `/contacto` | Solicitud de ruta de la semana y mensajes enviados | No (borrar mensajes sí requiere sesión) |
+| `/rutas-recientes` | Listado de rutas recientes con tarjetas | No |
+| `/rutas-recomendadas` | Listado de rutas de la API con buscador, tipo y ordenación | No |
+| `/ruta/:id` | Detalle de ruta (imagen, nivel, tramos, iconos, datos) | No |
+| `/mapa` | Mapa de rutas (Leaflet) | No |
+| `/componentes` | Catálogo de componentes y estilos | No |
+
+### Puesta en marcha (Hito 4)
+
+1. Instala las dependencias (solo la primera vez):
+
+   ```bash
+   npm install
+   ```
+
+2. Arranca la API falsa en una terminal (se queda escuchando en <http://localhost:3000>):
+
+   ```bash
+   npm run api
+   ```
+
+3. Abre la web en otra ventana, por ejemplo con la extensión *Live Server* de VS Code sobre `index.html`.
+
+   > La API debe estar encendida mientras usas la web; si no, la aplicación no podrá cargar ni guardar datos.
+
+4. (Opcional) Comprueba el estilo del código:
+
+   ```bash
+   npx eslint js/*.js
+   ```
 
 # Preguntas de reflexión
  

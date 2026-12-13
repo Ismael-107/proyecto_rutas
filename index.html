@@ -4,14 +4,44 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rutas</title>
+  <!-- base necesario para que los recursos relativos (css, img) sigan resolviendo
+       desde la raíz aunque la URL cambie sin recargar (SPA). -->
+  <base href="/">
   <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
   <script type="module" src="js/main.js" defer></script>
+  <!-- Ajustes exclusivos de la vista de mapa (antes vivían en mapa.html). -->
+  <style>
+    /* Vista de mapa: cabecera fija sobre el mapa y pie de página oculto. */
+    body[data-vista="vista-mapa"] footer {
+      display: none;
+    }
+
+    body[data-vista="vista-mapa"] header.cabecera {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 10;
+      padding-block: var(--spacing-lg);
+    }
+
+    body[data-vista="vista-mapa"] header.cabecera .cabecera__barra {
+      margin-inline: auto;
+      padding-inline: var(--spacing-base);
+    }
+
+    body[data-vista="vista-mapa"] #mapa {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+  </style>
 </head>
 <body id="top">
   <header>
     <nav class="cabecera">
       <section class="cabecera__barra">
-        <a class="cabecera__enlace" href="index.html">
+        <a class="cabecera__enlace" href="/" aria-label="Logotipo de la aplicación. Ir al inicio">
           <img class="cabecera__icono" src="img/Logotipo.png"
                alt="Logotipo de la aplicación. Ir al inicio" width="108" height="108">
         </a>
@@ -25,54 +55,318 @@
               Cambiar modo
             </button>
           </li>
-          <li>
-            <a class="cabecera__enlace" href="html/inicio_sesion.html">
+          <li id="enlace-acceso">
+            <a class="cabecera__enlace" href="/inicio-sesion">
               <img class="cabecera__icono" src="img/cuenta_inactiva.png"
                    alt="Mi cuenta" width="108" height="108">
             </a>
+          </li>
+          <li>
+            <span id="sesion-nombre" hidden></span>
+            <button class="button button--pequeno" type="button" id="cerrar-sesion" hidden>Cerrar sesión</button>
           </li>
         </ul>
       </section>
 
       <nav class="cabecera__rutas" aria-label="Rutas">
         <ul class="cabecera__lista">
-          <li><a class="button" href="html/rutas_formulario.html">Rutas semanales</a></li>
-          <li><a class="button" href="html/rutas_recientes.html">Rutas recientes</a></li>
-          <li><a class="button" href="html/rutas_recomendadas.html">Rutas recomendadas</a></li>
+          <li><a class="button" href="/contacto">Ruta de la semana</a></li>
+          <li><a class="button" href="/rutas-recientes">Rutas recientes</a></li>
+          <li><a class="button" href="/rutas-recomendadas">Rutas recomendadas</a></li>
         </ul>
       </nav>
     </nav>
   </header>
 
-  <main>
-    <article class="o-flex_centro">
-      <h1>¿A donde te aventuraras hoy?</h1>
-      <h1>Crear nueva ruta ya</h1>
-    </article>
-    <section class="imagen-principal">
-      <a href="html/mapa.html" class="mapa-central__enlace">
-        <figure class="imagen-central" aria-label="Mapa de rutas">
-          <img class="imagen-central__img" src="img/mapa_sin_seleccionar.png" alt="Mapa sin seleccionar">
-          <img class="imagen-central__img--seleccionada" src="img/mapa_seleccionada.png" alt="Mapa seleccionada" aria-hidden="true">
-        </figure>
-      </a>
+  <main id="app">
+
+    <!-- ==================== VISTA: Inicio ==================== -->
+    <section id="vista-inicio" aria-label="Página principal">
+      <article class="o-flex_centro">
+        <h1>¿A donde te aventuraras hoy?</h1>
+        <h1>Crear nueva ruta ya</h1>
+      </article>
+      <section class="imagen-principal">
+        <a href="/mapa" class="mapa-central__enlace">
+          <figure class="imagen-central" aria-label="Mapa de rutas">
+            <img class="imagen-central__img" src="img/mapa_sin_seleccionar.png" alt="Mapa sin seleccionar">
+            <img class="imagen-central__img--seleccionada" src="img/mapa_seleccionada.png" alt="Mapa seleccionada" aria-hidden="true">
+          </figure>
+        </a>
+      </section>
+
+      <section class="rutas-recientes" id="rutas-recientes-inicio" aria-labelledby="rutas-recientes-titulo-inicio">
+        <h2 id="rutas-recientes-titulo-inicio">Rutas recientes</h2>
+
+        <ul class="rutas-recientes__lista">
+          <li class="rutas-recientes__item">
+            <article class="ruta">
+              <img class="ruta__img" src="img/ruta1.png" alt="Ruta del atún" width="400" height="400">
+              <section class="ruta__cuerpo">
+                <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/1">Ruta del atún</a></h3>
+                <img class="ruta__nivel" src="img/facil.png" alt="Nivel fácil" width="64" height="64">
+                <p class="ruta__descripcion">
+                  Ruta por donde pasaréis por distintas partes de un río para poder observar su fauna y datos curiosos de sus especies.
+                </p>
+                <ul class="ruta__iconos">
+                  <li><img class="ruta__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+                </ul>
+                <p class="ruta__datos">
+                  <span class="ruta__distancia">5,0 km</span>
+                  <span class="ruta__tiempo">1,5 h</span>
+                </p>
+              </section>
+            </article>
+          </li>
+
+          <li class="rutas-recientes__item">
+            <article class="ruta">
+              <img class="ruta__img" src="img/ruta2.png" alt="Los Toruños" width="400" height="400">
+              <section class="ruta__cuerpo">
+                <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/2">Los Toruños</a></h3>
+                <img class="ruta__nivel" src="img/facil.png" alt="Nivel medio" width="64" height="64">
+                <p class="ruta__descripcion">
+                  Camino donde iréis por campo junto a partes de playa para observar las aves silvestres y apreciar el mar junto a su olor.
+                </p>
+                <ul class="ruta__iconos">
+                  <li><img class="ruta__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+                </ul>
+                <p class="ruta__datos">
+                  <span class="ruta__distancia">15 km</span>
+                  <span class="ruta__tiempo">3 h</span>
+                </p>
+              </section>
+            </article>
+          </li>
+        </ul>
+      </section>
     </section>
 
-    <section class="rutas-recientes" id="rutas-recientes" aria-labelledby="rutas-recientes-titulo">
-      <h2 id="rutas-recientes-titulo">Rutas recientes</h2>
+    <!-- ==================== VISTA: Inicio de sesión ==================== -->
+    <section id="vista-inicio-sesion" class="cuenta" aria-label="Cuenta">
+      <h1 class="cuenta__titulo">Cuenta</h1>
 
-      <ul class="rutas-recientes__lista">
+      <section id="inicio-sesion" aria-label="Inicio de sesión">
+        <form class="formulario" id="acceso" novalidate>
+          <h2 class="formulario__titulo">Inicio de sesión</h2>
+
+          <p class="formulario__cambio">
+            ¿Eres nuevo?
+            <a class="button button--pequeno" href="/crear-cuenta">Crear cuenta</a>
+          </p>
+
+          <p class="campo">
+            <label class="campo__etiqueta" for="acceso-usuario">Nombre de usuario:</label>
+            <input class="campo__input" type="text" id="acceso-usuario" name="usuario" required
+                   minlength="3" maxlength="20" autocomplete="username"
+                   placeholder="Ej. fulanito"
+                   aria-describedby="acceso-usuario-error">
+            <span class="error campo__error" id="acceso-usuario-error"></span>
+          </p>
+
+          <p class="campo">
+            <label class="campo__etiqueta" for="acceso-email">Correo electrónico:</label>
+            <input class="campo__input" type="email" id="acceso-email" name="email" required
+                   autocomplete="email"
+                   placeholder="Ej. correo@ejemplo.com"
+                   aria-describedby="acceso-email-error">
+            <span class="error campo__error" id="acceso-email-error"></span>
+          </p>
+
+          <p class="formulario__acciones">
+            <button class="button" type="submit" id="acceso-entrar">Entrar</button>
+          </p>
+        </form>
+      </section>
+
+      <section class="usuarios" id="usuarios-sesion">
+        <h2 class="usuarios__titulo">Usuarios</h2>
+        <p class="usuarios__vacio" id="usuarios-vacio-sesion" hidden>Todavía no hay usuarios.</p>
+        <ul class="usuarios__lista" id="lista-usuarios-sesion">
+          <!-- main.js crea <li class="usuarios__item"> -->
+        </ul>
+      </section>
+    </section>
+
+    <!-- ==================== VISTA: Crear cuenta ==================== -->
+    <section id="vista-crear-cuenta" class="cuenta" aria-label="Cuenta">
+      <h1 class="cuenta__titulo">Cuenta</h1>
+
+      <section id="crear-cuenta" aria-labelledby="registro-titulo">
+        <form class="formulario" id="registro" action="#" method="post" novalidate>
+          <h2 class="formulario__titulo" id="registro-titulo">Crear una cuenta</h2>
+
+          <p class="formulario__cambio">
+            ¿Ya tienes cuenta?
+            <a class="button button--pequeno button--secundario" href="/inicio-sesion">Iniciar sesión</a>
+          </p>
+
+          <p class="campo">
+            <label class="campo__etiqueta" for="usuario">Nombre de usuario:</label>
+            <input class="campo__input" type="text" id="usuario" name="usuario" required
+                   minlength="3" maxlength="20" autocomplete="username"
+                   placeholder="Ej. fulanito"
+                   aria-describedby="usuario-error">
+            <span class="error campo__error" id="usuario-error"></span>
+          </p>
+
+          <p class="campo">
+            <label class="campo__etiqueta" for="email">Correo electrónico:</label>
+            <input class="campo__input" type="email" id="email" name="email" required
+                   autocomplete="email"
+                   placeholder="Ej. correo@ejemplo.com"
+                   aria-describedby="email-error">
+            <span class="error campo__error" id="email-error"></span>
+          </p>
+
+          <fieldset class="campo-grupo" id="registro-passwords">
+            <legend class="campo-grupo__leyenda">Contraseña</legend>
+
+            <p class="campo">
+              <label class="campo__etiqueta" for="password">Contraseña:</label>
+              <input class="campo__input" type="password" id="password" name="password" required
+                     minlength="8" autocomplete="new-password"
+                     placeholder="••••••••"
+                     aria-describedby="password-ayuda password-error">
+              <span class="campo__ayuda" id="password-ayuda">Mínimo 8 caracteres, una mayúscula y un número.</span>
+              <span class="error campo__error" id="password-error"></span>
+            </p>
+
+            <p class="campo">
+              <label class="campo__etiqueta" for="confirmar">Repetir contraseña:</label>
+              <input class="campo__input" type="password" id="confirmar" name="confirmar" required
+                     autocomplete="new-password"
+                     placeholder="••••••••"
+                     aria-describedby="confirmar-error">
+              <span class="error campo__error" id="confirmar-error"></span>
+            </p>
+          </fieldset>
+
+          <p class="campo">
+            <label class="campo__etiqueta" for="fecha">Fecha de nacimiento:</label>
+            <input class="campo__input" type="date" id="fecha" name="fecha" min="1910-01-01" required
+                   aria-describedby="fecha-error">
+            <span class="error campo__error" id="fecha-error"></span>
+          </p>
+
+          <p class="campo">
+            <span class="campo__casilla">
+              <input class="campo__check" type="checkbox" id="terminos" name="terminos" required
+                     aria-describedby="terminos-error">
+              <label for="terminos">Acepto los términos y condiciones</label>
+            </span>
+            <span class="error campo__error" id="terminos-error"></span>
+          </p>
+
+          <p class="formulario__acciones">
+            <button class="button button--secundario" type="button" id="registro-cancelar" hidden>Cancelar edición</button>
+            <button class="button" type="submit" id="registro-guardar">Crear cuenta</button>
+          </p>
+
+          <p class="formulario__aviso" role="status" id="registro-aviso"></p>
+        </form>
+      </section>
+
+      <section class="usuarios" id="usuarios">
+        <h2 class="usuarios__titulo">Usuarios</h2>
+        <p class="usuarios__vacio" id="usuarios-vacio" hidden>Todavía no hay usuarios.</p>
+        <ul class="usuarios__lista" id="lista-usuarios"></ul>
+      </section>
+    </section>
+
+    <!-- ==================== VISTA: Ruta de la semana (solicitud) ==================== -->
+    <section id="vista-contacto" class="cuenta" aria-label="Solicitud de ruta">
+      <h1 class="cuenta__titulo">Ruta de la semana cercana</h1>
+
+      <p class="cuenta__descripcion">
+        Te mandaremos la ruta más cercana y popular de esta semana para que la realices.
+      </p>
+
+      <form class="formulario" id="formulario-ruta" novalidate>
+        <p class="campo">
+          <label class="campo__etiqueta" for="f_nombre">Nombre:</label>
+          <input class="campo__input" type="text" id="f_nombre" name="nombre" required
+                 placeholder="Ej. Juan Pérez"
+                 aria-describedby="f_nombre-error">
+          <span class="error campo__error" id="f_nombre-error"></span>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="f_email">Correo electrónico:</label>
+          <input class="campo__input" type="email" id="f_email" name="email" required
+                 placeholder="Ej. correo@ejemplo.com"
+                 aria-describedby="f_email-error">
+          <span class="error campo__error" id="f_email-error"></span>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="f_telefono">Teléfono (opcional):</label>
+          <input class="campo__input" type="tel" id="f_telefono" name="telefono"
+                 placeholder="Ej. 600 00 00 00"
+                 aria-describedby="f_telefono-error">
+          <span class="error campo__error" id="f_telefono-error"></span>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="f_motivo">Motivo de la solicitud:</label>
+          <select class="campo__input" id="f_motivo" name="motivo" required
+                  aria-describedby="f_motivo-error">
+            <option value="">Selecciona un motivo</option>
+            <option value="recibir-ruta">Recibir la ruta semanal</option>
+            <option value="proponer-ruta">Proponer una ruta</option>
+            <option value="consultar-ruta">Consultar información sobre rutas</option>
+            <option value="otro">Otro motivo</option>
+          </select>
+          <span class="error campo__error" id="f_motivo-error"></span>
+        </p>
+
+        <p class="campo">
+          <label class="campo__etiqueta" for="f_mensaje">Mensaje:</label>
+          <textarea class="campo__input" id="f_mensaje" name="mensaje" required
+                    minlength="10" maxlength="500"
+                    placeholder="Escribe aquí tu mensaje..."
+                    aria-describedby="f_mensaje-error contador-mensaje"></textarea>
+          <span class="error campo__error" id="f_mensaje-error"></span>
+          <span id="contador-mensaje">0 / 500 caracteres</span>
+        </p>
+
+        <p class="campo">
+          <span class="campo__casilla">
+            <input class="campo__check" type="checkbox" id="f_llamada" name="llamada">
+            <label for="f_llamada">Prefiero que me llaméis</label>
+          </span>
+        </p>
+
+        <p class="formulario__acciones">
+          <button class="button" type="submit">Enviar solicitud</button>
+        </p>
+      </form>
+
+      <section id="mensajes-enviados">
+        <h2>Mensajes enviados</h2>
+        <ul id="lista-mensajes"></ul>
+      </section>
+    </section>
+
+    <!-- ==================== VISTA: Rutas recientes ==================== -->
+    <section id="vista-rutas-recientes" class="rutas-recientes" aria-labelledby="rutas-recientes-titulo">
+      <h1 id="rutas-recientes-titulo">Rutas recientes</h1>
+      <hr class="linea-titulo">
+
+      <ul class="rutas-recientes__lista rutas-recientes__lista--dos-columnas">
+        <!-- Ruta 1: Ruta del atún -->
         <li class="rutas-recientes__item">
           <article class="ruta">
-            <img class="ruta__img" src="img/ruta1.png" alt="Ruta del atún" width="400" height="400">
+            <img class="ruta__img" src="img/ruta1.png" alt="Ruta 1" width="400" height="400">
             <section class="ruta__cuerpo">
-              <h3 class="ruta__titulo"><a class="ruta__enlace" href="html/ruta_detallada_1.html">Ruta del atún</a></h3>
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/1">Ruta del atún</a></h3>
               <img class="ruta__nivel" src="img/facil.png" alt="Nivel fácil" width="64" height="64">
               <p class="ruta__descripcion">
                 Ruta por donde pasaréis por distintas partes de un río para poder observar su fauna y datos curiosos de sus especies.
               </p>
               <ul class="ruta__iconos">
                 <li><img class="ruta__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+                <li><img class="ruta__icono" src="img/movilidad_reducida.png" alt="Apta para movilidad reducida" width="48" height="48"></li>
               </ul>
               <p class="ruta__datos">
                 <span class="ruta__distancia">5,0 km</span>
@@ -82,11 +376,12 @@
           </article>
         </li>
 
+        <!-- Ruta 2: Los Toruños -->
         <li class="rutas-recientes__item">
           <article class="ruta">
-            <img class="ruta__img" src="img/ruta2.png" alt="Los Toruños" width="400" height="400">
+            <img class="ruta__img" src="img/ruta2.png" alt="Ruta 2" width="400" height="400">
             <section class="ruta__cuerpo">
-              <h3 class="ruta__titulo"><a class="ruta__enlace" href="html/ruta_detallada_2.html">Los Toruños</a></h3>
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/2">Los Toruños</a></h3>
               <img class="ruta__nivel" src="img/facil.png" alt="Nivel medio" width="64" height="64">
               <p class="ruta__descripcion">
                 Camino donde iréis por campo junto a partes de playa para observar las aves silvestres y apreciar el mar junto a su olor.
@@ -101,8 +396,734 @@
             </section>
           </article>
         </li>
+
+        <!-- Ruta 3: Camino del río -->
+        <li class="rutas-recientes__item">
+          <article class="ruta">
+            <img class="ruta__img" src="img/ruta3.png" alt="Ruta 3" width="400" height="400">
+            <section class="ruta__cuerpo">
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/3">Camino del río</a></h3>
+              <img class="ruta__nivel" src="img/intermedio.png" alt="Nivel medio" width="64" height="64">
+              <p class="ruta__descripcion">
+                Paseo tranquilo junto al río, ideal para observar la naturaleza y descansar en familia.
+              </p>
+              <ul class="ruta__iconos">
+                <li><img class="ruta__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+                <li><img class="ruta__icono" src="img/infantes.png" alt="Apta para niños" width="48" height="48"></li>
+              </ul>
+              <p class="ruta__datos">
+                <span class="ruta__distancia">8 km</span>
+                <span class="ruta__tiempo">2 h</span>
+              </p>
+            </section>
+          </article>
+        </li>
+
+        <!-- Ruta 4: Sendero de la montaña -->
+        <li class="rutas-recientes__item">
+          <article class="ruta">
+            <img class="ruta__img" src="img/ruta4.png" alt="Ruta 4" width="400" height="400">
+            <section class="ruta__cuerpo">
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/4">Sendero de la montaña</a></h3>
+              <img class="ruta__nivel" src="img/intermedio.png" alt="Nivel medio" width="64" height="64">
+              <p class="ruta__descripcion">
+                Sendero de montaña con vistas panorámicas. Requiere calzado cómodo y agua suficiente.
+              </p>
+              <ul class="ruta__iconos">
+                <li><img class="ruta__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+              </ul>
+              <p class="ruta__datos">
+                <span class="ruta__distancia">12 km</span>
+                <span class="ruta__tiempo">4 h</span>
+              </p>
+            </section>
+          </article>
+        </li>
+
+        <!-- Ruta 5: Travesía del cañón -->
+        <li class="rutas-recientes__item">
+          <article class="ruta">
+            <img class="ruta__img" src="img/ruta5.png" alt="Ruta 5" width="400" height="400">
+            <section class="ruta__cuerpo">
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/5">Travesía del cañón</a></h3>
+              <img class="ruta__nivel" src="img/complejo.png" alt="Nivel complejo" width="64" height="64">
+              <p class="ruta__descripcion">
+                Ruta exigente por el cañón con tramos técnicos y desnivel importante. 
+                Solo para senderistas experimentados.
+              </p>
+              <ul class="ruta__iconos">
+              </ul>
+              <p class="ruta__datos">
+                <span class="ruta__distancia">20 km</span>
+                <span class="ruta__tiempo">6 h</span>
+              </p>
+            </section>
+          </article>
+        </li>
+
+        <!-- Ruta 6: Cumbre del águila -->
+        <li class="rutas-recientes__item">
+          <article class="ruta">
+            <img class="ruta__img" src="img/ruta6.png" alt="Ruta 6" width="400" height="400">
+            <section class="ruta__cuerpo">
+              <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/6">Cumbre del águila</a></h3>
+              <img class="ruta__nivel" src="img/complejo.png" alt="Nivel complejo" width="64" height="64">
+              <p class="ruta__descripcion">
+                Ascenso a la cumbre con terreno escarpado y condiciones duras. Se recomienda equipo de montaña completo.
+              </p>
+              <ul class="ruta__iconos">
+              </ul>
+              <p class="ruta__datos">
+                <span class="ruta__distancia">25 km</span>
+                <span class="ruta__tiempo">8 h</span>
+              </p>
+            </section>
+          </article>
+        </li>
       </ul>
     </section>
+
+    <!-- ==================== VISTA: Detalle de ruta (6 rutas) ==================== -->
+    <section id="vista-ruta-detalle-1" class="detalle-ruta" aria-label="Detalle de ruta">
+      <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
+
+      <article class="detalle">
+        <img class="detalle__img" src="img/ruta1.png"
+             alt="Ruta del atún"
+             width="600" height="800">
+
+        <section class="detalle__cuerpo">
+          <h1 class="detalle__titulo">Ruta del atún</h1>
+
+          <img class="detalle__nivel" src="img/facil.png"
+               alt="Dificultad fácil" width="72" height="72">
+
+          <p class="detalle__intro">Ruta por donde pasaréis por distintas partes de un río para poder observar su fauna y datos curiosos de sus especies.</p>
+
+          <ol class="detalle__tramos">
+            <li class="tramo">
+              <h2 class="tramo__titulo">1.ª parte</h2>
+              <p class="tramo__distancia">2,5 km</p>
+              <p class="tramo__texto">Desde el punto de inicio hasta el primer puente de madera.</p>
+            </li>
+            <li class="tramo">
+              <h2 class="tramo__titulo">2.ª parte</h2>
+              <p class="tramo__distancia">2,5 km</p>
+              <p class="tramo__texto">Desde el puente hasta el mirador del río, ideal para observar aves.</p>
+            </li>
+          </ol>
+
+          <ul class="detalle__iconos">
+            <li><img class="detalle__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="56" height="56"></li>
+            <li><img class="detalle__icono" src="img/movilidad_reducida.png" alt="Apta para movilidad reducida" width="56" height="56"></li>
+          </ul>
+
+          <p class="detalle__datos">
+            <span class="detalle__distancia">5,0 km</span>
+            <span class="detalle__tiempo">1,5 h</span>
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <section id="vista-ruta-detalle-2" class="detalle-ruta" aria-label="Detalle de ruta">
+      <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
+
+      <article class="detalle">
+        <img class="detalle__img" src="img/ruta2.png"
+             alt="Los Toruños"
+             width="600" height="800">
+
+        <section class="detalle__cuerpo">
+          <h1 class="detalle__titulo">Los Toruños</h1>
+
+          <img class="detalle__nivel" src="img/facil.png"
+               alt="Dificultad media" width="72" height="72">
+
+          <p class="detalle__intro">Esta ruta se hará con 2 paradas y una para comer.</p>
+
+          <ol class="detalle__tramos">
+            <li class="tramo">
+              <h2 class="tramo__titulo">1.ª parte</h2>
+              <p class="tramo__distancia">7 km</p>
+              <p class="tramo__texto">Desde la entrada hasta el principio del puente.</p>
+            </li>
+            <li class="tramo">
+              <h2 class="tramo__titulo">2.ª parte</h2>
+              <p class="tramo__distancia">8 km</p>
+              <p class="tramo__texto">Desde el puente hasta la zona de la playa, donde se hará una parada para comer.</p>
+            </li>
+          </ol>
+
+          <ul class="detalle__iconos">
+            <li><img class="detalle__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="56" height="56"></li>
+          </ul>
+
+          <p class="detalle__datos">
+            <span class="detalle__distancia">15 km</span>
+            <span class="detalle__tiempo">3 h</span>
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <section id="vista-ruta-detalle-3" class="detalle-ruta" aria-label="Detalle de ruta">
+      <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
+
+      <article class="detalle">
+        <img class="detalle__img" src="img/ruta3.png"
+             alt="Camino del río"
+             width="600" height="800">
+
+        <section class="detalle__cuerpo">
+          <h1 class="detalle__titulo">Camino del río</h1>
+
+          <img class="detalle__nivel" src="img/intermedio.png"
+               alt="Dificultad media" width="72" height="72">
+
+          <p class="detalle__intro">Paseo tranquilo junto al río, ideal para observar la naturaleza y descansar en familia.</p>
+
+          <ol class="detalle__tramos">
+            <li class="tramo">
+              <h2 class="tramo__titulo">1.ª parte</h2>
+              <p class="tramo__distancia">4 km</p>
+              <p class="tramo__texto">Desde la entrada hasta el área de descanso junto al agua.</p>
+            </li>
+            <li class="tramo">
+              <h2 class="tramo__titulo">2.ª parte</h2>
+              <p class="tramo__distancia">4 km</p>
+              <p class="tramo__texto">Desde el área de descanso hasta el punto de regreso.</p>
+            </li>
+          </ol>
+
+          <ul class="detalle__iconos">
+            <li><img class="detalle__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="56" height="56"></li>
+            <li><img class="detalle__icono" src="img/infantes.png" alt="Apta para niños pequeños" width="56" height="56"></li>
+          </ul>
+
+          <p class="detalle__datos">
+            <span class="detalle__distancia">8 km</span>
+            <span class="detalle__tiempo">2 h</span>
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <section id="vista-ruta-detalle-4" class="detalle-ruta" aria-label="Detalle de ruta">
+      <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
+
+      <article class="detalle">
+        <img class="detalle__img" src="img/ruta4.png"
+             alt="Sendero de la montaña"
+             width="600" height="800">
+
+        <section class="detalle__cuerpo">
+          <h1 class="detalle__titulo">Sendero de la montaña</h1>
+
+          <img class="detalle__nivel" src="img/intermedio.png"
+               alt="Dificultad media" width="72" height="72">
+
+          <p class="detalle__intro">Sendero de montaña con vistas panorámicas. Requiere calzado cómodo y agua suficiente.</p>
+
+          <ol class="detalle__tramos">
+            <li class="tramo">
+              <h2 class="tramo__titulo">1.ª parte</h2>
+              <p class="tramo__distancia">6 km</p>
+              <p class="tramo__texto">Desde el aparcamiento hasta el primer collado.</p>
+            </li>
+            <li class="tramo">
+              <h2 class="tramo__titulo">2.ª parte</h2>
+              <p class="tramo__distancia">6 km</p>
+              <p class="tramo__texto">Desde el collado hasta el mirador y regreso al punto de inicio.</p>
+            </li>
+          </ol>
+
+          <ul class="detalle__iconos">
+            <li><img class="detalle__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="56" height="56"></li>
+          </ul>
+
+          <p class="detalle__datos">
+            <span class="detalle__distancia">12 km</span>
+            <span class="detalle__tiempo">4 h</span>
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <section id="vista-ruta-detalle-5" class="detalle-ruta" aria-label="Detalle de ruta">
+      <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
+
+      <article class="detalle">
+        <img class="detalle__img" src="img/ruta5.png"
+             alt="Travesía del cañón"
+             width="600" height="800">
+
+        <section class="detalle__cuerpo">
+          <h1 class="detalle__titulo">Travesía del cañón</h1>
+
+          <img class="detalle__nivel" src="img/complejo.png"
+               alt="Dificultad compleja" width="72" height="72">
+
+          <p class="detalle__intro">Ruta exigente por el cañón con tramos técnicos y desnivel importante. Solo para senderistas experimentados.</p>
+
+          <ol class="detalle__tramos">
+            <li class="tramo">
+              <h2 class="tramo__titulo">1.ª parte</h2>
+              <p class="tramo__distancia">10 km</p>
+              <p class="tramo__texto">Desde la entrada del cañón hasta la zona de rápeles.</p>
+            </li>
+            <li class="tramo">
+              <h2 class="tramo__titulo">2.ª parte</h2>
+              <p class="tramo__distancia">10 km</p>
+              <p class="tramo__texto">Desde los rápeles hasta la salida del cañón.</p>
+            </li>
+          </ol>
+
+          <ul class="detalle__iconos">
+          </ul>
+
+          <p class="detalle__datos">
+            <span class="detalle__distancia">20 km</span>
+            <span class="detalle__tiempo">6 h</span>
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <section id="vista-ruta-detalle-6" class="detalle-ruta" aria-label="Detalle de ruta">
+      <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
+
+      <article class="detalle">
+        <img class="detalle__img" src="img/ruta6.png"
+             alt="Cumbre del águila"
+             width="600" height="800">
+
+        <section class="detalle__cuerpo">
+          <h1 class="detalle__titulo">Cumbre del águila</h1>
+
+          <img class="detalle__nivel" src="img/complejo.png"
+               alt="Dificultad compleja" width="72" height="72">
+
+          <p class="detalle__intro">Ascenso a la cumbre con terreno escarpado y condiciones duras. Se recomienda equipo de montaña completo.</p>
+
+          <ol class="detalle__tramos">
+            <li class="tramo">
+              <h2 class="tramo__titulo">1.ª parte</h2>
+              <p class="tramo__distancia">12,5 km</p>
+              <p class="tramo__texto">Desde el punto de inicio hasta el refugio de montaña.</p>
+            </li>
+            <li class="tramo">
+              <h2 class="tramo__titulo">2.ª parte</h2>
+              <p class="tramo__distancia">12,5 km</p>
+              <p class="tramo__texto">Desde el refugio hasta la cumbre y regreso al punto de inicio.</p>
+            </li>
+          </ol>
+
+          <ul class="detalle__iconos">
+          </ul>
+
+          <p class="detalle__datos">
+            <span class="detalle__distancia">25 km</span>
+            <span class="detalle__tiempo">8 h</span>
+          </p>
+        </section>
+      </article>
+    </section>
+
+    <!-- ==================== VISTA: Rutas recomendadas (buscador + API) ==================== -->
+    <section id="vista-rutas-recomendadas" aria-label="Rutas recomendadas">
+      <h1>Rutas recomendadas</h1>
+      <div id="boton_filtro"></div>
+      <div role="search" id="controles-rutas">
+        <label for="buscador">Buscar ruta</label>
+        <input type="search" id="buscador" placeholder="Nombre de la ruta...">
+
+        <label for="orden">Ordenar por</label>
+        <select id="orden">
+          <option value="">Sin ordenar</option>
+          <option value="nombre:asc">Nombre (A-Z)</option>
+          <option value="distancia:asc">Distancia (menor a mayor)</option>
+          <option value="distancia:desc">Distancia (mayor a menor)</option>
+          <option value="tiempo:asc">Duración (menor a mayor)</option>
+          <option value="tiempo:desc">Duración (mayor a menor)</option>
+          <option value="dificultad:asc">Dificultad (menor a mayor)</option>
+          <option value="dificultad:desc">Dificultad (mayor a menor)</option>
+        </select>
+
+        <button type="button" id="limpiar-filtros">Limpiar</button>
+      </div>
+      <section id="listado-rutas" class="rutas_recomendada">
+      </section>
+      <article id="resumen-rutas">
+      </article>
+    </section>
+
+    <!-- ==================== VISTA: Mapa ==================== -->
+    <section id="vista-mapa" aria-label="Mapa de rutas">
+      <section id="mapa" aria-label="Mapa de rutas"></section>
+
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+      <script>
+        window.iniciarMapaRutas = function iniciarMapaRutas() {
+          if (window.mapaRutas) {
+            return;
+          }
+          const mapa = L.map('mapa', {
+            zoomControl: false,
+            center: [40.4168, -3.7038],
+            zoom: 13
+          });
+
+          L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap'
+          }).addTo(mapa);
+
+          L.control.zoom({ position: 'bottomright' }).addTo(mapa);
+          window.mapaRutas = mapa;
+        };
+      </script>
+    </section>
+
+    <!-- ==================== VISTA: Componentes ==================== -->
+    <section id="vista-componentes" aria-label="Catálogo de componentes">
+      <h1>Componentes</h1>
+      <p>Catálogo de pruebas. Usa el mismo <code>main.css</code> que la aplicación.</p>
+
+      <fieldset>
+        <legend>Tema</legend>
+        <input type="radio" name="tema" id="tema-auto" checked>
+        <label for="tema-auto">Automático</label>
+        <input type="radio" name="tema" id="tema-claro">
+        <label for="tema-claro">Claro</label>
+        <input type="radio" name="tema" id="tema-oscuro">
+        <label for="tema-oscuro">Oscuro</label>
+      </fieldset>
+
+      <section aria-labelledby="t-botones">
+        <h2 id="t-botones">Botón</h2>
+
+        <h3>Variantes</h3>
+        <ul class="test-row">
+          <li><button type="button" class="button">Normal</button></li>
+          <li><button type="button" class="button button--pequeno">Pequeño</button></li>
+          <li><button type="button" class="button button--secundario">Secundario</button></li>
+          <li><button type="button" class="button button--activo">Activo</button></li>
+          <li><button type="button" class="button" disabled>Desactivado</button></li>
+          <li><button type="button" class="button" aria-disabled="true">aria-disabled</button></li>
+          <li><button type="button" class="button button--error" disabled>Error desactivado</button></li>
+        </ul>
+
+        <h3>Estados</h3>
+        <ul class="test-row">
+          <li><button type="button" class="button">Hover: pasa el ratón</button></li>
+          <li><button type="button" class="button">Focus: pulsa Tab</button></li>
+        </ul>
+
+        <h3>Como enlace</h3>
+        <p><a class="button" href="#t-botones">Enlace con aspecto de botón</a></p>
+
+        <h3>Con icono</h3>
+        <p><button class="button"><svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg> Cambiar modo</button></p>
+      </section>
+
+      <section aria-labelledby="t-ruta">
+        <h2 id="t-ruta">Tarjeta de ruta (.ruta)</h2>
+        <p>Listado con dos columnas en desktop, borde solo en la imagen y 1 rem de separación entre imagen y texto.</p>
+
+        <ul class="rutas-recientes__lista rutas-recientes__lista--dos-columnas">
+          <li class="rutas-recientes__item">
+            <article class="ruta">
+              <img class="ruta__img" src="img/ruta1.png" alt="Ruta 1" width="400" height="400">
+              <section class="ruta__cuerpo">
+                <h3 class="ruta__titulo"><a class="ruta__enlace" href="#t-ruta">Ruta del atún</a></h3>
+                <img class="ruta__nivel" src="img/facil.png" alt="Nivel fácil" width="64" height="64">
+                <p class="ruta__descripcion">
+                  Ruta por donde pasaréis por distintas partes de un río para poder observar su fauna y datos curiosos de sus especies.
+                </p>
+                <ul class="ruta__iconos">
+                  <li><img class="ruta__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+                </ul>
+                <p class="ruta__datos">
+                  <span class="ruta__distancia">5,0 km</span>
+                  <span class="ruta__tiempo">1,5 h</span>
+                </p>
+              </section>
+            </article>
+          </li>
+          <li class="rutas-recientes__item">
+            <article class="ruta">
+              <img class="ruta__img" src="img/ruta2.png" alt="Ruta 2" width="400" height="400">
+              <section class="ruta__cuerpo">
+                <h3 class="ruta__titulo"><a class="ruta__enlace" href="#t-ruta">Los Toruños</a></h3>
+                <img class="ruta__nivel" src="img/medio.png" alt="Nivel medio" width="64" height="64">
+                <p class="ruta__descripcion">
+                  Camino donde iréis por campo junto a partes de playa para observar las aves silvestres y apreciar el mar junto a su olor.
+                </p>
+                <ul class="ruta__iconos">
+                  <li><img class="ruta__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="48" height="48"></li>
+                </ul>
+                <p class="ruta__datos">
+                  <span class="ruta__distancia">15 km</span>
+                  <span class="ruta__tiempo">3 h</span>
+                </p>
+              </section>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-detalle-ruta">
+        <h2 id="t-detalle-ruta">Detalle de ruta (.detalle-ruta)</h2>
+        <p>Página de detalle con imagen, nivel, introducción, tramos, iconos y datos.</p>
+
+        <article class="detalle">
+          <img class="detalle__img" src="img/ruta2.png" alt="Detalle de ruta" width="600" height="800">
+          <section class="detalle__cuerpo">
+            <h1 class="detalle__titulo">Los Toruños</h1>
+            <img class="detalle__nivel" src="img/medio.png" alt="Dificultad media" width="72" height="72">
+            <p class="detalle__intro">Esta ruta se hará con 2 paradas y una para comer.</p>
+            <ol class="detalle__tramos">
+              <li class="tramo">
+                <h2 class="tramo__titulo">1.ª parte</h2>
+                <p class="tramo__distancia">7 km</p>
+                <p class="tramo__texto">Desde la entrada hasta el principio del puente.</p>
+              </li>
+              <li class="tramo">
+                <h2 class="tramo__titulo">2.ª parte</h2>
+                <p class="tramo__distancia">5 km</p>
+                <p class="tramo__texto">Desde el puente hasta la zona de la playa, donde se hará una parada para comer.</p>
+              </li>
+            </ol>
+            <ul class="detalle__iconos">
+              <li><img class="detalle__icono" src="img/bebe.png" alt="Apta para niños pequeños" width="56" height="56"></li>
+              <li><img class="detalle__icono" src="img/ciclistas.png" alt="Apta para bicicleta" width="56" height="56"></li>
+            </ul>
+            <p class="detalle__datos">
+              <span class="detalle__distancia">15 km</span>
+              <span class="detalle__tiempo">3 h</span>
+            </p>
+          </section>
+        </article>
+      </section>
+
+      <section aria-labelledby="t-cuenta">
+        <h2 id="t-cuenta">Cuenta (.cuenta)</h2>
+        <p>Contenedor de la página de cuenta con título.</p>
+        <main class="cuenta">
+          <h1 class="cuenta__titulo">Cuenta</h1>
+          <p>Ejemplo de contenedor de cuenta centrado con 50rem de ancho máximo.</p>
+        </main>
+      </section>
+
+      <section aria-labelledby="t-formulario">
+        <h2 id="t-formulario">Formulario (.formulario)</h2>
+        <p>Formulario de cuenta con fondo morado y campos agrupados.</p>
+        <form class="formulario" novalidate>
+          <h2 class="formulario__titulo">Inicio de sesión</h2>
+          <p class="formulario__cambio">
+            ¿Eres nuevo?
+            <a class="button button--pequeno" href="#t-cuenta">Crear cuenta</a>
+          </p>
+          <p class="campo">
+            <label class="campo__etiqueta" for="cb-usuario">Nombre de usuario:</label>
+            <input class="campo__input" type="text" id="cb-usuario" name="usuario" required
+                   minlength="3" maxlength="20" autocomplete="username"
+                   placeholder="Ej. fulanito"
+                   aria-describedby="cb-usuario-error">
+            <span class="error campo__error" id="cb-usuario-error"></span>
+          </p>
+          <p class="campo">
+            <label class="campo__etiqueta" for="cb-email">Correo electrónico:</label>
+            <input class="campo__input" type="email" id="cb-email" name="email" required
+                   autocomplete="email"
+                   placeholder="Ej. correo@ejemplo.com"
+                   aria-describedby="cb-email-error">
+            <span class="error campo__error" id="cb-email-error"></span>
+          </p>
+          <p class="formulario__acciones">
+            <button class="button" type="submit">Entrar</button>
+          </p>
+        </form>
+      </section>
+
+      <section aria-labelledby="t-campo">
+        <h2 id="t-campo">Campo (.campo)</h2>
+        <p>Campos individuales con etiqueta, input, ayuda y error.</p>
+        <p class="campo">
+          <label class="campo__etiqueta" for="cb-fecha">Fecha de nacimiento:</label>
+          <input class="campo__input" type="date" id="cb-fecha" name="fecha" min="1910-01-01" required
+                 aria-describedby="cb-fecha-error">
+          <span class="campo__ayuda" id="cb-fecha-ayuda">Selecciona tu fecha.</span>
+          <span class="error campo__error" id="cb-fecha-error"></span>
+        </p>
+        <p class="campo">
+          <span class="campo__casilla">
+            <input class="campo__check" type="checkbox" id="cb-terminos" name="terminos" required
+                   aria-describedby="cb-terminos-error">
+            <label for="cb-terminos">Acepto los términos y condiciones</label>
+          </span>
+          <span class="error campo__error" id="cb-terminos-error"></span>
+        </p>
+        <fieldset class="campo-grupo">
+          <legend class="campo-grupo__leyenda">Contraseña</legend>
+          <p class="campo">
+            <label class="campo__etiqueta" for="cb-password">Contraseña:</label>
+            <input class="campo__input" type="password" id="cb-password" name="password" required
+                   minlength="8" autocomplete="new-password"
+                   placeholder="••••••••"
+                   aria-describedby="cb-password-ayuda cb-password-error">
+            <span class="campo__ayuda" id="cb-password-ayuda">Mínimo 8 caracteres, una mayúscula y un número.</span>
+            <span class="error campo__error" id="cb-password-error"></span>
+          </p>
+        </fieldset>
+      </section>
+
+      <section aria-labelledby="t-usuarios">
+        <h2 id="t-usuarios">Usuarios (.usuarios)</h2>
+        <p>Listado de usuarios con ítems y nombre en negrita.</p>
+        <section class="usuarios">
+          <h2 class="usuarios__titulo">Usuarios de ejemplo</h2>
+          <ul class="usuarios__lista">
+            <li class="usuarios__item">
+              <span class="usuarios__nombre">fulanito</span>
+              <span class="usuarios__email">fulanito@gmail.com</span>
+            </li>
+            <li class="usuarios__item">
+              <span class="usuarios__nombre">alguien</span>
+              <span class="usuarios__email">alguien@gmail.com</span>
+            </li>
+          </ul>
+        </section>
+      </section>
+
+      <section aria-labelledby="t-cabecera">
+        <h2 id="t-cabecera">Cabecera (.cabecera)</h2>
+        <p>Cabecera de aplicación con logo, botón de tema y cuenta.</p>
+        <nav class="cabecera">
+          <section class="cabecera__barra">
+            <a class="cabecera__enlace" href="/">
+              <img class="cabecera__icono" src="img/Logotipo.png"
+                   alt="Logotipo de la aplicación" width="108" height="108">
+            </a>
+            <ul class="cabecera__acciones">
+              <li>
+                <button class="button" id="theme-toggle-demo" type="button" aria-pressed="false">
+                  <svg class="button__icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M6 3.5v17l14-8.5z" fill="currentColor"/>
+                  </svg>
+                  Cambiar modo
+                </button>
+              </li>
+              <li>
+                <a class="cabecera__enlace" href="/inicio-sesion">
+                  <img class="cabecera__icono" src="img/cuenta_inactiva.png"
+                       alt="Mi cuenta" width="108" height="108">
+                </a>
+              </li>
+            </ul>
+          </section>
+        </nav>
+      </section>
+
+      <section aria-labelledby="t-colores">
+        <h2 id="t-colores">Colores (tokens)</h2>
+        <ul class="test-swatches">
+          <li class="test-swatch" style="--c: var(--primary)"><code>--primary</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-text)"><code>--color-on-text</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-background)"><code>--color-on-background</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-surface-button)"><code>--color-on-surface-button</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-button)"><code>--color-on-button</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-error)"><code>--color-on-error</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-surface-error)"><code>--color-on-surface-error</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-border)"><code>--color-on-border</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-accessibility)"><code>--color-on-accessibility</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-easy-path)"><code>--color-on-easy-path</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-medium-path)"><code>--color-on-medium-path</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-hard-path)"><code>--color-on-hard-path</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-button-hover)"><code>--color-on-button-hover</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-border-hover)"><code>--color-on-border-hover</code></li>
+          <li class="test-swatch" style="--c: var(--color-on-focus)"><code>--color-on-focus</code></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-tipos">
+        <h2 id="t-tipos">Tipografías</h2>
+        <ul class="test-list">
+          <li class="test-font" style="--f: var(--titulo-de-la-ruta-font-family); --fs: var(--titulo-de-la-ruta-font-size)">Título de la ruta: Ruta del atún</li>
+          <li class="test-font" style="--f: var(--descripcion-ruta-font-family); --fs: var(--descripcion-ruta-font-size)">Descripción ruta: Camino por campo junto a la playa</li>
+          <li class="test-font" style="--f: var(--texto-tiempo-y-distancia-font-family); --fs: var(--texto-tiempo-y-distancia-font-size)">Tiempo y distancia: 5,0 km · 1,5 h</li>
+          <li class="test-font" style="--f: var(--boton-font-family); --fs: var(--boton-font-size)">Botón: Elegir hora</li>
+          <li class="test-font" style="--f: var(--titulo-font-family); --fs: var(--titulo-font-size)">Título</li>
+          <li class="test-font" style="--f: var(--letra-para-enunciar-font-family); --fs: var(--letra-para-enunciar-font-size)">Letra para enunciar</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-espacios">
+        <h2 id="t-espacios">Espaciado</h2>
+        <ul class="test-list">
+          <li class="test-space" style="--s: var(--spacing-xs)"><code>--spacing-xs</code></li>
+          <li class="test-space" style="--s: var(--spacing-sm)"><code>--spacing-sm</code></li>
+          <li class="test-space" style="--s: var(--spacing-md)"><code>--spacing-md</code></li>
+          <li class="test-space" style="--s: var(--spacing-base)"><code>--spacing-base</code></li>
+          <li class="test-space" style="--s: var(--spacing-lg)"><code>--spacing-lg</code></li>
+          <li class="test-space" style="--s: var(--spacing-xl)"><code>--spacing-xl</code></li>
+          <li class="test-space" style="--s: var(--spacing-2xl)"><code>--spacing-2xl</code></li>
+          <li class="test-space" style="--s: var(--spacing-3xl)"><code>--spacing-3xl</code></li>
+          <li class="test-space" style="--s: var(--spacing-4xl)"><code>--spacing-4xl</code></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-radios">
+        <h2 id="t-radios">Radios</h2>
+        <ul class="test-row">
+          <li><span class="test-radius" style="--r: var(--radius-button)"></span><small>button</small></li>
+          <li><span class="test-radius" style="--r: var(--radius-image)"></span><small>image</small></li>
+          <li><span class="test-radius" style="--r: var(--radius-card)"></span><small>card</small></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="t-etiquetas">
+        <h2 id="t-etiquetas">Etiquetas (elements)</h2>
+        <h3>Encabezado 3</h3>
+        <h4>Encabezado 4</h4>
+        <p>Párrafo con un <a href="#t-etiquetas">enlace</a>, <strong>negrita</strong>, <em>cursiva</em> y <code>código</code>.</p>
+        <ul><li>Elemento de lista</li><li>Otro elemento</li></ul>
+        <ol><li>Primero</li><li>Segundo</li></ol>
+        <label for="cb-prueba-campo">Campo de texto</label>
+        <input id="cb-prueba-campo" type="text" placeholder="Escribe aquí">
+      </section>
+
+      <section aria-labelledby="t-objetos">
+        <h2 id="t-objetos">Objetos</h2>
+        <p>Clases de layout reutilizables del sistema.</p>
+        <p>Añade aquí tus objetos: contenedor, grid, cabecera, flex_centro, error, img_mapa, menu, menu_dentro, rutas, nivel, accesibilidad.</p>
+      </section>
+
+      <section aria-labelledby="t-imagen-central">
+        <h2 id="t-imagen-central">Imagen central (.imagen-central)</h2>
+        <p>Imagen con transición al pasar el ratón.</p>
+        <section class="imagen-principal">
+          <figure class="imagen-central" aria-label="Mapa de rutas">
+            <img class="imagen-central__img" src="img/mapa_sin_seleccionar.png" alt="Mapa sin seleccionar">
+            <img class="imagen-central__img--seleccionada" src="img/mapa_seleccionada.png" alt="Mapa seleccionada" aria-hidden="true">
+          </figure>
+        </section>
+      </section>
+
+      <section aria-labelledby="t-footer">
+        <h2 id="t-footer">Footer</h2>
+        <p>Pie de página con línea de volver arriba, logo y copyright.</p>
+        <footer>
+          <a href="#top" class="footer__linea">↑ Ir arriba</a>
+          <section class="footer__contenido">
+            <img class="footer__logo" src="img/Logotipo.png" alt="Logotipo Rutas Masters Company">
+            <p class="footer__copyright">© Rutas Masters Company</p>
+          </section>
+        </footer>
+      </section>
+    </section>
+
   </main>
 
   <footer>
