@@ -1,6 +1,6 @@
 // main.js
 // Punto de entrada: solo importa los módulos y los pone en marcha.
-import { obtenerTodos, obtenerTexto } from "./almacen.js";
+import { obtenerTodos } from "./almacen.js";
 import { construirParametros, calcularResumen } from "./rutas.js";
 import {
   iniciarTema,
@@ -135,21 +135,6 @@ async function iniciarRutas() {
   }
 }
 
-// Fichero de texto leído con response.text()
-async function cargarAyuda() {
-  const caja = document.querySelector("#ayuda-texto");
-  if (!caja) return;
-
-  const zonaAyuda = crearZonaEstado(caja);
-  mostrarEstado(zonaAyuda, "Cargando ayuda...");
-  try {
-    caja.textContent = await obtenerTexto("ayuda.txt");
-    mostrarEstado(zonaAyuda, "");
-  } catch (error) {
-    mostrarEstado(zonaAyuda, `No se pudo cargar la ayuda: ${error.message}`, true);
-  }
-}
-
 function iniciarCabecera() {
   pintarCabeceraSesion(obtenerSesion());
   alCambiarSesion(() => {
@@ -173,11 +158,15 @@ function iniciarCabecera() {
   });
 }
 
+// Al arrancar: tema y cabecera son globales. Los módulos de formularios y rutas
+// se montan también al inicio; cada uno es defensivo: si sus elementos no están
+// en la vista actual (porque está oculta), sale temprano sin hacer nada.
 iniciarTema();
 iniciarCabecera();
 iniciarLogin();
-iniciarRutas();
-cargarAyuda();
 iniciarRegistro();
 iniciarContacto();
+iniciarRutas();
+
+// Luego se pone en marcha el router, que renderiza la vista inicial.
 router.iniciar();

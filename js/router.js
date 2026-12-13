@@ -56,7 +56,12 @@ export default class Router {
     this.rutaDestino = null; // a dónde volver tras iniciar sesión
 
     this.app = document.querySelector("#app");
-    this.secciones = this.app ? [...this.app.querySelectorAll("section")] : [];
+    // Solo las secciones de nivel superior son vistas (hijas directas de #app).
+    // Las secciones anidadas dentro de cada vista no las toca el enrutador,
+    // para no ocultar formularios, listas u otros contenidos de la vista activa.
+    this.secciones = this.app
+      ? Array.from(this.app.children).filter((hijo) => hijo.tagName === "SECTION")
+      : [];
   }
 
   // Guarda la ruta que el usuario quería visitar antes de ser enviado al login.
@@ -144,6 +149,11 @@ export default class Router {
     if (idVista === "vista-mapa") {
       window.iniciarMapaRutas?.();
     }
+
+    // Avisa a la app de que se mostró una nueva vista (para montar sus módulos JS).
+    window.dispatchEvent(
+      new CustomEvent("vista-cambiada", { detail: { id: idVista } })
+    );
 
     window.scrollTo(0, 0);
   }

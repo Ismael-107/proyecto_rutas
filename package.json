@@ -3,7 +3,8 @@
   "source": "index.html",
   "browserslist": "> 0.5%, last 2 versions, not dead",
   "scripts": {
-    "api": "json-server --watch db.json"
+    "api": "json-server --watch db.json",
+    "web": "node server.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
