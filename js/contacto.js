@@ -1,6 +1,6 @@
 // contacto.js
 // Formulario "solicitud de ruta" (antes estaba al final de validacion.js).
-import { validarTelefono,validarEmail } from "./validacion.js";
+import { validarTelefono,validarEmail, validarUsuario } from "./validacion.js";
 import { obtenerTodos, crear, borrar } from "./almacen.js";
 import { leer, guardar, eliminar } from "./preferencias.js";
 import {
@@ -39,8 +39,11 @@ export function iniciarContacto() {
   /* ---------- Validación ---------- */
 
   function validarCampo(campo) {
-    if (campo === telefono) {
+        if (campo === telefono) {
       telefono.setCustomValidity(validarTelefono(telefono.value, llamada.checked) || "");
+    }
+    if (campo==nombre){
+      nombre.setCustomValidity(validarUsuario(nombre.value) || "")
     }
      if (campo === email) {
       email.setCustomValidity(validarEmail(email.value) || "");

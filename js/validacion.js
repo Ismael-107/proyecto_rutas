@@ -6,16 +6,18 @@ const EDAD_MINIMA = 16;
 
 export function validarUsuario(valor, { min = 3, max = 20 } = {}) {
   const texto = valor.trim();
+  const regex = /^[a-zA-Z0-9](?:[a-zA-Z0-9_-]*[a-zA-Z0-9])?$/
   if (!texto) return 'El nombre de usuario es obligatorio.';
   if (texto.length < min || texto.length > max) {
     return `El nombre de usuario debe tener entre ${min} y ${max} caracteres.`;
   }
+  if (!regex.test(texto)) return 'Introduce un nombre válido. puede tener - y _ entre letras o numeros'
   return null;
 }
 
 export function validarEmail(valor) {
   const email = valor.trim();
-  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const regex = /^[^\s@]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
   if (!email) return 'El correo electrónico es obligatorio.';
   if (!regex.test(email)) return 'Introduce un correo electrónico válido.';
   return null;

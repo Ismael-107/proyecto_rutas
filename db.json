@@ -146,6 +146,20 @@
       "nacimiento": "2002-05-14",
       "terminos": true,
       "id": 1
+    },
+    {
+      "usuario": "ana",
+      "email": "ana@rutas.es",
+      "nacimiento": "2000-12-12",
+      "terminos": true,
+      "id": 2
+    },
+    {
+      "usuario": "ana",
+      "email": "ana@rutas.es",
+      "nacimiento": "2000-12-12",
+      "terminos": true,
+      "id": 3
     }
   ],
   "mensajes": [
