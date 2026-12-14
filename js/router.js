@@ -1,191 +1,96 @@
-// router.js
-// Enrutador propio de la SPA, escrito como una clase.
-// Lee la URL, muestra la sección que le corresponde y mantiene la URL
-// sincronizada sin recargar la página. Las vistas que piden sesión
-// redirigen al inicio de sesión si no la hay.
-
 import { obtenerSesion } from "./sesion.js";
 
-// path → { vista: id de la <section> que la representa, title, sesionRequerida }
-// path puede usar "/:id" para rutas con parámetros, por ejemplo "/ruta/1".
 const RUTAS = [
   { path: "/", vista: "vista-inicio", title: "Rutas" },
   { path: "/inicio-sesion", vista: "vista-inicio-sesion", title: "Iniciar sesión · Rutas" },
   { path: "/crear-cuenta", vista: "vista-crear-cuenta", title: "Crear cuenta · Rutas" },
-  { path: "/contacto", vista: "vista-contacto", title: "Ruta de la semana · Rutas" },
+  { path: "/contacto", vista: "vista-contacto", title: "Ruta de la semana · Rutas", sesionRequerida: true },
   { path: "/rutas-recientes", vista: "vista-rutas-recientes", title: "Rutas recientes · Rutas" },
   { path: "/rutas-recomendadas", vista: "vista-rutas-recomendadas", title: "Rutas recomendadas · Rutas" },
   { path: "/mapa", vista: "vista-mapa", title: "Mapa de rutas · Rutas" },
   { path: "/componentes", vista: "vista-componentes", title: "Componentes · Rutas" },
-  { path: "/ruta/:id", vista: "vista-ruta-detalle-:id", title: "Detalle de ruta · Rutas", sesionRequerida: false }
+  { path: "/ruta/:id", vista: "vista-ruta-detalle-:id", title: "Detalle de ruta · Rutas" }
 ];
 
 const VISTA_LOGIN = "/inicio-sesion";
-
-function pathARex(path) {
-  if (path === "/") {
-    return "^/$";
-  }
-  return "^" + path.replace("/:id", "([^/]+)") + "$";
-}
-
-// Calcula el id real de la sección para una ruta (resuelve "/ruta/:id").
-function idVistaPara(ruta) {
-  if (ruta.path === "/ruta/:id") {
-    return `vista-ruta-detalle-${ruta.params.id}`;
-  }
-  return ruta.vista;
-}
-
-function enlaceEsInterno(href) {
-  if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:")) {
-    return false;
-  }
-  try {
-    const url = new URL(href, window.location.origin);
-    return url.origin === window.location.origin;
-  } catch {
-    return false;
-  }
-}
-
 export default class Router {
-  constructor({ vistaLogin = VISTA_LOGIN } = {}) {
-    // Estado propio de la instancia (encapsulado con this).
-    this.vistaLogin = vistaLogin;
-    this.rutaDestino = null; // a dónde volver tras iniciar sesión
-
-    this.app = document.querySelector("#app");
-    // Solo las secciones de nivel superior son vistas (hijas directas de #app).
-    // Las secciones anidadas dentro de cada vista no las toca el enrutador,
-    // para no ocultar formularios, listas u otros contenidos de la vista activa.
-    this.secciones = this.app
-      ? Array.from(this.app.children).filter((hijo) => hijo.tagName === "SECTION")
-      : [];
+  constructor(){
+    this.rutaDestino =null;
+    this.secciones = Array.from(document.querySelectorAll("#app > section"))
   }
 
-  // Guarda la ruta que el usuario quería visitar antes de ser enviado al login.
-  recordarDestino(path) {
-    this.rutaDestino = path;
-  }
-
-  // Devuelve y borra la ruta guardada para volver tras iniciar sesión.
-  consumirDestino() {
-    const destino = this.rutaDestino;
+  consumirDestino(){
+    const destino = this.rutaDestino
     this.rutaDestino = null;
-    return destino;
+    return destino
   }
 
-  // Busca la ruta que coincide con la ruta de la URL.
-  // Devuelve también los parámetros (por ejemplo { id: "1" } para /ruta/1).
-  encontrarRuta(pathname) {
-    for (const ruta of RUTAS) {
-      const coincidencia = new RegExp(pathARex(ruta.path)).exec(pathname);
-      if (coincidencia) {
-        const params = {};
-        if (ruta.path.includes(":id")) {
-          params.id = coincidencia[1];
-        }
-        return { ...ruta, params };
-      }
+  encontrarRuta(pathname){
+    for (const ruta of RUTAS){
+      const patron = new RegExp("^" + ruta.path.replace(":id","([^/]+)") + "$");
+      const coincidencia = patron.exec(pathname);
+      if(!coincidencia) continue;
+
+      const idVista= ruta.vista.replace(":id", coincidencia[1])
+      return document.getElementById(idVista) ? {...ruta,idVista} : null;
     }
     return null;
   }
-
-  // Navega a `path` sin recargar: actualiza la URL con history.pushState y pinta la vista.
-  navegar(path, reemplazar = false) {
-    const ruta = this.encontrarRuta(path);
-    if (!ruta) {
-      this.navegar("/");
-      return;
+  navegar(path, reemplazar = false){
+    const url = new URL(path, window.location.origin);
+    let destino = url.pathname + url.search + url.hash
+    let ruta = this.encontrarRuta(url.pathname)
+  
+    if(!ruta || (url.pathname === VISTA_LOGIN && obtenerSesion())){
+      destino = "/"
+      ruta = this.encontrarRuta("/")
+      reemplazar = true;
+    } else if(ruta.sesionRequerida && !obtenerSesion()){
+      this.rutaDestino = destino;
+      destino = VISTA_LOGIN;
+      ruta = this.encontrarRuta(VISTA_LOGIN);
+    } else if(url.pathname !== VISTA_LOGIN && url.pathname !== "/crear-cuenta"){
+      this.rutaDestino = null;
     }
 
-    // Si se accede al login con sesión ya iniciada, se vuelve al inicio.
-    if (ruta.path === this.vistaLogin && obtenerSesion()) {
-      this.navegar("/");
-      return;
-    }
-
-    // Las vistas que piden sesión redirigen al login si no la hay.
-    if (ruta.sesionRequerida && !obtenerSesion()) {
-      this.recordarDestino(path);
-      history.replaceState(null, "", this.vistaLogin);
-      this.render(this.vistaLogin);
-      return;
-    }
-
-    const url = ruta.path.startsWith("/ruta/") ? `/ruta/${ruta.params.id}` : ruta.path;
-    if (reemplazar) {
-      history.replaceState(null, "", url);
-    } else {
-      history.pushState(null, "", url);
-    }
-    this.render(url);
+    const actual = window.location.pathname + window.location.search + window.location.hash;
+    const metodo = reemplazar || destino === actual ? "replaceState" : "pushState";
+    history[metodo](null, "", destino);
+    this.render(ruta);
   }
-
-  // Muestra la sección que corresponde a la ruta y oculta el resto.
-  render(pathname) {
-    const ruta = this.encontrarRuta(pathname);
-    if (!ruta) {
-      this.render("/");
-      return;
-    }
-
-    const idVista = idVistaPara(ruta);
-    const vista = document.getElementById(idVista);
-    if (!vista) {
-      // La ruta existe pero su sección no (por ejemplo /ruta/99): ir al inicio.
-      this.navegar("/");
-      return;
-    }
-
-    document.title = ruta.title;
+  render({ idVista, title}){
+    document.title = title;
     document.body.dataset.vista = idVista;
+    this.secciones.forEach((seccion)=> (seccion.hidden = seccion.id !== idVista));
 
-    this.secciones.forEach((seccion) => seccion.setAttribute("hidden", ""));
-    vista.removeAttribute("hidden");
-
-    // El mapa de Leaflet se inicializa solo cuando su vista es visible.
-    if (idVista === "vista-mapa") {
-      window.iniciarMapaRutas?.();
-    }
-
-    // Avisa a la app de que se mostró una nueva vista (para montar sus módulos JS).
-    window.dispatchEvent(
-      new CustomEvent("vista-cambiada", { detail: { id: idVista } })
-    );
-
-    window.scrollTo(0, 0);
+    if(idVista === "vista-mapa") window.iniciarMapaRutas?.();
+    window.scroll(0,0);
   }
+  iniciar(){
+    document.addEventListener("click", (evento)=>{
+      const enlace = evento.target.closest("a[href]");
+      if(!enlace || evento.button !==0 || evento.ctrlKey|| evento.metaKey || evento.shiftKey || evento.altKey || enlace.target === "_blank" ||
+          enlace.hasAttribute("download")) return;
 
-  // Pone en marcha el enrutador: enlaces internos, botones atrás/adelante y pantalla inicial.
-  iniciar() {
-    // Intercepta los clics en enlaces internos para navegar sin recargar.
-    document.documentElement.addEventListener("click", (evento) => {
-      const enlace = evento.target.closest("a");
-      if (!enlace) {
-        return;
-      }
       const href = enlace.getAttribute("href");
-      if (!enlaceEsInterno(href)) {
+
+      if(href.startsWith("#")){
+        evento.preventDefault();
+        document.getElementById(href.slice(1))?.scrollIntoView();
         return;
       }
+
+      const url = new URL(href, document.baseURI);
+      if (url.origin !== window.location.origin) return;
+
       evento.preventDefault();
-      const url = new URL(href, window.location.origin);
-      this.navegar(url.pathname + url.search);
+      this.navegar(url.pathname + url.search + url.hash);
     });
 
-    // Botones atrás / adelante del navegador.
-    window.addEventListener("popstate", () => this.render(window.location.pathname));
+    window.addEventListener("popstate", () => this.navegar(window.location.pathname + window.location.search, true));
 
-    // Pantalla inicial: si el servidor estático sirvió el 404 para una ruta
-    // desconocida, restauramos la ruta que se intentó visitar.
-    const rutaGuardada = sessionStorage.getItem("ruta-spa");
-    if (rutaGuardada) {
-      sessionStorage.removeItem("ruta-spa");
-      this.navegar(rutaGuardada);
-    } else {
-      this.render(window.location.pathname);
-    }
+    const guardada = sessionStorage.getItem("ruta-spa");
+    sessionStorage.removeItem("ruta-spa");
+    this.navegar(guardada ?? window.location.pathname + window.location.search, true)
   }
 }

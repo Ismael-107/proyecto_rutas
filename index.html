@@ -1,3 +1,5 @@
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -12,6 +14,11 @@
   <script type="module" src="js/main.js" defer></script>
   <!-- Ajustes exclusivos de la vista de mapa (antes vivían en mapa.html). -->
   <style>
+    /* Que ninguna clase con "display" anule el atributo hidden. */
+    [hidden] {
+      display: none !important;
+    }
+ 
     /* Vista de mapa: cabecera fija sobre el mapa y pie de página oculto. */
     body[data-vista="vista-mapa"] footer {
       display: none;
@@ -81,7 +88,7 @@
   <main id="app">
 
     <!-- ==================== VISTA: Inicio ==================== -->
-    <section id="vista-inicio" aria-label="Página principal">
+    <section hidden id="vista-inicio" aria-label="Página principal">
       <article class="o-flex_centro">
         <h1>¿A donde te aventuraras hoy?</h1>
         <h1>Crear nueva ruta ya</h1>
@@ -143,7 +150,7 @@
     </section>
 
     <!-- ==================== VISTA: Inicio de sesión ==================== -->
-    <section id="vista-inicio-sesion" class="cuenta" aria-label="Cuenta">
+    <section hidden id="vista-inicio-sesion" class="cuenta" aria-label="Cuenta">
       <h1 class="cuenta__titulo">Cuenta</h1>
 
       <section id="inicio-sesion" aria-label="Inicio de sesión">
@@ -189,7 +196,7 @@
     </section>
 
     <!-- ==================== VISTA: Crear cuenta ==================== -->
-    <section id="vista-crear-cuenta" class="cuenta" aria-label="Cuenta">
+    <section hidden id="vista-crear-cuenta" class="cuenta" aria-label="Cuenta">
       <h1 class="cuenta__titulo">Cuenta</h1>
 
       <section id="crear-cuenta" aria-labelledby="registro-titulo">
@@ -275,7 +282,7 @@
     </section>
 
     <!-- ==================== VISTA: Ruta de la semana (solicitud) ==================== -->
-    <section id="vista-contacto" class="cuenta" aria-label="Solicitud de ruta">
+    <section hidden id="vista-contacto" class="cuenta" aria-label="Solicitud de ruta">
       <h1 class="cuenta__titulo">Ruta de la semana cercana</h1>
 
       <p class="cuenta__descripcion">
@@ -349,7 +356,7 @@
     </section>
 
     <!-- ==================== VISTA: Rutas recientes ==================== -->
-    <section id="vista-rutas-recientes" class="rutas-recientes" aria-labelledby="rutas-recientes-titulo">
+    <section hidden id="vista-rutas-recientes" class="rutas-recientes" aria-labelledby="rutas-recientes-titulo">
       <h1 id="rutas-recientes-titulo">Rutas recientes</h1>
       <hr class="linea-titulo">
 
@@ -484,7 +491,7 @@
     </section>
 
     <!-- ==================== VISTA: Detalle de ruta (6 rutas) ==================== -->
-    <section id="vista-ruta-detalle-1" class="detalle-ruta" aria-label="Detalle de ruta">
+    <section hidden id="vista-ruta-detalle-1" class="detalle-ruta" aria-label="Detalle de ruta">
       <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
 
       <article class="detalle">
@@ -526,7 +533,7 @@
       </article>
     </section>
 
-    <section id="vista-ruta-detalle-2" class="detalle-ruta" aria-label="Detalle de ruta">
+    <section hidden id="vista-ruta-detalle-2" class="detalle-ruta" aria-label="Detalle de ruta">
       <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
 
       <article class="detalle">
@@ -567,7 +574,7 @@
       </article>
     </section>
 
-    <section id="vista-ruta-detalle-3" class="detalle-ruta" aria-label="Detalle de ruta">
+    <section hidden id="vista-ruta-detalle-3" class="detalle-ruta" aria-label="Detalle de ruta">
       <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
 
       <article class="detalle">
@@ -609,7 +616,7 @@
       </article>
     </section>
 
-    <section id="vista-ruta-detalle-4" class="detalle-ruta" aria-label="Detalle de ruta">
+    <section hidden id="vista-ruta-detalle-4" class="detalle-ruta" aria-label="Detalle de ruta">
       <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
 
       <article class="detalle">
@@ -650,7 +657,7 @@
       </article>
     </section>
 
-    <section id="vista-ruta-detalle-5" class="detalle-ruta" aria-label="Detalle de ruta">
+    <section hidden id="vista-ruta-detalle-5" class="detalle-ruta" aria-label="Detalle de ruta">
       <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
 
       <article class="detalle">
@@ -690,7 +697,7 @@
       </article>
     </section>
 
-    <section id="vista-ruta-detalle-6" class="detalle-ruta" aria-label="Detalle de ruta">
+    <section hidden id="vista-ruta-detalle-6" class="detalle-ruta" aria-label="Detalle de ruta">
       <a class="button detalle-ruta__volver" href="/rutas-recientes">← Volver a las rutas</a>
 
       <article class="detalle">
@@ -731,7 +738,7 @@
     </section>
 
     <!-- ==================== VISTA: Rutas recomendadas (buscador + API) ==================== -->
-    <section id="vista-rutas-recomendadas" aria-label="Rutas recomendadas">
+    <section hidden id="vista-rutas-recomendadas" aria-label="Rutas recomendadas">
       <h1>Rutas recomendadas</h1>
       <div id="boton_filtro"></div>
       <div role="search" id="controles-rutas">
@@ -759,13 +766,14 @@
     </section>
 
     <!-- ==================== VISTA: Mapa ==================== -->
-    <section id="vista-mapa" aria-label="Mapa de rutas">
+    <section hidden id="vista-mapa" aria-label="Mapa de rutas">
       <section id="mapa" aria-label="Mapa de rutas"></section>
 
       <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
       <script>
         window.iniciarMapaRutas = function iniciarMapaRutas() {
           if (window.mapaRutas) {
+            window.mapaRutas.invalidateSize();
             return;
           }
           const mapa = L.map('mapa', {
@@ -786,7 +794,7 @@
     </section>
 
     <!-- ==================== VISTA: Componentes ==================== -->
-    <section id="vista-componentes" aria-label="Catálogo de componentes">
+    <section hidden id="vista-componentes" aria-label="Catálogo de componentes">
       <h1>Componentes</h1>
       <p>Catálogo de pruebas. Usa el mismo <code>main.css</code> que la aplicación.</p>
 
