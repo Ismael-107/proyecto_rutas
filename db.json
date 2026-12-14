@@ -29,114 +29,405 @@
     {
       "id": 1,
       "nombre": "Grazalema",
+      "imagen": "img/ruta1.png",
       "distancia": 12,
       "tiempo": 2,
       "dificultad": 2,
-      "tipoId": 1
+      "tipoId": 1,
+      "descripcion": "Ruta por la Sierra de Grazalema, ideal para descubrir pueblos blancos y paisajes de montaña.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "6 km",
+          "texto": "Desde el aparcamiento hasta el primer mirador de la sierra."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "6 km",
+          "texto": "Desde el mirador hasta el pueblo de Grazalema y regreso."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "movilidad_reducida"
+      ]
     },
     {
       "id": 2,
       "nombre": "Sierra Nevada",
+      "imagen": "img/ruta2.png",
       "distancia": 23,
       "tiempo": 4,
       "dificultad": 3,
-      "tipoId": 1
+      "tipoId": 1,
+      "descripcion": "Ascenso por Sierra Nevada con terreno escarpado y desnivel importante.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "11,5 km",
+          "texto": "Desde el punto de inicio hasta el refugio de montaña."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "11,5 km",
+          "texto": "Desde el refugio hasta la cumbre y regreso al inicio."
+        }
+      ],
+      "iconos": [
+        "ciclistas"
+      ]
     },
     {
       "id": 3,
       "nombre": "Alza de girasoles",
+      "imagen": "img/ruta3.png",
       "distancia": 6,
       "tiempo": 1,
       "dificultad": 1,
-      "tipoId": 2
+      "tipoId": 2,
+      "descripcion": "Paseo tranquilo entre campos de girasoles, apto para toda la familia.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "3 km",
+          "texto": "Desde la entrada hasta el centro del campo de girasoles."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "3 km",
+          "texto": "Desde el centro del campo hasta el punto de regreso."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "infantes"
+      ]
     },
     {
       "id": 4,
       "nombre": "Los manzanos tranquilos",
+      "imagen": "img/ruta4.png",
       "distancia": 15,
       "tiempo": 2.5,
       "dificultad": 1,
-      "tipoId": 2
+      "tipoId": 2,
+      "descripcion": "Camino entre manzanares en flor, recorrido plano y agradable.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "7,5 km",
+          "texto": "Desde el aparcamiento hasta la zona de descanso entre manzanos."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "7,5 km",
+          "texto": "Desde la zona de descanso hasta el punto de inicio."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "infantes"
+      ]
     },
     {
       "id": 5,
       "nombre": "Museos medievales",
+      "imagen": "img/ruta5.png",
       "distancia": 8,
       "tiempo": 4,
       "dificultad": 1,
-      "tipoId": 3
+      "tipoId": 3,
+      "descripcion": "Recorrido urbano por los museos y edificios medievales del casco histórico.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "4 km",
+          "texto": "Desde la plaza mayor hasta el primer museo medieval."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "4 km",
+          "texto": "Desde el museo hasta el final del recorrido histórico."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "movilidad_reducida"
+      ]
     },
     {
       "id": 6,
       "nombre": "Estatuas del recordar",
+      "imagen": "img/ruta6.png",
       "distancia": 8,
       "tiempo": 2,
       "dificultad": 1,
-      "tipoId": 3
+      "tipoId": 3,
+      "descripcion": "Paseo por las estatuas y monumentos conmemorativos de la ciudad.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "4 km",
+          "texto": "Desde la estación hasta la primera estatua conmemorativa."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "4 km",
+          "texto": "Desde la primera estatua hasta el último monumento."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "infantes"
+      ]
     },
     {
       "id": 7,
       "nombre": "Campo del caballo negro",
+      "imagen": "img/ruta1.png",
       "distancia": 10,
       "tiempo": 2,
       "dificultad": 1,
-      "tipoId": 4
+      "tipoId": 4,
+      "descripcion": "Recorrido por campo abierto junto a la zona de pastos del caballo negro.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "5 km",
+          "texto": "Desde el aparcamiento hasta el árbol solitario del campo."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "5 km",
+          "texto": "Desde el árbol solitario hasta el punto de inicio."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "infantes"
+      ]
     },
     {
       "id": 8,
       "nombre": "Granjas verdes",
+      "imagen": "img/ruta2.png",
       "distancia": 15,
       "tiempo": 3,
       "dificultad": 2,
-      "tipoId": 4
+      "tipoId": 4,
+      "descripcion": "Sendero entre granjas y prados verdes, ideal para observar animales de granja.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "7,5 km",
+          "texto": "Desde la entrada hasta la primera granja."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "7,5 km",
+          "texto": "Desde la primera granja hasta la salida del recorrido."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "infantes"
+      ]
     },
     {
       "id": 9,
       "nombre": "El camino de las gaviotas",
+      "imagen": "img/ruta3.png",
       "distancia": 14,
       "tiempo": 3,
       "dificultad": 1,
-      "tipoId": 5
+      "tipoId": 5,
+      "descripcion": "Camino costero junto al mar donde podréis observar gaviotas y acantilados.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "7 km",
+          "texto": "Desde el aparcamiento hasta el primer acantilado."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "7 km",
+          "texto": "Desde el acantilado hasta el faro y regreso al inicio."
+        }
+      ],
+      "iconos": [
+        "ciclistas"
+      ]
     },
     {
       "id": 10,
-      "nombre": "El desafio del surf",
+      "nombre": "El desafío del surf",
+      "imagen": "img/ruta4.png",
       "distancia": 10,
       "tiempo": 2,
       "dificultad": 3,
-      "tipoId": 5
+      "tipoId": 5,
+      "descripcion": "Ruta exigente por la playa con tramos de arena y condiciones duras para surfistas.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "5 km",
+          "texto": "Desde la entrada hasta la zona de olas fuertes."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "5 km",
+          "texto": "Desde la zona de olas hasta el punto de encuentro."
+        }
+      ],
+      "iconos": [
+        "ciclistas"
+      ]
     },
     {
       "id": 11,
       "nombre": "Arena monto naranja",
+      "imagen": "img/ruta5.png",
       "distancia": 15,
       "tiempo": 2,
       "dificultad": 1,
-      "tipoId": 5
+      "tipoId": 5,
+      "descripcion": "Paseo por la playa de arena naranja al atardecer, recorrido suave y relajante.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "7,5 km",
+          "texto": "Desde la entrada hasta la zona de arena naranja."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "7,5 km",
+          "texto": "Desde la arena naranja hasta el punto de inicio."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "infantes"
+      ]
     },
     {
       "id": 12,
       "nombre": "Arena mojada",
+      "imagen": "img/ruta6.png",
       "distancia": 22,
       "tiempo": 4,
       "dificultad": 1,
-      "tipoId": 5
+      "tipoId": 5,
+      "descripcion": "Largo recorrido por la orilla de arena mojada junto al mar.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "11 km",
+          "texto": "Desde el aparcamiento hasta el punto medio de la playa."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "11 km",
+          "texto": "Desde el punto medio hasta el final de la orilla y regreso."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "infantes"
+      ]
     },
     {
       "id": 13,
       "nombre": "Montes blanquecinos",
+      "imagen": "img/ruta1.png",
       "distancia": 42,
       "tiempo": 6,
       "dificultad": 3,
-      "tipoId": 1
+      "tipoId": 1,
+      "descripcion": "Ruta de montaña larga por los montes blanquecinos, solo para excursionistas experimentados.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "21 km",
+          "texto": "Desde el punto de inicio hasta el primer alto en el camino."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "21 km",
+          "texto": "Desde el alto hasta la cima y regreso al punto de inicio."
+        }
+      ],
+      "iconos": [
+        "ciclistas"
+      ]
     },
     {
       "id": 14,
       "nombre": "Bombos de gongos",
+      "imagen": "img/ruta2.png",
       "distancia": 22,
       "tiempo": 3,
       "dificultad": 2,
-      "tipoId": 3
+      "tipoId": 3,
+      "descripcion": "Recorrido urbano por la zona de los bombos y gongos del centro cultural.",
+      "tramos": [
+        {
+          "titulo": "1.ª parte",
+          "distancia": "11 km",
+          "texto": "Desde la plaza central hasta el primer bombo."
+        },
+        {
+          "titulo": "2.ª parte",
+          "distancia": "11 km",
+          "texto": "Desde el primer bombo hasta el último gongo y regreso."
+        }
+      ],
+      "iconos": [
+        "ciclistas",
+        "movilidad_reducida"
+      ]
+    },
+    {
+      "imagen": "img/ruta1.png",
+      "dificultad": 3,
+      "nombre": "La rampiña",
+      "descripcion": "Una rampa donde puedes realizar agrobacias",
+      "tramos": [
+        {
+          "titulo": "Bajada",
+          "distancia": "3",
+          "texto": "Es la bajada"
+        },
+        {
+          "titulo": "La subida",
+          "distancia": "0.1",
+          "texto": "Es la subida"
+        }
+      ],
+      "iconos": [
+        "ciclistas"
+      ],
+      "distancia": 3.1,
+      "tiempo": 0.1,
+      "id": 15
+    },
+    {
+      "imagen": "img/ruta2.png",
+      "dificultad": 1,
+      "nombre": "aaaaaaa",
+      "descripcion": "aaaaaaaaaaaaaaaa",
+      "tramos": [
+        {
+          "titulo": "a",
+          "distancia": "2",
+          "texto": "a"
+        }
+      ],
+      "iconos": [
+        "infantes"
+      ],
+      "distancia": 2,
+      "tiempo": 2,
+      "id": 16
     }
   ],
   "usuarios": [
@@ -164,7 +455,12 @@
   ],
   "mensajes": [
     {
-      "nombre": "Prueba",
+      "nombre": "asdasdasd",
+      "email": "asdas@asdsa.sd",
+      "telefono": "",
+      "motivo": "Recibir la ruta semanal",
+      "mensaje": "asdasdasasdsadsadasasd",
+      "llamada": false,
       "id": 1
     }
   ]

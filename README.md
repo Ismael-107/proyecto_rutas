@@ -98,9 +98,41 @@ A partir de este hito el proyecto ya no es un conjunto de páginas sueltas: es u
 | `/contacto` | Solicitud de ruta de la semana y mensajes enviados | No (borrar mensajes sí requiere sesión) |
 | `/rutas-recientes` | Listado de rutas recientes con tarjetas | No |
 | `/rutas-recomendadas` | Listado de rutas de la API con buscador, tipo y ordenación | No |
-| `/ruta/:id` | Detalle de ruta (imagen, nivel, tramos, iconos, datos) | No |
+| `/crear-ruta` | Formulario para crear una ruta detallada y guardarla en la API | No |
+| `/ruta/:id` | Detalle de ruta dinámica (imagen, nivel, tramos, iconos, km, horas) | No |
 | `/mapa` | Mapa de rutas (Leaflet) | No |
 | `/componentes` | Catálogo de componentes y estilos | No |
+
+### Piezas terminadas · Hito 4 Parte 3
+
+**Rutas detalladas desde la base de datos (`db.json`)**
+
+- **`db.json`**: la colección `rutas` se enriqueció con los campos de ruta detallada: `imagen`, `descripcion` (descripción corta), `tramos` (array de partes con `titulo`, `distancia` y `texto`), `iconos` (`ciclistas`, `infantes`, `movilidad_reducida`), además de `dificultad` (1 = fácil, 2 = intermedio, 3 = compleja), `distancia` (km) y `tiempo` (horas). Las 14 rutas existentes ya incluyen toda esta información.
+
+- **Vista de detalle dinámica** (`/ruta/:id`): las 6 secciones estáticas (`vista-ruta-detalle-1`…`-6`) se sustituyeron por una sola sección `vista-ruta-detalle` que se rellena llamando a `GET /rutas/:id` en la API. Muestra: imagen, título, carita de dificultad, descripción corta, tramos/partes de la ruta, símbolos de accesibilidad, kilómetros y tiempo en horas.
+
+- **Formulario de creación de ruta** (`/crear-ruta`): nuevo formulario que permite crear una ruta detallada con: selector de imagen, dificultad con una de las 3 caritas (fácil/intermedio/compleja), título, descripción corta, partes/tramos dinámicos (añadir/eliminar parte), símbolos de accesibilidad (ciclista, infante, movilidad reducida), kilómetros y tiempo en horas. Al guardar, hace `POST /rutas` y la ruta queda en `db.json`.
+
+- **Rutas recientes actualizadas**: al crear una ruta nueva, esta se añade automáticamente como primera tarjeta en Rutas recientes. El listado se carga desde la API de forma acumulativa: se muestran 6 tarjetas por línea, y al pulsar "Ver más" se añaden las siguientes 6 sin borrar las anteriores.
+
+- **Rutas recomendadas con tarjetas de 4 columnas**: las tarjetas de `/rutas-recomendadas` se renderizan con toda la información (imagen, título con enlace "Ver detalle", carita de dificultad, descripción, iconos de accesibilidad, km y horas), dispuestas en grid de 4 columnas con efecto hover (se desplaza hacia arriba y resalta al pasar el ratón). Responsive: 3, 2 o 1 columna según el ancho de pantalla.
+
+**Nuevos módulos JavaScript**
+
+- `js/detalle-ruta.js`: renderiza la vista de detalle de una ruta obteniendo sus datos de la API.
+- `js/crear-ruta.js`: formulario para crear una ruta detallada y guardarla en `db.json`; dispara el evento `rutas:creada` tras guardar.
+- `js/rutas-recientes.js`: carga las rutas desde la API y las renderiza en Rutas recientes con paginación acumulativa de 6 en 6; escucha `rutas:creada` para insertar rutas nuevas al principio.
+
+**Módulos modificados**
+
+- `js/ui.js`: `pintarRutas` ahora pinta tarjetas completas de ruta (imagen, nivel, descripción, iconos, datos) con enlace `/ruta/:id` siempre visible.
+- `js/router.js`: añade las rutas `/crear-ruta` y `/ruta/:id` (vista dinámica); emite el evento `rutas:vistacambiada`.
+- `js/main.js`: registra e inicia los nuevos módulos (`crear-ruta`, `detalle-ruta`, `rutas-recientes`).
+- `js/validacion.js`: añade `validarDescripcion(valor, { min, max })` que retorna `{ valido, longitud, error }`.
+- `js/contacto.js`: el contador de caracteres del mensaje usa `validarDescripcion` y los mensajes de error se muestran en español mediante `setCustomValidity`.
+- `js/crear-ruta.js`: el contador de la descripción corta usa `validarDescripcion` y `setCustomValidity` para mensajes en español.
+- `index.html`: añade botón "Crear ruta" en la cabecera, sección `vista-crear-ruta` y sección `vista-ruta-detalle` dinámica.
+- `css/main.css`: estilos del formulario crear ruta (dificultad con caritas, tramos, accesibilidad, avisos) y estilos del grid de 4 columnas para Rutas recomendadas con efecto hover.
 
 ### Puesta en marcha (Hito 4)
 

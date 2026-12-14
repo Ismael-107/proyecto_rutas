@@ -18,6 +18,9 @@ import { iniciarRegistro } from "./registro.js";
 import { iniciarContacto } from "./contacto.js";
 import { iniciarLogin } from "./login.js";
 import { obtenerSesion, cerrarSesion, alCambiarSesion } from "./sesion.js";
+import { iniciarCrearRuta } from "./crear-ruta.js";
+import { iniciarDetalleRuta } from "./detalle-ruta.js";
+import { iniciarRutasRecientes } from "./rutas-recientes.js";
 import Router from "./router.js";
 const router = new Router();
 
@@ -166,6 +169,9 @@ iniciarCabecera();
 iniciarLogin();
 iniciarRegistro();
 iniciarContacto();
+iniciarCrearRuta();
+iniciarDetalleRuta();
+iniciarRutasRecientes();
 iniciarRutas();
 
 // Luego se pone en marcha el router, que renderiza la vista inicial.

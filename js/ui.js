@@ -88,27 +88,49 @@ export function mostrarEstado(zona, texto = "", esError = false) {
 export function pintarRutas(contenedor, listaRutas, tipos, mensajeVacio = "No hay rutas que mostrar.") {
   if (!contenedor) return;
   contenedor.innerHTML = "";
- 
+
   if (listaRutas.length === 0) {
     contenedor.append(crearElemento("p", mensajeVacio));
     return;
   }
- 
+
+  const NIVEL_IMG = {
+    "1": { src: "img/facil.png", alt: "Nivel fácil" },
+    "2": { src: "img/intermedio.png", alt: "Nivel intermedio" },
+    "3": { src: "img/complejo.png", alt: "Nivel complejo" }
+  };
+
+  const ICONO_IMG = {
+    ciclistas: { src: "img/ciclistas.png", alt: "Apta para bicicleta" },
+    infantes: { src: "img/infantes.png", alt: "Apta para niños" },
+    movilidad_reducida: { src: "img/movilidad_reducida.png", alt: "Apta para movilidad reducida" }
+  };
+
   listaRutas.forEach((ruta) => {
-    const categoria = obtenerTipo(tipos, ruta.tipoId);
+    const nivel = NIVEL_IMG[String(ruta.dificultad)] || NIVEL_IMG["1"];
+
+    const iconosHtml = (ruta.iconos || [])
+      .map((clave) => {
+        const info = ICONO_IMG[clave];
+        return info ? `<li><img class="ruta__icono" src="${info.src}" alt="${info.alt}" width="48" height="48"></li>` : "";
+      })
+      .join("");
+
     const tarjeta = document.createElement("article");
-    tarjeta.classList.add("tarjeta");
+    tarjeta.classList.add("ruta");
     tarjeta.innerHTML = `
-      <h2>${ruta.nombre}</h2>
-      <p><strong>Tipo:</strong> ${categoria.nombre}</p>
-      <p><strong>Distancia:</strong> ${ruta.distancia} km</p>
-      <p><strong>Duración:</strong> ${ruta.tiempo} horas</p>
-      <p><strong>Dificultad:</strong> ${ruta.dificultad}/3</p>
+      <img class="ruta__img" src="${ruta.imagen || "img/ruta1.png"}" alt="${ruta.nombre}" width="400" height="400">
+      <section class="ruta__cuerpo">
+        <h3 class="ruta__titulo"><a class="ruta__enlace" href="/ruta/${ruta.id}">${ruta.nombre}</a></h3>
+        <img class="ruta__nivel" src="${nivel.src}" alt="${nivel.alt}" width="64" height="64">
+        <p class="ruta__descripcion">${ruta.descripcion || ""}</p>
+        <ul class="ruta__iconos">${iconosHtml}</ul>
+        <p class="ruta__datos">
+          <span class="ruta__distancia">${ruta.distancia != null ? ruta.distancia + " km" : ""}</span>
+          <span class="ruta__tiempo">${ruta.tiempo != null ? ruta.tiempo + " h" : ""}</span>
+        </p>
+      </section>
     `;
-    const enlace = crearElemento("a", "Ver detalle");
-      enlace.href = `/ruta/${ruta.id}`;
-      enlace.className = "button";
-      if (document.getElementById(`vista-ruta-detalle-${ruta.id}`)) tarjeta.append(enlace);
     contenedor.appendChild(tarjeta);
   });
 }
@@ -180,11 +202,16 @@ export function pintarCabeceraSesion(sesion) {
   const nombre = document.querySelector("#sesion-nombre");
   const salir = document.querySelector("#cerrar-sesion");
   const enlace = document.querySelector("#enlace-acceso");
+  const icono = document.querySelector("#cuenta-icono");
 
   if (nombre) {
     nombre.textContent = sesion ? `Hola, ${sesion.usuario}` : "";
     nombre.hidden = !sesion;
   }
   if (salir) salir.hidden = !sesion;
-  if (enlace) enlace.hidden = Boolean(sesion);
+  if (enlace) enlace.hidden = false;
+  if (icono) {
+    icono.src = sesion ? "img/cuenta_activa.png" : "img/cuenta_inactiva.png";
+    icono.alt = sesion ? "Mi cuenta (sesión iniciada)" : "Mi cuenta";
+  }
 }

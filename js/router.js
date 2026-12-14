@@ -8,7 +8,8 @@ const RUTAS = [
   { path: "/rutas-recientes", vista: "vista-rutas-recientes", title: "Rutas recientes · Rutas" },
   { path: "/rutas-recomendadas", vista: "vista-rutas-recomendadas", title: "Rutas recomendadas · Rutas" },
   { path: "/mapa", vista: "vista-mapa", title: "Mapa de rutas · Rutas" },
-  { path: "/ruta/:id", vista: "vista-ruta-detalle-:id", title: "Detalle de ruta · Rutas" }
+  { path: "/ruta/:id", vista: "vista-ruta-detalle", title: "Detalle de ruta · Rutas" },
+  { path: "/crear-ruta", vista: "vista-crear-ruta", title: "Crear ruta · Rutas" }
 ];
 
 const VISTA_LOGIN = "/inicio-sesion";
@@ -57,13 +58,15 @@ export default class Router {
     history[metodo](null, "", destino);
     this.render(ruta);
   }
-  render({ idVista, title}){
+  render({ idVista, title}){ 
     document.title = title;
     document.body.dataset.vista = idVista;
     this.secciones.forEach((seccion)=> (seccion.hidden = seccion.id !== idVista));
 
-    if(idVista === "vista-mapa") window.iniciarMapaRutas?.();
+    if(idVista === "vista-mapa") window.iniciarMapaRutas?.(); 
     window.scroll(0,0);
+
+    window.dispatchEvent(new CustomEvent("rutas:vistacambiada", { detail: { idVista, title } }));
   }
   iniciar(){
     document.addEventListener("click", (evento)=>{

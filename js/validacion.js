@@ -85,6 +85,25 @@ export function validarTelefono(valor, llamadaMarcada = false) {
   return regexTelefono.test(numero) ? null : 'Introduce un teléfono español válido.';
 }
 
+// Valida un campo de descripción larga/corta.
+// Retorna { valido, longitud, error } para poder usar la longitud en el contador.
+export function validarDescripcion(valor, { min = 10, max = 300 } = {}) {
+  const texto = String(valor ?? '').trim();
+  const longitud = texto.length;
+
+  if (!texto) {
+    return { valido: false, longitud: 0, error: 'La descripción es obligatoria.' };
+  }
+  if (longitud < min) {
+    return { valido: false, longitud, error: `La descripción debe tener al menos ${min} caracteres.` };
+  }
+  if (longitud > max) {
+    return { valido: false, longitud, error: `La descripción no puede superar los ${max} caracteres.` };
+  }
+
+  return { valido: true, longitud, error: null };
+}
+
 // Utilidad genérica: valida al salir del campo y, después, mientras se escribe.
 export function configurarEventosValidacion(campos, validarCampo) {
   const camposTocados = new Set();

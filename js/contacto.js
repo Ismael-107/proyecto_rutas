@@ -1,6 +1,6 @@
 // contacto.js
 // Formulario "solicitud de ruta" (antes estaba al final de validacion.js).
-import { validarTelefono,validarEmail, validarUsuario } from "./validacion.js";
+import { validarTelefono,validarEmail, validarUsuario, validarDescripcion } from "./validacion.js";
 import { obtenerTodos, crear, borrar } from "./almacen.js";
 import { leer, guardar, eliminar } from "./preferencias.js";
 import {
@@ -48,6 +48,10 @@ export function iniciarContacto() {
      if (campo === email) {
       email.setCustomValidity(validarEmail(email.value) || "");
     }
+    if (campo === mensaje) {
+      const { valido, error } = validarDescripcion(mensaje.value, { min: 10, max: 500 });
+      mensaje.setCustomValidity(error || "");
+    }
     const valido = campo.checkValidity();
     mostrarError(campo, valido ? "" : campo.validationMessage);
     return valido;
@@ -69,7 +73,13 @@ export function iniciarContacto() {
   });
 
   mensaje.addEventListener("input", () => {
-    contador.textContent = `${mensaje.value.length} / 500 caracteres`;
+    const { longitud, error } = validarDescripcion(mensaje.value, { min: 10, max: 500 });
+    contador.textContent = `${longitud} / 500 caracteres`;
+    if (error) {
+      contador.style.color = "var(--color-error, #b3261e)";
+    } else {
+      contador.style.color = "";
+    }
   });
 
   /* ---------- Mensajes guardados (API) ---------- */
@@ -195,6 +205,7 @@ export function iniciarContacto() {
     });
     telefono.setCustomValidity("");
     contador.textContent = "0 / 500 caracteres";
+    contador.style.color = "";
 
     mostrarEstado(estadoEnvio, "Solicitud enviada correctamente.");
     botonEnviar.disabled = false;
