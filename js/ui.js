@@ -105,6 +105,10 @@ export function pintarRutas(contenedor, listaRutas, tipos, mensajeVacio = "No ha
       <p><strong>Duración:</strong> ${ruta.tiempo} horas</p>
       <p><strong>Dificultad:</strong> ${ruta.dificultad}/3</p>
     `;
+    const enlace = crearElemento("a", "Ver detalle");
+      enlace.href = `/ruta/${ruta.id}`;
+      enlace.className = "button";
+      if (document.getElementById(`vista-ruta-detalle-${ruta.id}`)) tarjeta.append(enlace);
     contenedor.appendChild(tarjeta);
   });
 }

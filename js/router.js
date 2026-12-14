@@ -8,7 +8,6 @@ const RUTAS = [
   { path: "/rutas-recientes", vista: "vista-rutas-recientes", title: "Rutas recientes · Rutas" },
   { path: "/rutas-recomendadas", vista: "vista-rutas-recomendadas", title: "Rutas recomendadas · Rutas" },
   { path: "/mapa", vista: "vista-mapa", title: "Mapa de rutas · Rutas" },
-  { path: "/componentes", vista: "vista-componentes", title: "Componentes · Rutas" },
   { path: "/ruta/:id", vista: "vista-ruta-detalle-:id", title: "Detalle de ruta · Rutas" }
 ];
 
