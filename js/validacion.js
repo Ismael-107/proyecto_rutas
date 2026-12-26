@@ -17,7 +17,7 @@ export function validarUsuario(valor, { min = 3, max = 20 } = {}) {
 
 export function validarEmail(valor) {
   const email = valor.trim();
-  const regex = /^[^\s@]+@(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
+  const regex = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
   if (!email) return 'El correo electrónico es obligatorio.';
   if (!regex.test(email)) return 'Introduce un correo electrónico válido.';
   return null;
@@ -75,7 +75,7 @@ export function validarCondiciones(aceptadas) {
 // Teléfono español. Es opcional salvo que la persona prefiera que la llamen.
 export function validarTelefono(valor, llamadaMarcada = false) {
   const numero = valor.replace(/[\s-]/g, '');
-  const regexTelefono = /^(?:\+34)?[6789]\d{8}$/;
+  const regexTelefono = /^(?:(?:\+|00)34[\s.-]?)?[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}$/;
 
   if (numero === '') {
     return llamadaMarcada
