@@ -218,4 +218,56 @@ mensaje.addEventListener("input", () => {
 | `js/rutas-recientes.js` | Nuevo | Carga rutas recientes desde API con paginación acumulativa 6+6; escucha `rutas:creada` |
 | `css/main.css` | Modificado | Estilos formulario crear ruta; grid 4 columnas + hover para Rutas recomendadas |
 
-## Hito 5
+## Hito 5 · Comunicación con la API (Hito 3)
+
+### ¿Por qué comunicación asíncrona?
+
+Los datos viven en un servidor separado (`json-server` en `http://localhost:3000`) y la red es lenta e impredecible. Si las peticiones fueran síncronas, el navegador se congelaría mientras espera la respuesta y la página parecería "muerta". Hacerlo asíncrono permite que la interfaz siga respondiendo (clics, scroll, animaciones) mientras los datos viajan de fondo, y mostrar estados de "Cargando…", error o lista vacía en lugar de bloquear la UI.
+
+### Mecanismo usado: fetch + promesas + async/await
+
+Toda la comunicación se centraliza en `js/almacen.js` con la función interna `pedir(ruta, opciones, accion)` y las funciones exportadas `obtenerTodos`, `obtenerPorId`, `crear`, `actualizar`, `borrar` y `obtenerTexto`.
+
+- **`fetch(url, opciones)`** devuelve una promesa que se resuelve cuando la respuesta HTTP llega.
+- **`async/await`** se usa para escribir el flujo de arriba abajo, como si fuera código síncrono, sin anidar `.then()`.
+- **`try/catch`** atrae tanto fallos de red (`fetch` rechaza si no hay servidor) como errores de aplicación (respuestas 404/500 que `fetch` no rechaza por sí solas, por eso se comprueba `respuesta.ok`).
+- `finally` se usa en formularios para volver a habilitar el botón de envío pase lo que pase.
+- `Promise.all` se usa en `main.js` para cargar tipos y rutas a la vez sin esperar una a otra.
+
+### Objetos, propiedades y métodos que manejamos
+
+| Objeto/Módulo | Propiedades o métodos clave | Qué hace |
+|---------------|----------------------------|----------|
+| `fetch` | `fetch(url, {method, headers, body})` | Realiza la petición HTTP |
+| `Response` | `.ok`, `.status`, `.json()`, `.text()` | Respuesta del servidor; `.json()` convierte el cuerpo a objeto JS |
+| `URLSearchParams` | `.set()`, `.toString()` | Monta los parámetros de consulta (`q`, `tipoId`, `_sort`, `_order`) |
+| `almacen.js` | `obtenerTodos`, `obtenerPorId`, `crear`, `actualizar`, `borrar`, `obtenerTexto` | Capa de acceso a datos de la app |
+| `sessionStorage` | `getItem`, `setItem`, `removeItem` | Guarda la sesión simulada (id, usuario, email) |
+| `CustomEvent` | `new CustomEvent("rutas:creada", {detail})` | Avisa a otros módulos cuando se crea una ruta |
+
+### Formato de los datos
+
+Todo viaja en **JSON**:
+- **Peticiones de escritura** (`POST`/`PATCH`): cuerpo serializado con `JSON.stringify(dato)` y cabecera `Content-Type: application/json`.
+- **Respuestas**: estado `200 OK` o `201 Created`, `Content-Type: application/json`, cuerpo de objetos/arrays leídos con `respuesta.json()`.
+- Ejemplo de petición real de la app:
+  `GET http://localhost:3000/rutas?q=arena&tipoId=5&_sort=distancia&_order=desc`
+  devuelve un array JSON de rutas.
+
+### Ventajas
+
+- Los datos están separados del código y son la única fuente de verdad (`db.json`).
+- Son compartidos y persistentes: lo que guarda un usuario lo ve cualquier navegador que hable con el servidor.
+- El servidor hace el filtrado y ordenado (`?q=…&_sort=…`) sin que el navegador descargue todo.
+- Es la misma forma de trabajar que con un backend real.
+- `async/await` hace el código legible y fácil de depurar con un solo `try/catch`.
+
+### Inconvenientes
+
+- Hay latencia: hay que esperar a que lleguen los datos y gestionar estados de carga.
+- Puede fallar: si la API está apagada o cae la red, la app tiene que reaccionar (mensajes de error, no dejar la pantalla en blanco).
+- El código es más complejo que con datos estáticos (`async/await`, `try/catch`, estados visibles).
+- Pueden llegar respuestas fuera de orden si se disparan varias peticiones rápidas (se mitigó con `peticionActual` en `main.js` y el debounce de 300 ms en el buscador).
+- Sin servidor la app no funciona; antes (con datos en el propio JS) funcionaba sola.
+
+

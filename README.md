@@ -1,26 +1,44 @@
 # Proyecto entorno cliente
 
-# Backlog
-## Registrarse
-- [x] Que se pueden registrar las cuentas para guardar los datos (Hito 2)
-## Ver favoritos
-- [ ] Puedes ver tus rutas de favoritos para tenerlas guardadas (pendiente; se contempla en el mapa de pantallas)
-## Filtrar por ciertas necesidades
-- [x] Puedes filtrar las rutas por tipo de ruta (montañoso, playa, ciudad, campo, pradera) (Hito 3)
 
-# Mapa de pantallas
+## Backlog (estado final)
 
-## Pantalla inicial
-- Sera la pantalla donde estara el(mapa, rutas recientes, rutas favoritas, rutas populares, icono de cuenta)
+| Funcionalidad | Estado | Observación |
+|---------------|--------|-------------|
+| Registrarse y guardar cuentas |  Hecho (Hito 2) | Usuarios en `/usuarios`, validación de usuario, email, contraseña, fecha y términos. |
+| Ver favoritos | Pendiente | No implementado; queda para el mapa de pantallas. |
+| Filtrar rutas por tipo |  Hecho (Hito 3) | Filtro por montañoso, playa, ciudad, campo y pradera en `/rutas-recomendadas`. |
+| Detalle de ruta desde la API |  Hecho (Hito 4 Parte 3) | Vista dinámica `/ruta/:id` consumiendo `GET /rutas/:id`. |
+| Crear ruta detallada | Hecho (Hito 4 Parte 3) | Formulario `/crear-ruta` con `POST /rutas`, tramos, accesibilidad, dificultad y contador de caracteres. |
+| Rutas recientes acumulativas | Hecho (Hito 4 Parte 3) | Carga 6 a la vez, "Ver más" añade sin borrar, y las rutas nuevas se insertan al principio. |
+| Sesión simulada | Hecho | `sessionStorage`, cabecera con nombre, icono de cuenta activo/inactivo, cierre de sesión. |
+| SPA con enrutador propio | Hecho (Hito 4) | `history.pushState`, botón atrás/adelante, vistas protegidas con `sesionRequerida`. |
+| Mapa con Leaflet | Hecho | Vista `/mapa` con OpenStreetMap. |
 
-## Pantalla de la ruta detallada
-- Sera la pantalla donde se detallaran las rutas junto a (imagenes, titulo de la ruta, iconos con mas informacion, puntos de la ruta)
+> Para que la aplicación cargue y guarde datos, la API debe estar encendida mientras se usa la web.
 
-## Pantalla del mapa con los puntos de interes
-- Sera la pantalal para decidir donde estaran (cada punto de interes junto a su informacion, poner puntos propios, el orden de cada punto, agregar a favoritos la ruta, empezar la ruta)
+## Puesta en marcha
 
-## Pantalla de favoritos
-- Pantalla con las rutas favoritas que se guardaran en tu cuenta (pendiente de implementar)
+Necesitas [Node.js](https://nodejs.org/) instalado.
+
+1. Instala dependencias (solo la primera vez):
+   ```bash
+   npm install
+2. Arranca la API falsa en una terminal (puerto 3000):
+npm run api
+3. Arranca la web en otra terminal (puerto 8000):
+npm run web
+Luego abre http://localhost:8000 en el navegador. O bien usa la extensión Live Server de VS Code sobre index.html.
+4. (Opcional) Comprueba el estilo del código:
+npx eslint js/*.js
+Cómo se usa
+- Inicio: mapa central y rutas recientes destacadas.
+- Rutas recomendadas: buscador, filtro por tipo y ordenación (nombre, distancia, duración, dificultad). Clic en "Ver detalle" para ver la ficha completa.
+- Crear ruta: formulario con título, descripción, tramos (partes), símbolos de accesibilidad, dificultad con caritas, kilómetros y horas. Al guardar se crea en la API y se navega al detalle de la ruta nueva.
+- Rutas recientes: todas las rutas de la API, cargadas de 6 en 6 con botón "Ver más".
+- Cuenta / Ruta de la semana: iniciar sesión (usuario + correo), crear cuenta, editar/borrar usuarios (requiere sesión), y enviar mensajes de contacto que se guardan en /mensajes.
+- Mapa: vista con Leaflet centrada en Madrid.
+La sesión se guarda en sessionStorage y se pierde al cerrar la pestaña. No hay autenticación real con contraseña (es un simulacro para el proyecto).
 
 ## Hito 3
 # Rutas – SPA en JavaScript
