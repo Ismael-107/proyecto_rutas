@@ -8,7 +8,6 @@ import {
   pintarResumen,
   crearBotonesFiltro,
   marcarFiltroActivo,
-  activarDetallesRutas,
   crearZonaEstado,
   mostrarEstado,
   retrasar,
@@ -30,10 +29,6 @@ const resumenArticle = document.querySelector("#resumen-rutas");
 const buscador = document.querySelector("#buscador");
 const selectorOrden = document.querySelector("#orden");
 const botonLimpiar = document.querySelector("#limpiar-filtros");
-const articulos = document.querySelectorAll(
-  ".rutas_recientes .ruta1, .rutas_recientes .ruta2, .rutas_recomendadas .ruta1, .rutas_recomendadas .ruta2"
-);
-
 let tipos = [];
 let zona = null;
 
@@ -110,7 +105,7 @@ function conectarControles() {
 }
 
 async function iniciarRutas() {
-  const referencia = contenedor ?? botonesFiltro ?? articulos[0];
+  const referencia = contenedor ?? botonesFiltro;
   if (!referencia) return; // esta página no usa rutas
 
   zona = crearZonaEstado(referencia);
@@ -127,8 +122,6 @@ async function iniciarRutas() {
     mostrarEstado(zona, `No se pudieron cargar las rutas: ${error.message}`, true);
     return;
   }
-
-  if (articulos.length > 0) activarDetallesRutas(articulos, todasLasRutas, tipos);
 
   if (contenedor) {
     conectarControles();

@@ -31,7 +31,8 @@ export default class Router {
       const coincidencia = patron.exec(pathname);
       if(!coincidencia) continue;
 
-      const idVista= ruta.vista.replace(":id", coincidencia[1])
+      // Las rutas con parámetro (:id) usan siempre la misma sección dinámica.
+      const idVista = ruta.path.includes(":id") ? ruta.vista : ruta.vista.replace(":id", coincidencia[1]);
       return document.getElementById(idVista) ? {...ruta,idVista} : null;
     }
     return null;

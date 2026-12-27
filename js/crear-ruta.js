@@ -18,8 +18,10 @@ const contadorDescripcion = document.getElementById("contador-descripcion");
 let contadorTramo = 0;
 
 function limpiarAviso() {
-  if (aviso) aviso.textContent = "";
-  aviso?.hidden?.() ?? null;
+  if (aviso) {
+    aviso.textContent = "";
+    aviso.hidden = true;
+  }
 }
 
 function mostrarAviso(texto, esError = false) {

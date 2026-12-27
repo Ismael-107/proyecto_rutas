@@ -48,6 +48,9 @@ export function iniciarContacto() {
      if (campo === email) {
       email.setCustomValidity(validarEmail(email.value) || "");
     }
+    if (campo === motivo) {
+      motivo.setCustomValidity(motivo.value === "" ? 'Selecciona un motivo.' : "");
+    }
     if (campo === mensaje) {
       const { valido, error } = validarDescripcion(mensaje.value, { min: 10, max: 500 });
       mensaje.setCustomValidity(error || "");

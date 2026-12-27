@@ -409,46 +409,6 @@
       "distancia": 3.1,
       "tiempo": 0.1,
       "id": 15
-    },
-    {
-      "imagen": "img/ruta2.png",
-      "dificultad": 1,
-      "nombre": "aaaaaaa",
-      "descripcion": "aaaaaaaaaaaaaaaa",
-      "tramos": [
-        {
-          "titulo": "a",
-          "distancia": "2",
-          "texto": "a"
-        }
-      ],
-      "iconos": [
-        "infantes"
-      ],
-      "distancia": 2,
-      "tiempo": 2,
-      "id": 16
-    },
-    {
-      "imagen": "img/ruta5.png",
-      "dificultad": 3,
-      "nombre": "qwe",
-      "descripcion": "fhxdhlkjg:_;;:;;;,=?¿ADGtTE3425345",
-      "tramos": [
-        {
-          "titulo": "PASD",
-          "distancia": "0.1",
-          "texto": ""
-        }
-      ],
-      "iconos": [
-        "ciclistas",
-        "infantes",
-        "movilidad_reducida"
-      ],
-      "distancia": 8,
-      "tiempo": 8,
-      "id": 17
     }
   ],
   "usuarios": [
@@ -465,13 +425,6 @@
       "nacimiento": "2000-12-12",
       "terminos": true,
       "id": 2
-    },
-    {
-      "usuario": "ana",
-      "email": "ana@rutas.es",
-      "nacimiento": "2000-12-12",
-      "terminos": true,
-      "id": 3
     },
     {
       "usuario": "hiihkjoi",

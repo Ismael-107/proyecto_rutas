@@ -217,3 +217,5 @@ mensaje.addEventListener("input", () => {
 | `js/detalle-ruta.js` | Nuevo | Renderiza detalle dinámico de ruta desde la API |
 | `js/rutas-recientes.js` | Nuevo | Carga rutas recientes desde API con paginación acumulativa 6+6; escucha `rutas:creada` |
 | `css/main.css` | Modificado | Estilos formulario crear ruta; grid 4 columnas + hover para Rutas recomendadas |
+
+## Hito 5
